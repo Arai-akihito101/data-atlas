@@ -1,0 +1,218 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "source_id",
+    "version",
+    "enabled",
+    "allowed_origins",
+    "method",
+    "parameters",
+    "auth",
+    "pagination",
+    "response_format",
+    "adapter",
+    "errors",
+    "timeout_ms",
+    "max_response_bytes",
+    "retry",
+    "rate_limit",
+    "license_id",
+    "fixtures"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]{1,79}$"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]{1,79}$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "allowed_origins": {
+      "type": "array",
+      "items": {
+        "const": "https://api.worldbank.org"
+      },
+      "minItems": 1,
+      "maxItems": 1,
+      "uniqueItems": true
+    },
+    "method": {
+      "const": "GET"
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "indicator",
+        "entities",
+        "start_year",
+        "end_year"
+      ],
+      "properties": {
+        "indicator": {
+          "const": "wdi_indicator"
+        },
+        "entities": {
+          "const": "iso3_array"
+        },
+        "start_year": {
+          "const": "integer"
+        },
+        "end_year": {
+          "const": "integer"
+        }
+      }
+    },
+    "auth": {
+      "const": "none"
+    },
+    "pagination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page_parameter",
+        "size_parameter",
+        "page_size",
+        "max_pages"
+      ],
+      "properties": {
+        "page_parameter": {
+          "const": "page"
+        },
+        "size_parameter": {
+          "const": "per_page"
+        },
+        "page_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "max_pages": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        }
+      }
+    },
+    "response_format": {
+      "const": "json"
+    },
+    "adapter": {
+      "const": "world-bank-wdi-v2"
+    },
+    "errors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rate_limited",
+        "unexpected_shape"
+      ],
+      "properties": {
+        "rate_limited": {
+          "const": 429
+        },
+        "unexpected_shape": {
+          "const": "UPSTREAM_SCHEMA_CHANGED"
+        }
+      }
+    },
+    "timeout_ms": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 30000
+    },
+    "max_response_bytes": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 4194304
+    },
+    "retry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_retries",
+        "statuses"
+      ],
+      "properties": {
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "statuses": {
+          "type": "array",
+          "items": {
+            "enum": [
+              502,
+              503,
+              504
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      }
+    },
+    "rate_limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_interval_ms",
+        "max_requests_per_run",
+        "min_run_interval_ms"
+      ],
+      "properties": {
+        "min_interval_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 60000
+        },
+        "max_requests_per_run": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "min_run_interval_ms": {
+          "type": "integer",
+          "minimum": 60000,
+          "maximum": 604800000
+        }
+      }
+    },
+    "license_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]{1,79}$"
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^tests/fixtures/[a-z0-9-]+\\.json$"
+      },
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "terms_url",
+      "checked_at",
+      "evidence",
+      "attribution",
+      "conditions_satisfied",
+      "permissions"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9-]{1,79}$"
+      },
+      "terms_url": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^https://[^\\s]+$"
+      },
+      "checked_at": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "evidence": {
+        "type": "string",
+        "minLength": 1
+      },
+      "attribution": {
+        "type": "string",
+        "minLength": 1
+      },
+      "conditions_satisfied": {
+        "type": "boolean"
+      },
+      "permissions": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "commercial",
+          "redistribution",
+          "cache",
+          "transformation",
+          "derived_redistribution",
+          "attribution",
+          "inheritance",
+          "third_party"
+        ],
+        "properties": {
+          "commercial": {
+            "enum": [
+              "allowed",
+              "conditional",
+              "prohibited",
+              "unknown"
+            ]
+          },
+          "redistribution": {
+            "enum": [
+              "allowed",
+              "conditional",
+              "prohibited",
+              "unknown"
+            ]
+          },
+          "cache": {
+            "enum": [
+              "allowed",
+              "conditional",
+              "prohibited",
+              "unknown"
+            ]
+          },
+          "transformation": {
+            "enum": [
+              "allowed",
+              "conditional",
+              "prohibited",
+              "unknown"
+            ]
+          },
+          "derived_redistribution": {
+            "enum": [
+              "allowed",
+              "conditional",
+              "prohibited",
+              "unknown"
+            ]
+          },
+          "attribution": {
+            "enum": [
+              "allowed",
+              "conditional",
+              "prohibited",
+              "unknown"
+            ]
+          },
+          "inheritance": {
+            "enum": [
+              "allowed",
+              "conditional",
+              "prohibited",
+              "unknown"
+            ]
+          },
+          "third_party": {
+            "enum": [
+              "allowed",
+              "conditional",
+              "prohibited",
+              "unknown"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "minItems": 1,
+  "maxItems": 5001,
+  "uniqueItems": true
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="公開データを検索し、表・CSV・JSONで取得できる DATA ATLAS。REST APIとMCPに対応。">
+  <title>DATA ATLAS — 公開データカタログ</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-content">
+      <a class="brand" href="/" aria-label="DATA ATLAS ホーム"><span class="brand-mark" aria-hidden="true"></span> DATA<span>ATLAS</span></a>
+      <nav aria-label="メインメニュー"><a href="#catalog">データ検索</a><a href="#developers">開発者向け</a><a href="#terms">利用条件</a></nav>
+      <span class="service-status" id="service-status" role="status">接続確認中</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">公開データを探索する</h1>
+      <p>世界銀行の指標を検索し、地域と期間を選んで取得できます。<br class="desktop">データの定義、単位、出典、利用条件も確認できます。</p>
+      <div class="summary" aria-label="カタログの概要"><span><strong id="catalog-count">—</strong> 登録指標</span><span><strong id="available-count">—</strong> 取得可能</span><span>World Development Indicators</span></div>
+    </section>
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-head"><h2 id="catalog-title">データカタログ</h2><span>World Bank</span></div>
+      <form id="search-form" class="search-form">
+        <label class="search-field">キーワード<input id="q" name="q" type="search" maxlength="120" placeholder="例：電力アクセス、農地、exports"></label>
+        <label>分野<select id="intent" name="intent"><option value="">すべて</option><option value="population">人口</option><option value="economy">経済</option><option value="labor">労働</option><option value="land">土地</option><option value="energy">エネルギー</option><option value="connectivity">通信</option></select></label>
+        <label>利用条件<select id="license" name="license"><option value="any">すべて</option><option value="commercial_redistributable">商用・再配布可</option></select></label>
+        <button class="primary" type="submit">検索</button>
+      </form>
+      <div class="catalog-body">
+        <aside aria-label="検索結果">
+          <div class="results-count" id="results-count" role="status"></div>
+          <ul class="results" id="results"></ul>
+          <button type="button" id="more" hidden>次の結果を表示</button>
+        </aside>
+        <article class="details" id="details" aria-labelledby="dataset-title">
+          <p class="placeholder" id="selection-note">検索結果からデータセットを選択してください。</p>
+          <div id="dataset-panel" hidden>
+            <div class="dataset-meta"><span id="dataset-code"></span><span id="dataset-level"></span></div>
+            <h3 id="dataset-title" tabindex="-1"></h3>
+            <p class="english-title" id="english-title"></p>
+            <details><summary>定義と利用条件</summary><p id="definition"></p><p id="rights"></p><p id="attribution"></p><a id="source-link" rel="noreferrer">指標の原典 ↗</a></details>
+            <dl class="facts">
+              <div><dt>単位</dt><dd id="unit"></dd></div>
+              <div><dt>収録期間</dt><dd id="period"></dd></div>
+              <div><dt>最終取得日時（UTC）</dt><dd id="retrieved"></dd></div>
+            </dl>
+            <form id="data-form" hidden>
+              <label>比較する指標（任意）<select id="comparison" name="comparison" multiple size="3"></select></label>
+              <fieldset><legend>対象地域</legend><div id="regions" class="region-options"></div></fieldset>
+              <div class="year-fields">
+                <label>開始年<input id="start" type="number" inputmode="numeric" required min="1900" max="2100"></label>
+                <label>終了年<input id="end" type="number" inputmode="numeric" required min="1900" max="2100"></label>
+                <button type="submit" class="primary">データを取得</button>
+              </div>
+            </form>
+            <p id="query-status" role="status"></p>
+            <section id="data-output" hidden aria-labelledby="output-title">
+              <div class="output-head"><h4 id="output-title">取得結果</h4><div class="download-actions"><button id="csv" type="button">CSV</button><button id="json" type="button">JSON</button></div></div>
+              <div class="table-wrap" tabindex="0" aria-label="観測値の表">
+                <table><thead><tr><th scope="col">地域</th><th scope="col">年</th><th scope="col" class="numeric">観測値</th></tr></thead><tbody id="rows"></tbody></table>
+              </div>
+              <p class="table-note">— は原典で明示された欠損です。CSVは UTF-8 BOM 付きで、先頭にメタデータを収録します。</p>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="docs" id="developers" aria-labelledby="developers-title">
+      <div><h2 id="developers-title">開発者向け</h2><p>REST APIとローカルMCPから、同じデータを取得できます。</p><div class="doc-links"><a href="/openapi.json">OpenAPI 仕様 ↗</a><a href="/v1/status">稼働状況 ↗</a></div></div>
+      <div><h3>取得例</h3><pre><code>curl -X POST http://localhost:3000/v1/query \
+  -H 'Content-Type: application/json' \
+  -d '{"dataset_id":"wdi-eg-elc-accs-zs","entities":["JPN"],"start_year":2020,"end_year":2022}'</code></pre><h3>MCP 接続</h3><p>リポジトリのルートから <code>node apps/mcp/server.ts</code> を標準入出力（stdio）で起動します。</p></div>
+    </section>
+    <section class="docs" id="terms" aria-labelledby="terms-title">
+      <div><h2 id="terms-title">利用条件とデータ出典</h2></div>
+      <div><p>出典は世界銀行 World Development Indicators です。ダウンロードには出典表記とライセンスを含みます。再利用時は指標ごとの利用条件と原典を確認してください。</p><div class="doc-links"><a href="https://data.worldbank.org/summary-terms-of-use">World Bank データ利用規約 ↗</a><a href="https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators">データカタログ原典 ↗</a></div></div>
+    </section>
+  </main>
+  <footer><div class="shell"><span>DATA ATLAS</span><span>World Development Indicators · Phase 1</span></div></footer>
+</body>
+</html>

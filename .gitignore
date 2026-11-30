@@ -1,0 +1,15 @@
+node_modules/
+.atlas-*
+.wrangler/
+.dev.vars*
+.env*
+*.tmp
+dist/
+*.pem
+*.key
+*.p12
+credentials*.json
+client_secret*.json
+token*.json
+archive/
+observations/

@@ -1,0 +1,39 @@
+{
+  "name": "data-atlas",
+  "version": "0.3.0",
+  "description": "Machine-readable public data catalog and snapshot API",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "validate": "node scripts/validate.ts",
+    "build": "node scripts/build.ts",
+    "dev": "npm run build && node scripts/worker-dev.ts",
+    "mcp": "node apps/mcp/server.ts",
+    "collect": "node scripts/collect.ts",
+    "test:live": "node scripts/live-compare.ts",
+    "check": "npm run typecheck && npm run build && npm test",
+    "test:web": "npm run build && node tests/integration/browser.ts",
+    "release": "node scripts/release.ts",
+    "audit:repo": "node scripts/repo-audit.ts",
+    "retention": "node scripts/retention.ts"
+  },
+  "type": "module",
+  "engines": {
+    "node": "24.22.3"
+  },
+  "packageManager": "npm@11.19.1",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ajv": "8.20.0",
+    "undici": "7.28.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "esbuild": "0.28.2",
+    "miniflare": "4.20260730.0",
+    "playwright-core": "1.65.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

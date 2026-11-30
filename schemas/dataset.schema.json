@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "source_id",
+      "connector_id",
+      "license_id",
+      "kind",
+      "intent",
+      "code",
+      "title",
+      "title_ja",
+      "keywords",
+      "definition",
+      "upstream_provider",
+      "unit",
+      "reference_url",
+      "level",
+      "capabilities"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9-]{1,79}$"
+      },
+      "source_id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9-]{1,79}$"
+      },
+      "connector_id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9-]{1,79}$"
+      },
+      "license_id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9-]{1,79}$"
+      },
+      "kind": {
+        "enum": [
+          "time_series",
+          "table"
+        ]
+      },
+      "intent": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9-]{1,79}$"
+      },
+      "code": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[A-Z0-9]+(\\.[A-Z0-9]+)+$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title_ja": {
+        "type": "string",
+        "minLength": 1
+      },
+      "keywords": {
+        "type": "string",
+        "minLength": 1
+      },
+      "definition": {
+        "type": "string",
+        "minLength": 1
+      },
+      "upstream_provider": {
+        "type": "string",
+        "minLength": 1
+      },
+      "unit": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reference_url": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^https://[^\\s]+$"
+      },
+      "level": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+      },
+      "capabilities": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "retrievable",
+          "licensed",
+          "health",
+          "normalized"
+        ],
+        "properties": {
+          "retrievable": {
+            "type": "boolean"
+          },
+          "licensed": {
+            "type": "boolean"
+          },
+          "health": {
+            "enum": [
+              "verified",
+              "unverified",
+              "unavailable"
+            ]
+          },
+          "normalized": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "minItems": 0,
+  "maxItems": 5000,
+  "uniqueItems": true
+}

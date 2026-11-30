@@ -1,0 +1,9 @@
+[
+  {"page":1,"pages":1,"per_page":100,"total":4,"sourceid":"2","lastupdated":"2026-11-11"},
+  [
+    {"indicator":{"id":"SP.POP.TOTL"},"country":{"value":"Japan"},"countryiso3code":"JPN","date":"2021","value":null},
+    {"indicator":{"id":"SP.POP.TOTL"},"country":{"value":"Japan"},"countryiso3code":"JPN","date":"2020","value":126261000},
+    {"indicator":{"id":"SP.POP.TOTL"},"country":{"value":"Germany"},"countryiso3code":"DEU","date":"2021","value":0},
+    {"indicator":{"id":"SP.POP.TOTL"},"country":{"value":"Germany"},"countryiso3code":"DEU","date":"2020","value":83160871}
+  ]
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "code": "SP.POP.TOTL",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/SP.POP.TOTL?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+    "indicator_page_sha256": "8cd7e429c051bcf22b3dcdea6c38ae00a14aee37bf2e59e9060f21139c7874ee",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/SP.POP.TOTL?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "SP.POP.GROW",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/SP.POP.GROW?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/SP.POP.GROW",
+    "indicator_page_sha256": "b3cf82dca7da4743a8d0218c0b1873e4e8d08bb27bac181758821456ac7f8a5b",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/SP.POP.GROW?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "NY.GDP.MKTP.CD",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/NY.GDP.MKTP.CD?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+    "indicator_page_sha256": "7aa53f936ccfdf11f0302a26b1bd7a8e05e28425efd871c26075607f2ca0f309",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/NY.GDP.MKTP.CD?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "NY.GDP.MKTP.KD",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/NY.GDP.MKTP.KD?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD",
+    "indicator_page_sha256": "d6fd26f3cc45a6fcfd9b3355c0824812bc933c726a2c3451762bf732bc0e6e90",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/NY.GDP.MKTP.KD?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "NY.GDP.MKTP.KD.ZG",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/NY.GDP.MKTP.KD.ZG?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+    "indicator_page_sha256": "6c647771c94ede51ebd92e8ecc650cfd021a2c51a25e18145545ca1c75529292",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/NY.GDP.MKTP.KD.ZG?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "NY.GDP.PCAP.CD",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/NY.GDP.PCAP.CD?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+    "indicator_page_sha256": "15172e7c975f2f555b46484f7b1ffdfd12a2a6b960cc4fcf1a6e869a410e13a9",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/NY.GDP.PCAP.CD?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "NY.GDP.PCAP.KD",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/NY.GDP.PCAP.KD?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD",
+    "indicator_page_sha256": "bcd780cad91254dfdea7a757c08bbb2608ac1335c5678fb494f854d601158d3a",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/NY.GDP.PCAP.KD?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "SP.DYN.TFRT.IN",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/SP.DYN.TFRT.IN?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN",
+    "indicator_page_sha256": "119524c0f241fd470fb01df00972904fcd1fef4e2ff4e903905299737a7f00f7",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/SP.DYN.TFRT.IN?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "SP.DYN.LE00.IN",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/SP.DYN.LE00.IN?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+    "indicator_page_sha256": "4157d440ee635c203151fe96e9025b1ff7ba7a27f9df69703855484e98a07d86",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/SP.DYN.LE00.IN?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "SP.URB.TOTL.IN.ZS",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/SP.URB.TOTL.IN.ZS?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS",
+    "indicator_page_sha256": "a7533c6df6e039062ba01a16287d6afe23079a0172f13c2dc145940a73136c9e",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/SP.URB.TOTL.IN.ZS?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "SL.UEM.TOTL.ZS",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/SL.UEM.TOTL.ZS?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
+    "indicator_page_sha256": "6e629ec2c969674f2a3ac210a0eedd511ff25efb61b0cecca79dee00bfbe0fae",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/SL.UEM.TOTL.ZS?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "FP.CPI.TOTL.ZG",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/FP.CPI.TOTL.ZG?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+    "indicator_page_sha256": "7eacb0c7618395157dd5a47468e27973cae52fc1850c7b25137e6ee67af23a4b",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/FP.CPI.TOTL.ZG?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "AG.LND.AGRI.ZS",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/AG.LND.AGRI.ZS?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS",
+    "indicator_page_sha256": "81f76b94a50f42472a98ffa9547c321caee60298a409dc3dd0e641f454e2e08a",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/AG.LND.AGRI.ZS?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "AG.LND.ARBL.HA",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/AG.LND.ARBL.HA?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA",
+    "indicator_page_sha256": "2e54cddbe28205de216e4972d16e86c3e6adaab45d991ccc92cc8c5ed5196058",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/AG.LND.ARBL.HA?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "NV.AGR.TOTL.CD",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/NV.AGR.TOTL.CD?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.CD",
+    "indicator_page_sha256": "f7653b5ee18930b0968d78f0c390eaf87ecefbe91302855eb9eda744153be4f9",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/NV.AGR.TOTL.CD?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "Indicator page explicitly states CC BY-4.0. WDI provides a series compiled from official national accounts and World Bank staff estimates; no series-specific reuse exception appears on the indicator page."
+  },
+  {
+    "code": "EG.USE.ELEC.KH.PC",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/EG.USE.ELEC.KH.PC?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/EG.USE.ELEC.KH.PC",
+    "indicator_page_sha256": "57ca752982ab37ae84051ae7a295db7b5c6d43add32b4ee963f713ca70f3883f",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/EG.USE.ELEC.KH.PC?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "IEA Energy Statistics Data Browser is an external input. IEA distinguishes openly licensed content from data products. Specific redistribution rights unverified. Substitute: EG.ELC.ACCS.UR.ZS, a different measure of access."
+  },
+  {
+    "code": "EG.ELC.ACCS.ZS",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/EG.ELC.ACCS.ZS?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS",
+    "indicator_page_sha256": "b2bdf6ce7684ae937a31fb2b40ce217892ddc53a8516d32bd52bb17348ad4a94",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/EG.ELC.ACCS.ZS?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "Indicator page explicitly states CC BY-4.0. Metadata names the World Bank SDG 7.1.1 Electrification Dataset and no series-specific reuse exception appears."
+  },
+  {
+    "code": "NE.EXP.GNFS.CD",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/NE.EXP.GNFS.CD?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD",
+    "indicator_page_sha256": "5f38d21a3902d0e6549302768d7c62787e167fb9c69c6f2e770b88dd063f9538",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/NE.EXP.GNFS.CD?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "Indicator page explicitly states CC BY-4.0. WDI provides a series compiled from official national accounts and World Bank staff estimates; no series-specific reuse exception appears on the indicator page."
+  },
+  {
+    "code": "NE.IMP.GNFS.CD",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/NE.IMP.GNFS.CD?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD",
+    "indicator_page_sha256": "a156fe4eb5478a2c5a80ff5a10c00ff4c0354e18a74a1897d74cda4d202a700a",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/NE.IMP.GNFS.CD?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "Indicator page explicitly states CC BY-4.0. WDI provides a series compiled from official national accounts and World Bank staff estimates; no series-specific reuse exception appears on the indicator page."
+  },
+  {
+    "code": "IT.NET.USER.ZS",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/IT.NET.USER.ZS?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+    "indicator_page_sha256": "181a1192fa4d61faed1a7660f9f42dffdefb32bd8ec0e5a0db50e139508f1ee4",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/IT.NET.USER.ZS?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending."
+  },
+  {
+    "code": "EG.ELC.ACCS.UR.ZS",
+    "checked_at": "2026-11-30",
+    "metadata_url": "https://api.worldbank.org/v2/indicator/EG.ELC.ACCS.UR.ZS?format=json&source=2",
+    "indicator_url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.UR.ZS",
+    "indicator_page_sha256": "9d6dd363facce9e1e8db60691b1b5118bc3d4e5af5c008acda409fdd6d226181",
+    "sample_url": "https://api.worldbank.org/v2/country/JPN/indicator/EG.ELC.ACCS.UR.ZS?format=json&source=2&date=2020",
+    "numeric_observation": true,
+    "decision": "Indicator page explicitly states CC BY-4.0. Metadata names the World Bank SDG 7.1.1 Electrification Dataset and no series-specific reuse exception appears."
+  }
+]

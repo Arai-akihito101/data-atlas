@@ -1,0 +1,149 @@
+[
+  {
+    "dataset_id": "wdi-sp-pop-totl",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-sp-pop-grow",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-ny-gdp-mktp-cd",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-ny-gdp-mktp-kd",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-ny-gdp-mktp-kd-zg",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-ny-gdp-pcap-cd",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-ny-gdp-pcap-kd",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-sp-dyn-tfrt-in",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-sp-dyn-le00-in",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-sp-urb-totl-in-zs",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-sl-uem-totl-zs",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-fp-cpi-totl-zg",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-ag-lnd-agri-zs",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-ag-lnd-arbl-ha",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-nv-agr-totl-cd",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-eg-use-elec-kh-pc",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-eg-elc-accs-zs",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-ne-exp-gnfs-cd",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-ne-imp-gnfs-cd",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-it-net-user-zs",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-eg-elc-accs-ur-zs",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "data-atlas",
+  "compatibility_date": "2026-07-30",
+  "main_module": "worker.js",
+  "assets_binding": "ASSETS",
+  "run_worker_first": ["/*"],
+  "production_budget_binding": "BUDGET",
+  "private_delivery_binding": "DELIVERY",
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.01,
+    "logs": { "enabled": true, "head_sampling_rate": 0.01 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}

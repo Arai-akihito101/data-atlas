@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "home_url",
+    "api_url",
+    "license_id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]{1,79}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "home_url": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://[^\\s]+$"
+    },
+    "api_url": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://[^\\s]+$"
+    },
+    "license_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]{1,79}$"
+    }
+  }
+}

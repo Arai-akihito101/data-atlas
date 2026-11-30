@@ -1,0 +1,13 @@
+{
+  "metadata_terms_url": "https://data.worldbank.org/summary-terms-of-use",
+  "metadata_checked_at": "2026-11-30",
+  "metadata_scope": "WDI indicator definitions and catalogue metadata with source attribution",
+  "source_range": null,
+  "joins": {
+    "wdi-eg-elc-accs-zs": "wdi-national-iso3-calendar-year",
+    "wdi-eg-elc-accs-ur-zs": "wdi-national-iso3-calendar-year",
+    "wdi-ne-exp-gnfs-cd": "wdi-national-iso3-calendar-year",
+    "wdi-ne-imp-gnfs-cd": "wdi-national-iso3-calendar-year",
+    "wdi-nv-agr-totl-cd": "wdi-national-iso3-calendar-year"
+  }
+}

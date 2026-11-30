@@ -1,0 +1,7 @@
+{
+  "id": "world-bank",
+  "name": "World Bank",
+  "home_url": "https://data.worldbank.org/",
+  "api_url": "https://api.worldbank.org/v2/",
+  "license_id": "world-bank-open-data"
+}

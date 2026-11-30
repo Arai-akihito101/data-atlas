@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "id": "world-bank-wdi",
+  "source_id": "world-bank",
+  "version": "1.0.0",
+  "enabled": true,
+  "allowed_origins": [
+    "https://api.worldbank.org"
+  ],
+  "method": "GET",
+  "parameters": {
+    "indicator": "wdi_indicator",
+    "entities": "iso3_array",
+    "start_year": "integer",
+    "end_year": "integer"
+  },
+  "auth": "none",
+  "pagination": {
+    "page_parameter": "page",
+    "size_parameter": "per_page",
+    "page_size": 100,
+    "max_pages": 6
+  },
+  "response_format": "json",
+  "adapter": "world-bank-wdi-v2",
+  "errors": {
+    "rate_limited": 429,
+    "unexpected_shape": "UPSTREAM_SCHEMA_CHANGED"
+  },
+  "timeout_ms": 15000,
+  "max_response_bytes": 2097152,
+  "retry": {
+    "max_retries": 1,
+    "statuses": [
+      502,
+      503,
+      504
+    ]
+  },
+  "rate_limit": {
+    "min_interval_ms": 1200,
+    "max_requests_per_run": 60,
+    "min_run_interval_ms": 86400000
+  },
+  "license_id": "world-bank-open-data",
+  "fixtures": [
+    "tests/fixtures/world-bank-page.json"
+  ]
+}
