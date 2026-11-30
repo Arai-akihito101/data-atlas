@@ -71,3 +71,7 @@ MCPクライアントで stdio コマンドを登録します。スクリプト�
 ## v0.4
 
 既存のREST・MCP・Webを維持し、観測データにはコンパクトJSONと系列別の検証済み索引を使用します。旧配信版は `npm run release -- migrate` で変換できます。[正式設計](docs/design-v0.4.md) · [配信形式の比較](docs/delivery-v04-benchmark.md) · [移行・運用](docs/delivery-v04-operations.md)
+
+## 保存・復元と収集運用
+
+[バックアップと復元](docs/backup-and-restore.md) · [収集拡大と提供元の優先順位](docs/collection-roadmap.md) · [Cloudflare公開前の確認](docs/cloudflare-launch-check.md)

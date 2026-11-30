@@ -18,7 +18,9 @@
     "retention": "node scripts/retention.ts",
     "bench:scale": "node scripts/benchmark-scale.ts",
     "bench:v04": "node scripts/benchmark-v04.ts",
-    "bench:v04:runtime": "node scripts/benchmark-v04-runtime.ts"
+    "bench:v04:runtime": "node scripts/benchmark-v04-runtime.ts",
+    "backup": "node scripts/backup.ts",
+    "probe:worker": "node scripts/probe-worker.ts"
   },
   "type": "module",
   "engines": {

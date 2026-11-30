@@ -1,0 +1,221 @@
+import { createHash } from "node:crypto";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { LocalStore } from "../packages/storage/local.ts";
+import { deliveryRoot, localDelivery } from "../packages/delivery/local.ts";
+import { chunkKey, manifestKey } from "../packages/delivery/model.ts";
+import { readBounded } from "../packages/core/errors.ts";
+import { validateRegistry } from "./validate.ts";
+import { withCollectionLock } from "./live-lock.ts";
+import type { Completed } from "./update.ts";
+
+const encoder = new TextEncoder();
+const digest = (s: Uint8Array | string) => createHash("sha256").update(s).digest("hex");
+const sha = /^[a-f0-9]{64}$/;
+const ledger = new URL("../.atlas-collection-last-run", import.meta.url);
+const base = new URL("../", import.meta.url);
+const metadataKeys = [
+  "registry/catalog-v04.json", "registry/connectors/world-bank-wdi.json", "registry/datasets/world-bank.json",
+  "registry/licenses/world-bank.json", "registry/mappings/world-bank.json", "registry/policy/world-bank.json",
+  "registry/sources/world-bank.json"
+];
+const archiveKey = /^runs\/[a-z0-9-]{1,64}\/(?:state\.json|changes\/[a-z0-9-]+\.json|[a-z0-9-]+\/(?:checkpoint\.json|normalized\.csv\.gz|raw\/[a-f0-9]{64}\.json))$/;
+const safePath = (key: string) => metadataKeys.includes(key) || key === "control/collection-last-run" ||
+  key === "delivery/current.json" || /^delivery\/(?:manifests|chunks)\/[a-f0-9]{2}\/[a-f0-9]{64}\.json$/.test(key) ||
+  key.startsWith("archive/") && archiveKey.test(key.slice(8));
+interface Entry { key: string; bytes: number; sha256: string }
+interface Manifest { version: 1; release_id: string; committed_runs: string[]; skipped_runs: number; objects: Entry[] }
+const maxManifest = 8 * 1024 * 1024;
+const limit = 1024 * 1024 * 1024;
+const allowedSeries = () => new Set(validateRegistry().datasets.filter(d => d.capabilities.licensed).map(d => d.id));
+async function json<T>(store: LocalStore, key: string, limitBytes: number): Promise<T> {
+  const body = await store.read(key);
+  if (!body) throw new Error("Required backup object is missing");
+  return JSON.parse(await readBounded(body, limitBytes));
+}
+async function paths(store: LocalStore, prefix: string) {
+  const result: string[] = [];
+  let after: string | undefined;
+  do {
+    const page = await store.list(prefix, { after });
+    result.push(...page.items.map(item => item.key));
+    after = page.next ?? undefined;
+  } while (after);
+  return result;
+}
+async function copy(input: LocalStore, from: string, output: LocalStore, to: string, maximum: number) {
+  const size = (await input.stat(from))?.bytes;
+  if (size === undefined || size > maximum) throw new Error("Backup input missing or byte budget exceeded");
+  const body = await input.read(from);
+  if (!body) throw new Error("Required backup object is missing");
+  let remaining = size;
+  const written = await output.write(to, body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      remaining -= chunk.length;
+      if (remaining < 0) throw new Error("Backup object changed while copying");
+      controller.enqueue(chunk);
+    }
+  })));
+  if (written.bytes !== size) throw new Error("Backup object changed while copying");
+  return written;
+}
+
+async function deliveryFiles(store: LocalStore, allowed: Set<string>, knownRevoked: string[] = []) {
+  const reader = localDelivery(store).delivery;
+  const current = await reader.current();
+  const blocked = new Set([...current.revoked, ...knownRevoked]);
+  if (knownRevoked.some(id => !current.revoked.includes(id))) throw new Error("Backup lacks current withdrawal records");
+  const files = new Set(["current.json"]);
+  for (const [id, entry] of Object.entries(current.release.series)) {
+    if (!allowed.has(id) || blocked.has(id)) throw new Error("Delivery contains restricted series");
+    if (entry.manifest) files.add(manifestKey(entry.manifest));
+    let count = 0, nulls = 0;
+    for (const chunk of await reader.chunks!(entry)) {
+      if (chunk.dataset_id !== id) throw new Error("Cross-series delivery object");
+      const rows = await reader.read(chunk);
+      count += rows.length; nulls += rows.filter(row => row[2] === null).length;
+      files.add(chunkKey(chunk.id));
+    }
+    if (count !== entry.rows || nulls !== entry.nulls) throw new Error("Delivery totals differ from the manifest");
+  }
+  return { current, files };
+}
+async function archiveFiles(store: LocalStore, allowed: Set<string>, revoked: string[]) {
+  const all = await paths(store, "runs");
+  const states = all.filter(path => /^runs\/[a-z0-9-]{1,64}\/state\.json$/.test(path));
+  const files = new Set<string>();
+  const committed: string[] = [];
+  let skipped = 0;
+  for (const state of states) {
+    const { status } = await json<{ status: string }>(store, state, 8192);
+    if (status !== "committed") { skipped++; continue; }
+    const root = state.slice(0, -"/state.json".length);
+    const member = all.filter(path => path.startsWith(root + "/"));
+    const checkpoints = member.filter(path => path.endsWith("/checkpoint.json") && archiveKey.test(path));
+    if (!checkpoints.length) throw new Error("Committed run has no checkpoints");
+    for (const file of checkpoints) {
+      const prefix = file.slice(0, -"/checkpoint.json".length);
+      const { snapshot, raw, normalized } = await json<Completed>(store, file, 1024 * 1024);
+      if (!allowed.has(snapshot.dataset_id) || revoked.includes(snapshot.dataset_id) || !Array.isArray(raw) || !raw.length) {
+        throw new Error("Archive contains restricted or incomplete committed data");
+      }
+      for (const item of [normalized, ...raw]) {
+        if (!item.key.startsWith(prefix + "/") || !archiveKey.test(item.key) || !sha.test(item.sha256)
+          || (item === normalized ? item.key !== prefix + "/normalized.csv.gz" : item.key !== prefix + "/raw/" + item.sha256 + ".json")
+          || !await store.verify(item.key, item.sha256)) throw new Error("Archive checkpoint integrity check failed");
+        files.add(item.key);
+      }
+      if (raw.length !== snapshot.provenance.pages.length || raw.some((page, i) =>
+        page.sha256 !== snapshot.provenance.pages[i].sha256 || page.url !== snapshot.provenance.pages[i].url)) throw new Error("Archive provenance mismatch");
+      files.add(file);
+      const change = root + "/changes/" + snapshot.dataset_id + ".json";
+      if (member.includes(change)) files.add(change);
+    }
+    files.add(state);
+    committed.push(root.slice(5));
+  }
+  return { files, committed, skipped };
+}
+
+async function newDirectory<T>(root: string, work: () => Promise<T>) {
+  await mkdir(root, { mode: 0o700 });
+  try { return await work(); }
+  catch (error) { await rm(root, { recursive: true, force: true }); throw error; }
+}
+
+export async function exportBackup(target: string, delivery: LocalStore, archive: LocalStore, lastRun: string) {
+  const allowed = allowedSeries();
+  if (!/^\d{1,16}$/.test(lastRun) || !Number.isSafeInteger(Number(lastRun))) throw new Error("Invalid collection ledger");
+  const { current, files } = await deliveryFiles(delivery, allowed);
+  const archives = await archiveFiles(archive, allowed, current.revoked);
+  return newDirectory(target, async () => {
+    const store = new LocalStore(target), entries: Entry[] = [];
+    let total = 0;
+    const record = (key: string, value: Omit<Entry, "key">) => { total += value.bytes; entries.push({ key, ...value }); };
+    for (const [prefix, source, keys] of [["delivery", delivery, files], ["archive", archive, archives.files]] as const) {
+      for (const key of keys) record(prefix + "/" + key, await copy(source, key, store, prefix + "/" + key, limit - total));
+    }
+    for (const key of metadataKeys) record(key, await store.write(key, await readFile(new URL(key, base))));
+    record("control/collection-last-run", await store.write("control/collection-last-run", encoder.encode(lastRun)));
+    const manifest: Manifest = { version: 1, release_id: current.release.id, committed_runs: archives.committed, skipped_runs: archives.skipped,
+      objects: entries.sort((a, b) => a.key.localeCompare(b.key)) };
+    const bytes = encoder.encode(JSON.stringify(manifest));
+    if (bytes.length > maxManifest || total > limit) throw new Error("Backup exceeds configured local size");
+    return { ...await store.write("manifest.json", bytes), objects: entries.length, payload_bytes: total,
+      archive_runs: archives.committed.length, skipped_runs: archives.skipped };
+  });
+}
+
+export async function restoreBackup(source: string, target: string, expected: string, knownRevoked: string[] = []) {
+  if (!sha.test(expected)) throw new Error("A trusted backup manifest SHA-256 is required");
+  const input = new LocalStore(source);
+  const manifestBytes = (await input.stat("manifest.json"))?.bytes;
+  const stream = await input.read("manifest.json");
+  if (!stream) throw new Error("Backup manifest missing");
+  const text = await readBounded(stream, maxManifest);
+  if (encoder.encode(text).length !== manifestBytes || digest(text) !== expected) throw new Error("Backup manifest SHA-256 mismatch");
+  const manifest = JSON.parse(text) as Manifest;
+  if (manifest.version !== 1 || !sha.test(manifest.release_id) || !Array.isArray(manifest.objects)
+      || !Array.isArray(manifest.committed_runs) || !Number.isSafeInteger(manifest.skipped_runs) || manifest.skipped_runs < 0) throw new Error("Unsupported backup manifest");
+  const objects = new Map<string, Entry>();
+  let total = 0;
+  for (const entry of manifest.objects) {
+    if (!safePath(entry.key) || !sha.test(entry.sha256) || !Number.isSafeInteger(entry.bytes)
+      || entry.bytes < 0 || objects.has(entry.key) || (total += entry.bytes) > limit) throw new Error("Invalid backup object index");
+    objects.set(entry.key, entry);
+  }
+  for (const key of metadataKeys) {
+    if (digest(await readFile(new URL(key, base))) !== objects.get(key)?.sha256) throw new Error("Checkout registry differs from the backup");
+  }
+  if (!objects.has("control/collection-last-run")) throw new Error("Backup lacks the collection ledger");
+  return newDirectory(target, async () => {
+    const output = new LocalStore(target);
+    for (const entry of objects.values()) {
+      const result = await copy(input, entry.key, output, entry.key, entry.bytes);
+      if (result.sha256 !== entry.sha256 || result.bytes !== entry.bytes) throw new Error("Backup object checksum mismatch");
+    }
+    const allowed = allowedSeries();
+    const delivery = await deliveryFiles(new LocalStore(resolve(target, "delivery")), allowed, knownRevoked);
+    const archive = await archiveFiles(new LocalStore(resolve(target, "archive")), allowed, delivery.current.revoked);
+    const restoredLedger = await output.read("control/collection-last-run");
+    const lastRun = await readBounded(restoredLedger, 32);
+    if (!/^\d{1,16}$/.test(lastRun) || !Number.isSafeInteger(Number(lastRun))) throw new Error("Invalid restored collection ledger");
+    const expectedKeys = new Set([...metadataKeys, "control/collection-last-run", ...[...delivery.files].map(path => "delivery/" + path),
+      ...[...archive.files].map(path => "archive/" + path)]);
+    if (expectedKeys.size !== objects.size || [...expectedKeys].some(key => !objects.has(key))
+      || delivery.current.release.id !== manifest.release_id || archive.committed.sort().join() !== manifest.committed_runs.slice().sort().join()) {
+      throw new Error("Backup object inventory differs from verified contents");
+    }
+    await output.write("restored.json", encoder.encode(JSON.stringify({ release_id: manifest.release_id, manifest_sha256: expected })));
+    return { release_id: manifest.release_id, objects: objects.size, payload_bytes: total, archive_runs: archive.committed.length };
+  });
+}
+
+if (import.meta.main) await withCollectionLock(async () => {
+  const [command, source, target, expected] = process.argv.slice(2);
+  const delivery = new LocalStore(deliveryRoot());
+  if (command === "export" && source && !target) {
+    const last = await readFile(ledger, "utf8");
+    console.log(JSON.stringify(await exportBackup(resolve(source), delivery,
+      new LocalStore(process.env.ATLAS_ARCHIVE_DIR ?? ".atlas-archive"), last.trim())));
+  } else if (command === "restore" && source && target && expected) {
+    const currentWithdrawals = process.env.ATLAS_RESTORE_REVOCATIONS;
+    const localRevoked = await delivery.stat("current.json") ? (await localDelivery(delivery).delivery.current()).revoked : undefined;
+    if (localRevoked === undefined && !currentWithdrawals) throw new Error("Supply the current trusted withdrawal list when restoring to a new environment");
+    const supplied: unknown = currentWithdrawals ? JSON.parse(await readFile(currentWithdrawals, "utf8")) : [];
+    if (!Array.isArray(supplied) || supplied.some(id => typeof id !== "string" || !/^[a-z][a-z0-9_-]{1,79}$/.test(id))) {
+      throw new Error("Invalid current withdrawal list");
+    }
+    const revoked = [...new Set([...(localRevoked ?? []), ...supplied])];
+    console.log(JSON.stringify(await restoreBackup(resolve(source), resolve(target), expected, revoked)));
+  } else if (command === "adopt-ledger" && source && expected === undefined && !target) {
+    const restored = new LocalStore(resolve(source));
+    await json(restored, "restored.json", 8192);
+    const last = Number(await readBounded(await restored.read("control/collection-last-run"), 32));
+    const oldText = await readFile(ledger, "utf8").catch(error => { if (error.code === "ENOENT") return "0"; throw error; });
+    if (!/^\d+$/.test(oldText) || !Number.isSafeInteger(last) || last <= 0 || !Number.isSafeInteger(Number(oldText))) throw new Error("Invalid collection ledger");
+    const next = new URL(ledger.href + ".tmp");
+    await writeFile(next, String(Math.max(last, Number(oldText))), { mode: 0o600, flag: "wx" });
+    await rename(next, ledger);
+  } else throw new Error("Use export TARGET, restore SOURCE TARGET MANIFEST_SHA256, or adopt-ledger RESTORED_DIR");
+});

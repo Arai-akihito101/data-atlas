@@ -1,0 +1,51 @@
+{
+  "static_asset_files": 5,
+  "largest_static_asset_bytes": 32869,
+  "runtime": "v24.22.3",
+  "samples_per_case": 60,
+  "process_ticks_per_second": 100,
+  "release": "16a7f7c6b5fb6eeb0b2ebb62d03656356144c0e05e6436c7eef4cbbcfacb07ae",
+  "closed_without_budget": 429,
+  "results": [
+    {
+      "case": "search",
+      "delivery_reads": 1,
+      "delivery_bytes": 5167,
+      "response_bytes": 3011,
+      "wall_median_ms": 4.987,
+      "wall_p95_ms": 8.046,
+      "workerd_process_mean_cpu_ms": 2,
+      "sampled_process_peak_rss_kib": 80600
+    },
+    {
+      "case": "single-point",
+      "delivery_reads": 3,
+      "delivery_bytes": 6700,
+      "response_bytes": 2742,
+      "wall_median_ms": 7.592,
+      "wall_p95_ms": 10.361,
+      "workerd_process_mean_cpu_ms": 2.833,
+      "sampled_process_peak_rss_kib": 91552
+    },
+    {
+      "case": "series-100",
+      "delivery_reads": 3,
+      "delivery_bytes": 6700,
+      "response_bytes": 4465,
+      "wall_median_ms": 7.765,
+      "wall_p95_ms": 11.947,
+      "workerd_process_mean_cpu_ms": 3.5,
+      "sampled_process_peak_rss_kib": 102384
+    },
+    {
+      "case": "join-5",
+      "delivery_reads": 11,
+      "delivery_bytes": 16367,
+      "response_bytes": 16451,
+      "wall_median_ms": 15.021,
+      "wall_p95_ms": 19.208,
+      "workerd_process_mean_cpu_ms": 6.5,
+      "sampled_process_peak_rss_kib": 122668
+    }
+  ]
+}
