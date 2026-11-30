@@ -77,3 +77,5 @@ MCPクライアントで stdio コマンドを登録します。スクリプト�
 [バックアップと復元](docs/backup-and-restore.md) · [収集拡大と提供元の優先順位](docs/collection-roadmap.md) · [Cloudflare公開前の確認](docs/cloudflare-launch-check.md)
 
 [Windows PCでの永続保存・収集](docs/windows-operations.md) · [Eurostatの実データと照合](docs/eurostat-pilot.md)
+
+[公式一括取得・追加系列・小規模公開版の調査](docs/bulk-collection-review.md)
