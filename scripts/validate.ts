@@ -1,3 +1,4 @@
+import { registerMetadata } from "../packages/catalog/model.ts";
 import { Ajv } from "ajv";
 import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -16,6 +17,7 @@ function validate(name: string, value: unknown) {
   if (!schema(value)) throw new Error(`${name}: ${ajv.errorsText(schema.errors)}`);
 }
 export function validateRegistry() {
+  registerMetadata(read("registry/catalog-v04.json"));
   const source = read("registry/sources/world-bank.json");
   const connector = read("registry/connectors/world-bank-wdi.json");
   const datasets: Catalog["datasets"] = read("registry/datasets/world-bank.json");

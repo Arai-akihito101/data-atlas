@@ -1,9 +1,22 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { chromium } from "playwright-core";
 import { localWorker } from "../../scripts/worker-dev.ts";
 
-const worker = localWorker();
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { LocalStore } from "../../packages/storage/local.ts";
+import { validateRegistry } from "../../scripts/validate.ts";
+import { activate, prepareSeries } from "../../scripts/release.ts";
+
+const root = await mkdtemp(join(tmpdir(), "atlas-browser-"));
+const store = new LocalStore(root);
+const { snapshots } = validateRegistry();
+const allowed = (id: string) => Object.hasOwn(snapshots, id);
+const series = Object.fromEntries(await Promise.all(Object.entries(snapshots).map(async ([id, snapshot]) =>
+  [id, await prepareSeries(store, snapshot)] as const)));
+await activate(store, series, allowed);
+const worker = localWorker({ deliveryDir: root });
 try {
   const base = await worker.ready;
   const browser = await chromium.launch({ executablePath: process.env.ATLAS_CHROMIUM ?? "/usr/bin/chromium", headless: true });
@@ -72,6 +85,12 @@ try {
     await page.getByRole("button").filter({ hasText: "SP.POP.TOTL" }).click();
     await page.getByText("この指標は利用条件の確認中のため、観測値を提供していません。").waitFor();
     assert.equal(await page.getByRole("button", { name: "データを取得" }).isVisible(), false);
+    await activate(store, series, allowed, ["wdi-eg-elc-accs-zs"]);
+    await page.getByLabel("キーワード").fill("電力アクセス率");
+    await page.getByRole("button", { name: "検索", exact: true }).click();
+    await page.getByRole("button").filter({ hasText: "EG.ELC.ACCS.ZS" }).click();
+    await page.getByText("この指標は利用条件の確認中のため、観測値を提供していません。").waitFor();
+    assert.equal(await page.getByRole("button", { name: "データを取得" }).isVisible(), false);
     assert.deepEqual(errors, []);
     console.log("Chromium: search, region/year selection, table, single and joined file downloads, narrowed viewport and license denial passed");
   } finally {
@@ -79,4 +98,5 @@ try {
   }
 } finally {
   await worker.dispose();
+  await rm(root, { recursive: true, force: true });
 }

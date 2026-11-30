@@ -1,6 +1,6 @@
 {
   "name": "data-atlas",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Machine-readable public data catalog and snapshot API",
   "scripts": {
     "test": "vitest run",
@@ -16,7 +16,9 @@
     "release": "node scripts/release.ts",
     "audit:repo": "node scripts/repo-audit.ts",
     "retention": "node scripts/retention.ts",
-    "bench:scale": "node scripts/benchmark-scale.ts"
+    "bench:scale": "node scripts/benchmark-scale.ts",
+    "bench:v04": "node scripts/benchmark-v04.ts",
+    "bench:v04:runtime": "node scripts/benchmark-v04-runtime.ts"
   },
   "type": "module",
   "engines": {

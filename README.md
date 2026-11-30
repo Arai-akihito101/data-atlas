@@ -67,3 +67,7 @@ MCPクライアントで stdio コマンドを登録します。スクリプト�
 ## WDI拡充と性能測定
 
 [二段階のWDI収集計画と原典照合手順](docs/wdi-expansion.md)を使って、許可済み5系列の地域・期間を拡張します。合成データによるローカル試験は `npm run bench:scale` で実行できます。[性能測定結果](docs/scale-benchmark.md)
+
+## v0.4
+
+既存のREST・MCP・Webを維持し、観測データにはコンパクトJSONと系列別の検証済み索引を使用します。旧配信版は `npm run release -- migrate` で変換できます。[正式設計](docs/design-v0.4.md) · [配信形式の比較](docs/delivery-v04-benchmark.md) · [移行・運用](docs/delivery-v04-operations.md)

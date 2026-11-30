@@ -1,3 +1,5 @@
+import records from "../../registry/catalog-v04.json" with { type: "json" };
+import { registerMetadata } from "../catalog/model.ts";
 import sources from "../../registry/sources/world-bank.json" with { type: "json" };
 import datasets from "../../registry/datasets/world-bank.json" with { type: "json" };
 import licenses from "../../registry/licenses/world-bank.json" with { type: "json" };
@@ -13,6 +15,7 @@ export const catalog: Catalog = {
     const normalized = licensed && Object.hasOwn(publicSnapshots, dataset.id);
     return { ...dataset, level: normalized ? 4 : dataset.level, capabilities: { ...dataset.capabilities, licensed, normalized } };
   }),
+  metadata: registerMetadata(records),
   licenses: allLicenses,
   snapshots: publicSnapshots,
   baseLicense

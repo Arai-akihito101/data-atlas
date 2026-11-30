@@ -3,7 +3,7 @@ import { mkdtemp, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { LocalStore } from "../packages/storage/local.ts";
-import { catalogueBytes } from "../packages/delivery/model.ts";
+import { catalogueBytes, manifestKey } from "../packages/delivery/model.ts";
 import type { SeriesRelease } from "../packages/delivery/model.ts";
 import { deliveryReader } from "../packages/delivery/read.ts";
 import { deliveryRoot, localDelivery } from "../packages/delivery/local.ts";
@@ -35,9 +35,13 @@ const provenance: Provenance = { source_url: "https://synthetic.invalid/", retri
 async function sample(store: LocalStore, series: Record<string, SeriesRelease>, dataset: string, indexKey: string,
     origin: "real" | "synthetic", regions: string[]) {
   const local = localDelivery(store);
-  let reads = 0, bytes = 0;
+  let reads = 0, bytes = 0, manifestBytes = 0;
   const delivery = deliveryReader(async path => {
     if (path === "current") return store.read(indexKey);
+    if (path.startsWith("manifest/")) {
+      manifestBytes += (await store.stat(manifestKey(path.slice("manifest/".length))))?.bytes ?? 0;
+      return local.read(path);
+    }
     reads++;
     return local.read(path);
   });
@@ -47,10 +51,11 @@ async function sample(store: LocalStore, series: Record<string, SeriesRelease>, 
     ["narrow", regions.slice(0, 1), 2020, 2020],
     ["regional", regions.slice(0, 4), 2000, 2024]
   ] as const) {
-    const seriesChunks = series[dataset].chunks.filter(chunk => entities.includes(chunk.entity) && chunk.start <= last && chunk.end >= first);
+    const seriesChunks = series[dataset].chunks.filter(chunk => entities.some(entity => entity >= chunk.entity && entity <= (chunk.last_entity ?? chunk.entity)) && chunk.start <= last && chunk.end >= first);
     bytes = seriesChunks.reduce((sum, chunk) => sum + chunk.bytes, 0);
     const run = await repeat(async () => {
       reads = 0;
+      manifestBytes = 0;
       const { release, revoked } = await delivery.current();
       const service = origin === "real" ? await releasedService({ ...delivery, current: async () => ({ release, revoked }) }) :
         createService({ ...catalog, datasets: [{ ...source, id: dataset }] },
@@ -59,7 +64,7 @@ async function sample(store: LocalStore, series: Record<string, SeriesRelease>, 
     });
     assert.equal(reads, seriesChunks.length);
     results.push({ query: name, rows: run.result.rows.length, chunk_reads: reads, chunk_bytes_read: bytes,
-      total_payload_bytes_read: bytes + (await store.stat(indexKey))!.bytes, median_ms: run.median_ms, p95_ms: run.p95_ms });
+      manifest_bytes_read: manifestBytes, total_payload_bytes_read: bytes + manifestBytes + (await store.stat(indexKey))!.bytes, median_ms: run.median_ms, p95_ms: run.p95_ms });
   }
   return results;
 }
@@ -107,7 +112,9 @@ const mode = process.argv[2] ?? "all";
 if (!["real", "100000", "1000000", "all"].includes(mode)) throw new Error("Expected real, 100000, 1000000 or all");
 if (mode === "real" || mode === "all") {
   const store = new LocalStore(deliveryRoot());
-  const { release } = await localDelivery(store).delivery.current();
+  const reader = localDelivery(store).delivery;
+  const { release } = await reader.current();
+  for (const entry of Object.values(release.series)) entry.chunks = await reader.chunks!(entry);
   const entries = Object.values(release.series), chunks = entries.flatMap(entry => entry.chunks);
   const dataset = "wdi-eg-elc-accs-zs";
   console.log(JSON.stringify({ origin: "real", rows: entries.reduce((sum, entry) => sum + entry.rows, 0),

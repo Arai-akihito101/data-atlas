@@ -19,7 +19,7 @@ const dataset = object({
 });
 export const openapi = {
   openapi: "3.1.1",
-  info: { title: "DATA ATLAS", version: "0.3.0", description: "Static, license-gated public data snapshots. No authentication is required for released operations. No live upstream forwarding." },
+  info: { title: "DATA ATLAS", version: "0.4.0", description: "Static, license-gated public data snapshots. No authentication is required for released operations. No live upstream forwarding." },
   servers: [{ url: "/" }],
   paths: {
     "/v1/search": { get: {
@@ -50,7 +50,7 @@ export const openapi = {
     Dataset: dataset,
     Description: { allOf: [ref("Dataset"), object({
       license: ref("License"), source_terms: ref("License"), provenance: nullable(ref("Provenance")), last_retrieved_at: nullable({ type: "string", format: "date-time" }),
-      period: nullable(object({ start_year: integer, end_year: integer })), entities: { type: "object", additionalProperties: string }, operations: array({ enum: ["describe", "query"] })
+      period: nullable(object({ start_year: integer, end_year: integer })), entities: { type: "object", additionalProperties: string }, operations: array({ enum: ["describe", "query", "external_reference"] })
     })] },
     License: object({ id: string, terms_url: string, checked_at: string, evidence: string, attribution: string, conditions_satisfied: boolean,
       permissions: { type: "object", additionalProperties: { enum: ["allowed", "conditional", "prohibited", "unknown"] } } }),
@@ -62,11 +62,16 @@ export const openapi = {
       rows: array({ type: "array", prefixItems: [string, integer], items: { type: ["number", "null"] }, minItems: 4, maxItems: 7 }),
       series: array(object({ dataset_id: string, unit: string, provenance: ref("Provenance"), license: ref("License") })),
       source_terms: ref("License"), warnings: array(string), next_cursor: nullable(string) }),
-    QueryResult: object({ dataset_id: string, status: { enum: ["ok", "partial"] }, complete: boolean,
-      dimensions: object({ entities: array(string), start_year: integer, end_year: integer }), unit: string,
-      columns: { const: ["entity_id", "year", "value"] },
-      rows: array({ type: "array", prefixItems: [string, integer, { type: ["number", "null"] }], minItems: 3, maxItems: 3 }),
-      provenance: ref("Provenance"), license: ref("License"), source_terms: ref("License"), warnings: array(string), next_cursor: nullable(string) })
+    QueryResult: (() => {
+      const schema = object({ dataset_id: string, status: { enum: ["ok", "partial"] }, complete: boolean,
+        dimensions: object({ entities: array(string), start_year: integer, end_year: integer }), unit: string,
+        columns: { const: ["entity_id", "year", "value"] },
+        rows: array({ type: "array", prefixItems: [string, integer, { type: ["number", "null"] }], minItems: 3, maxItems: 3 }),
+        provenance: ref("Provenance"), license: ref("License"), source_terms: ref("License"), warnings: array(string), next_cursor: nullable(string) });
+      return { ...schema, properties: { ...schema.properties, observation_status: object({
+        numeric: integer, explicit_null: integer, absent_at_source: integer, uncollected: integer
+      }) } };
+    })()
   } }
 };
 if (import.meta.main) console.log(JSON.stringify(openapi, null, 2));

@@ -1,4 +1,4 @@
-export const datasetId = "^[a-z][a-z0-9-]{1,79}$";
+export const datasetId = "^(?:[a-z][a-z0-9-]{1,79}|ds_[a-z0-9]{8,64})$";
 export const cursorPattern = "^[A-Za-z0-9_-]{1,256}$";
 export const searchProperties = {
   q: { type: "string", maxLength: 120 },

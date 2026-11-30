@@ -17,7 +17,7 @@ export async function releasedCatalog(delivery: Delivery) {
         } };
       })
     },
-    context: { id: release.id, series, revoked, inventory, joins: policy.joins, read: delivery.read }
+    context: { id: release.id, series, revoked, inventory, joins: policy.joins, read: delivery.read, chunks: delivery.chunks }
   };
 }
 export async function releasedService(delivery: Delivery) {

@@ -1,3 +1,4 @@
+import type { MetadataRecord } from "../catalog/model.ts";
 import type { License } from "../license-engine/index.ts";
 
 export interface Dataset {
@@ -40,6 +41,7 @@ export interface Snapshot {
 }
 export interface Catalog {
   datasets: Dataset[];
+  metadata?: ReadonlyMap<string, MetadataRecord>;
   licenses: Record<string, License>;
   snapshots: Record<string, Snapshot>;
   baseLicense: License;

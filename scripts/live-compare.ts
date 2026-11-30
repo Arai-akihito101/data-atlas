@@ -20,8 +20,8 @@ await withCollectionLock(async () => {
     for (const unit of plan) {
       const entry = release.series[unit.dataset];
       const rows: Observation[] = [];
-      for (const chunk of entry.chunks) if (unit.region.includes(chunk.entity) && chunk.start <= unit.end && chunk.end >= unit.start) {
-        rows.push(...(await delivery.read(chunk)).filter(row => row[1] >= unit.start && row[1] <= unit.end));
+      for (const chunk of await delivery.chunks!(entry)) if (unit.region.some(region => region >= chunk.entity && region <= (chunk.last_entity ?? chunk.entity)) && chunk.start <= unit.end && chunk.end >= unit.start) {
+        rows.push(...(await delivery.read(chunk)).filter(row => unit.region.includes(row[0]) && row[1] >= unit.start && row[1] <= unit.end));
       }
       scopes.push({ id: unit.id, code: datasets.find(item => item.id === unit.dataset)!.code, entities: unit.region,
         start: unit.start, end: unit.end, revision: entry.provenance.source_updated_at, rows });

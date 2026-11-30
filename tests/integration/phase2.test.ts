@@ -1,3 +1,4 @@
+import { manifestKey } from "../../packages/delivery/model.ts";
 import { afterEach, expect, test } from "vitest";
 import { mkdtemp, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -73,13 +74,18 @@ test("search and describe read only index, query reads one overlapping chunk", a
   await published(backend);
   const local = localDelivery(backend).delivery;
   const reads: string[] = [];
-  const service = await releasedService({ current: local.current, async read(chunk) { reads.push(chunk.id); return local.read(chunk); } });
+  let manifests = 0;
+  const service = await releasedService({ ...local,
+    async chunks(entry) { manifests++; return local.chunks!(entry); },
+    async read(chunk) { reads.push(chunk.id); return local.read(chunk); } });
   await service.search({ q: "electricity" });
   expect(service.describe({ dataset_id: a }).coverage?.stored?.rows).toBe(100);
   expect(reads).toEqual([]);
+  expect(manifests).toBe(0);
   const result = await service.query({ ...input, dataset_id: a });
   expect(result.rows).toHaveLength(3);
   expect(reads).toHaveLength(1);
+  expect(manifests).toBe(1);
 });
 test("failed validation does not publish a partial release", async () => {
   const backend = await store();
@@ -214,4 +220,16 @@ test("a validated revision switches all consumers to a new release and invalidat
   const after = await releasedService(localDelivery(backend).delivery);
   expect((await after.query(query)).rows).toEqual([["JPN", 2020, 99]]);
   await expect(after.query({ ...query, cursor: first.next_cursor })).rejects.toMatchObject({ code: "INVALID_PARAMETER" });
+});
+
+test("corrupt observation manifest is rejected without affecting catalogue search", async () => {
+  const backend = await store();
+  await published(backend);
+  const reader = localDelivery(backend).delivery;
+  const { release } = await reader.current();
+  const manifest = release.series[a].manifest!;
+  await backend.write(manifestKey(manifest), encode({ version: 1, chunks: [] }));
+  const service = await releasedService(reader);
+  expect(await service.search({ q: "electricity" })).toMatchObject({ status: "ok" });
+  await expect(service.query({ ...input, dataset_id: a })).rejects.toThrow("Verified delivery");
 });

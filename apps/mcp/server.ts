@@ -7,7 +7,7 @@ import { AtlasError, failure } from "../../packages/core/errors.ts";
 import { datasetId, queryProperties, queryRequired, searchProperties, multiQueryProperties, multiQueryRequired, isMultiQuery } from "../../packages/core/inputs.ts";
 
 const { delivery } = localDelivery();
-const server = new Server({ name: "data-atlas", version: "0.3.0" }, { capabilities: { tools: {} } });
+const server = new Server({ name: "data-atlas", version: "0.4.0" }, { capabilities: { tools: {} } });
 const tools = [
   {
     name: "search_datasets",

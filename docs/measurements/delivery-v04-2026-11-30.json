@@ -1,0 +1,1214 @@
+{
+  "experiments": [
+    {
+      "layout": "A",
+      "scenario": "real",
+      "rows": 500,
+      "files": 67,
+      "payload_files": 60,
+      "data_bytes": 14805,
+      "raw_bytes": 14805,
+      "index_bytes": 6055,
+      "catalog_bytes": 23700,
+      "root_bytes": 134,
+      "total_bytes": 44694,
+      "generate_ms": 246.197,
+      "generate_cpu_ms": 369.906,
+      "peak_rss_kib": 103404,
+      "update_payload_before": 340,
+      "update_payload_after": 325,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 1531,
+          "median_ms": 0.596,
+          "p95_ms": 1.122,
+          "cpu_median_ms": 0.532,
+          "cpu_p95_ms": 1.105
+        },
+        {
+          "kind": "one-full",
+          "rows": 25,
+          "reads": 5,
+          "bytes": 2215,
+          "median_ms": 0.773,
+          "p95_ms": 1.416,
+          "cpu_median_ms": 0.667,
+          "cpu_p95_ms": 1.18
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 6,
+          "bytes": 2063,
+          "median_ms": 1.128,
+          "p95_ms": 2.067,
+          "cpu_median_ms": 0.899,
+          "cpu_p95_ms": 1.621
+        },
+        {
+          "kind": "four-long",
+          "rows": 100,
+          "reads": 14,
+          "bytes": 4723,
+          "median_ms": 2.776,
+          "p95_ms": 3.984,
+          "cpu_median_ms": 2.557,
+          "cpu_p95_ms": 4.302
+        },
+        {
+          "kind": "five-join",
+          "rows": 20,
+          "reads": 26,
+          "bytes": 9489,
+          "median_ms": 5.035,
+          "p95_ms": 7.774,
+          "cpu_median_ms": 4.657,
+          "cpu_p95_ms": 7.813
+        },
+        {
+          "kind": "search",
+          "rows": 21,
+          "reads": 1,
+          "bytes": 23700,
+          "median_ms": 0.236,
+          "p95_ms": 0.474,
+          "cpu_median_ms": 0.21,
+          "cpu_p95_ms": 0.477
+        }
+      ]
+    },
+    {
+      "layout": "B",
+      "scenario": "real",
+      "rows": 500,
+      "files": 27,
+      "payload_files": 20,
+      "data_bytes": 13021,
+      "raw_bytes": 13021,
+      "index_bytes": 2015,
+      "catalog_bytes": 23700,
+      "root_bytes": 134,
+      "total_bytes": 38870,
+      "generate_ms": 225.648,
+      "generate_cpu_ms": 315.819,
+      "peak_rss_kib": 103140,
+      "update_payload_before": 790,
+      "update_payload_after": 775,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 1325,
+          "median_ms": 0.657,
+          "p95_ms": 3.326,
+          "cpu_median_ms": 1.294,
+          "cpu_p95_ms": 2.912
+        },
+        {
+          "kind": "one-full",
+          "rows": 25,
+          "reads": 3,
+          "bytes": 1325,
+          "median_ms": 0.45,
+          "p95_ms": 1,
+          "cpu_median_ms": 0.35,
+          "cpu_p95_ms": 0.884
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 6,
+          "bytes": 3569,
+          "median_ms": 0.729,
+          "p95_ms": 0.923,
+          "cpu_median_ms": 0.61,
+          "cpu_p95_ms": 0.8
+        },
+        {
+          "kind": "four-long",
+          "rows": 100,
+          "reads": 6,
+          "bytes": 3569,
+          "median_ms": 0.805,
+          "p95_ms": 1.392,
+          "cpu_median_ms": 0.761,
+          "cpu_p95_ms": 1.385
+        },
+        {
+          "kind": "five-join",
+          "rows": 20,
+          "reads": 26,
+          "bytes": 15170,
+          "median_ms": 4.372,
+          "p95_ms": 5.94,
+          "cpu_median_ms": 4.024,
+          "cpu_p95_ms": 5.651
+        },
+        {
+          "kind": "search",
+          "rows": 21,
+          "reads": 1,
+          "bytes": 23700,
+          "median_ms": 0.176,
+          "p95_ms": 0.384,
+          "cpu_median_ms": 0.156,
+          "cpu_p95_ms": 0.397
+        }
+      ]
+    },
+    {
+      "layout": "C",
+      "scenario": "real",
+      "rows": 500,
+      "files": 12,
+      "payload_files": 5,
+      "data_bytes": 12352,
+      "raw_bytes": 12352,
+      "index_bytes": 510,
+      "catalog_bytes": 23700,
+      "root_bytes": 134,
+      "total_bytes": 36696,
+      "generate_ms": 202.976,
+      "generate_cpu_ms": 278.356,
+      "peak_rss_kib": 101604,
+      "update_payload_before": 2902,
+      "update_payload_after": 2887,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 3138,
+          "median_ms": 0.475,
+          "p95_ms": 1.179,
+          "cpu_median_ms": 0.41,
+          "cpu_p95_ms": 1.486
+        },
+        {
+          "kind": "one-full",
+          "rows": 25,
+          "reads": 3,
+          "bytes": 3138,
+          "median_ms": 0.397,
+          "p95_ms": 0.696,
+          "cpu_median_ms": 0.35,
+          "cpu_p95_ms": 0.58
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 3,
+          "bytes": 3138,
+          "median_ms": 0.421,
+          "p95_ms": 2.423,
+          "cpu_median_ms": 0.362,
+          "cpu_p95_ms": 0.773
+        },
+        {
+          "kind": "four-long",
+          "rows": 100,
+          "reads": 3,
+          "bytes": 3138,
+          "median_ms": 0.582,
+          "p95_ms": 1.382,
+          "cpu_median_ms": 0.435,
+          "cpu_p95_ms": 1.246
+        },
+        {
+          "kind": "five-join",
+          "rows": 20,
+          "reads": 11,
+          "bytes": 12996,
+          "median_ms": 2.165,
+          "p95_ms": 4.189,
+          "cpu_median_ms": 1.666,
+          "cpu_p95_ms": 5.018
+        },
+        {
+          "kind": "search",
+          "rows": 21,
+          "reads": 1,
+          "bytes": 23700,
+          "median_ms": 0.232,
+          "p95_ms": 0.44,
+          "cpu_median_ms": 0.197,
+          "cpu_p95_ms": 0.446
+        }
+      ]
+    },
+    {
+      "layout": "D",
+      "scenario": "real",
+      "rows": 500,
+      "files": 12,
+      "payload_files": 5,
+      "data_bytes": 9562,
+      "raw_bytes": 9562,
+      "index_bytes": 510,
+      "catalog_bytes": 23700,
+      "root_bytes": 134,
+      "total_bytes": 33906,
+      "generate_ms": 203.997,
+      "generate_cpu_ms": 284.76,
+      "peak_rss_kib": 99164,
+      "update_payload_before": 2344,
+      "update_payload_after": 2329,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 2580,
+          "median_ms": 0.486,
+          "p95_ms": 1.269,
+          "cpu_median_ms": 0.438,
+          "cpu_p95_ms": 1.439
+        },
+        {
+          "kind": "one-full",
+          "rows": 25,
+          "reads": 3,
+          "bytes": 2580,
+          "median_ms": 0.525,
+          "p95_ms": 0.879,
+          "cpu_median_ms": 0.454,
+          "cpu_p95_ms": 1.156
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 3,
+          "bytes": 2580,
+          "median_ms": 0.51,
+          "p95_ms": 2.129,
+          "cpu_median_ms": 0.438,
+          "cpu_p95_ms": 1.118
+        },
+        {
+          "kind": "four-long",
+          "rows": 100,
+          "reads": 3,
+          "bytes": 2580,
+          "median_ms": 0.388,
+          "p95_ms": 0.603,
+          "cpu_median_ms": 0.332,
+          "cpu_p95_ms": 0.866
+        },
+        {
+          "kind": "five-join",
+          "rows": 20,
+          "reads": 11,
+          "bytes": 10206,
+          "median_ms": 1.713,
+          "p95_ms": 2.813,
+          "cpu_median_ms": 1.618,
+          "cpu_p95_ms": 4.996
+        },
+        {
+          "kind": "search",
+          "rows": 21,
+          "reads": 1,
+          "bytes": 23700,
+          "median_ms": 0.177,
+          "p95_ms": 0.665,
+          "cpu_median_ms": 0.173,
+          "cpu_p95_ms": 0.664
+        }
+      ]
+    },
+    {
+      "layout": "E",
+      "scenario": "real",
+      "rows": 500,
+      "files": 12,
+      "payload_files": 5,
+      "data_bytes": 3667,
+      "raw_bytes": 9562,
+      "index_bytes": 508,
+      "catalog_bytes": 23700,
+      "root_bytes": 134,
+      "total_bytes": 28009,
+      "generate_ms": 237.2,
+      "generate_cpu_ms": 326.824,
+      "peak_rss_kib": 102492,
+      "update_payload_before": 1054,
+      "update_payload_after": 1048,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 1290,
+          "median_ms": 0.793,
+          "p95_ms": 1.405,
+          "cpu_median_ms": 0.668,
+          "cpu_p95_ms": 1.539
+        },
+        {
+          "kind": "one-full",
+          "rows": 25,
+          "reads": 3,
+          "bytes": 1290,
+          "median_ms": 0.566,
+          "p95_ms": 0.793,
+          "cpu_median_ms": 0.49,
+          "cpu_p95_ms": 0.703
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 3,
+          "bytes": 1290,
+          "median_ms": 0.783,
+          "p95_ms": 1.687,
+          "cpu_median_ms": 0.549,
+          "cpu_p95_ms": 1.536
+        },
+        {
+          "kind": "four-long",
+          "rows": 100,
+          "reads": 3,
+          "bytes": 1290,
+          "median_ms": 0.751,
+          "p95_ms": 1.453,
+          "cpu_median_ms": 0.625,
+          "cpu_p95_ms": 1.423
+        },
+        {
+          "kind": "five-join",
+          "rows": 20,
+          "reads": 11,
+          "bytes": 4309,
+          "median_ms": 2.543,
+          "p95_ms": 4.732,
+          "cpu_median_ms": 2.229,
+          "cpu_p95_ms": 5.48
+        },
+        {
+          "kind": "search",
+          "rows": 21,
+          "reads": 1,
+          "bytes": 23700,
+          "median_ms": 0.255,
+          "p95_ms": 0.515,
+          "cpu_median_ms": 0.227,
+          "cpu_p95_ms": 0.641
+        }
+      ]
+    },
+    {
+      "layout": "A",
+      "scenario": "million",
+      "rows": 1000000,
+      "files": 100012,
+      "payload_files": 100000,
+      "data_bytes": 25134124,
+      "raw_bytes": 25134124,
+      "index_bytes": 10388900,
+      "catalog_bytes": 12531,
+      "root_bytes": 191,
+      "total_bytes": 35535746,
+      "generate_ms": 6606.251,
+      "generate_cpu_ms": 12276.139,
+      "peak_rss_kib": 400104,
+      "update_payload_before": 225,
+      "update_payload_after": 223,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 1029307,
+          "median_ms": 9.397,
+          "p95_ms": 14.538,
+          "cpu_median_ms": 11.625,
+          "cpu_p95_ms": 20.921
+        },
+        {
+          "kind": "one-full",
+          "rows": 100,
+          "reads": 12,
+          "bytes": 1031330,
+          "median_ms": 7.973,
+          "p95_ms": 18.591,
+          "cpu_median_ms": 7.677,
+          "cpu_p95_ms": 30.369
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 6,
+          "bytes": 1029982,
+          "median_ms": 7.22,
+          "p95_ms": 10.437,
+          "cpu_median_ms": 7.056,
+          "cpu_p95_ms": 10.895
+        },
+        {
+          "kind": "four-long",
+          "rows": 100,
+          "reads": 14,
+          "bytes": 1031778,
+          "median_ms": 9.259,
+          "p95_ms": 12.203,
+          "cpu_median_ms": 8.809,
+          "cpu_p95_ms": 12.724
+        },
+        {
+          "kind": "five-join",
+          "rows": 20,
+          "reads": 26,
+          "bytes": 5194066,
+          "median_ms": 37.167,
+          "p95_ms": 77,
+          "cpu_median_ms": 36.026,
+          "cpu_p95_ms": 162.372
+        },
+        {
+          "kind": "search",
+          "rows": 10,
+          "reads": 1,
+          "bytes": 12531,
+          "median_ms": 0.179,
+          "p95_ms": 0.625,
+          "cpu_median_ms": 0.162,
+          "cpu_p95_ms": 0.406
+        }
+      ]
+    },
+    {
+      "layout": "B",
+      "scenario": "million",
+      "rows": 1000000,
+      "files": 10012,
+      "payload_files": 10000,
+      "data_bytes": 21804124,
+      "raw_bytes": 21804124,
+      "index_bytes": 1038900,
+      "catalog_bytes": 12531,
+      "root_bytes": 191,
+      "total_bytes": 22855746,
+      "generate_ms": 3981.145,
+      "generate_cpu_ms": 7685.772,
+      "peak_rss_kib": 235600,
+      "update_payload_before": 1915,
+      "update_payload_after": 1913,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 104997,
+          "median_ms": 2.815,
+          "p95_ms": 8.498,
+          "cpu_median_ms": 2.637,
+          "cpu_p95_ms": 9.614
+        },
+        {
+          "kind": "one-full",
+          "rows": 100,
+          "reads": 3,
+          "bytes": 104997,
+          "median_ms": 2.544,
+          "p95_ms": 6.336,
+          "cpu_median_ms": 2.41,
+          "cpu_p95_ms": 6.531
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 6,
+          "bytes": 110742,
+          "median_ms": 3.737,
+          "p95_ms": 6.493,
+          "cpu_median_ms": 3.519,
+          "cpu_p95_ms": 6.7
+        },
+        {
+          "kind": "four-long",
+          "rows": 100,
+          "reads": 6,
+          "bytes": 110742,
+          "median_ms": 3.31,
+          "p95_ms": 5.502,
+          "cpu_median_ms": 3.174,
+          "cpu_p95_ms": 4.978
+        },
+        {
+          "kind": "five-join",
+          "rows": 20,
+          "reads": 26,
+          "bytes": 562090,
+          "median_ms": 17.2,
+          "p95_ms": 27.965,
+          "cpu_median_ms": 16.567,
+          "cpu_p95_ms": 35.753
+        },
+        {
+          "kind": "search",
+          "rows": 10,
+          "reads": 1,
+          "bytes": 12531,
+          "median_ms": 0.288,
+          "p95_ms": 0.385,
+          "cpu_median_ms": 0.215,
+          "cpu_p95_ms": 0.317
+        }
+      ]
+    },
+    {
+      "layout": "C",
+      "scenario": "million",
+      "rows": 1000000,
+      "files": 642,
+      "payload_files": 630,
+      "data_bytes": 21457434,
+      "raw_bytes": 21457434,
+      "index_bytes": 65420,
+      "catalog_bytes": 12531,
+      "root_bytes": 191,
+      "total_bytes": 21535576,
+      "generate_ms": 1129.577,
+      "generate_cpu_ms": 1729.384,
+      "peak_rss_kib": 228048,
+      "update_payload_before": 30089,
+      "update_payload_after": 30087,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 36760,
+          "median_ms": 2.269,
+          "p95_ms": 8.705,
+          "cpu_median_ms": 2.176,
+          "cpu_p95_ms": 13.443
+        },
+        {
+          "kind": "one-full",
+          "rows": 100,
+          "reads": 3,
+          "bytes": 36760,
+          "median_ms": 2.28,
+          "p95_ms": 3.165,
+          "cpu_median_ms": 2.21,
+          "cpu_p95_ms": 3.061
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 3,
+          "bytes": 36760,
+          "median_ms": 2.429,
+          "p95_ms": 3.057,
+          "cpu_median_ms": 2.34,
+          "cpu_p95_ms": 2.888
+        },
+        {
+          "kind": "four-long",
+          "rows": 100,
+          "reads": 3,
+          "bytes": 36760,
+          "median_ms": 2.674,
+          "p95_ms": 4.979,
+          "cpu_median_ms": 2.617,
+          "cpu_p95_ms": 5.721
+        },
+        {
+          "kind": "five-join",
+          "rows": 20,
+          "reads": 11,
+          "bytes": 202107,
+          "median_ms": 13.24,
+          "p95_ms": 25.581,
+          "cpu_median_ms": 12.978,
+          "cpu_p95_ms": 25.203
+        },
+        {
+          "kind": "search",
+          "rows": 10,
+          "reads": 1,
+          "bytes": 12531,
+          "median_ms": 0.208,
+          "p95_ms": 1.236,
+          "cpu_median_ms": 0.185,
+          "cpu_p95_ms": 0.476
+        }
+      ]
+    },
+    {
+      "layout": "D",
+      "scenario": "million",
+      "rows": 1000000,
+      "files": 642,
+      "payload_files": 630,
+      "data_bytes": 15558694,
+      "raw_bytes": 15558694,
+      "index_bytes": 65420,
+      "catalog_bytes": 12531,
+      "root_bytes": 191,
+      "total_bytes": 15636836,
+      "generate_ms": 1001.889,
+      "generate_cpu_ms": 1560.381,
+      "peak_rss_kib": 233048,
+      "update_payload_before": 20651,
+      "update_payload_after": 20649,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 27322,
+          "median_ms": 2.133,
+          "p95_ms": 3.951,
+          "cpu_median_ms": 2.058,
+          "cpu_p95_ms": 5.828
+        },
+        {
+          "kind": "one-full",
+          "rows": 100,
+          "reads": 3,
+          "bytes": 27322,
+          "median_ms": 1.993,
+          "p95_ms": 2.675,
+          "cpu_median_ms": 1.926,
+          "cpu_p95_ms": 2.44
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 3,
+          "bytes": 27322,
+          "median_ms": 2.263,
+          "p95_ms": 3.442,
+          "cpu_median_ms": 2.129,
+          "cpu_p95_ms": 3.206
+        },
+        {
+          "kind": "four-long",
+          "rows": 100,
+          "reads": 3,
+          "bytes": 27322,
+          "median_ms": 2.49,
+          "p95_ms": 4.867,
+          "cpu_median_ms": 2.367,
+          "cpu_p95_ms": 4.965
+        },
+        {
+          "kind": "five-join",
+          "rows": 20,
+          "reads": 11,
+          "bytes": 154917,
+          "median_ms": 13.489,
+          "p95_ms": 18.315,
+          "cpu_median_ms": 12.254,
+          "cpu_p95_ms": 17.247
+        },
+        {
+          "kind": "search",
+          "rows": 10,
+          "reads": 1,
+          "bytes": 12531,
+          "median_ms": 0.305,
+          "p95_ms": 2.484,
+          "cpu_median_ms": 0.175,
+          "cpu_p95_ms": 0.386
+        }
+      ]
+    },
+    {
+      "layout": "E",
+      "scenario": "million",
+      "rows": 1000000,
+      "files": 642,
+      "payload_files": 630,
+      "data_bytes": 2631371,
+      "raw_bytes": 15558694,
+      "index_bytes": 64790,
+      "catalog_bytes": 12531,
+      "root_bytes": 191,
+      "total_bytes": 2708883,
+      "generate_ms": 1421.377,
+      "generate_cpu_ms": 1979.628,
+      "peak_rss_kib": 276528,
+      "update_payload_before": 3992,
+      "update_payload_after": 3997,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 10600,
+          "median_ms": 2.515,
+          "p95_ms": 4.645,
+          "cpu_median_ms": 2.452,
+          "cpu_p95_ms": 6.039
+        },
+        {
+          "kind": "one-full",
+          "rows": 100,
+          "reads": 3,
+          "bytes": 10600,
+          "median_ms": 2.436,
+          "p95_ms": 3.241,
+          "cpu_median_ms": 2.336,
+          "cpu_p95_ms": 2.872
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 3,
+          "bytes": 10600,
+          "median_ms": 2.676,
+          "p95_ms": 3.283,
+          "cpu_median_ms": 2.553,
+          "cpu_p95_ms": 2.987
+        },
+        {
+          "kind": "four-long",
+          "rows": 100,
+          "reads": 3,
+          "bytes": 10600,
+          "median_ms": 2.719,
+          "p95_ms": 8.737,
+          "cpu_median_ms": 2.488,
+          "cpu_p95_ms": 5.039
+        },
+        {
+          "kind": "five-join",
+          "rows": 20,
+          "reads": 11,
+          "bytes": 53199,
+          "median_ms": 11.734,
+          "p95_ms": 16.013,
+          "cpu_median_ms": 11.265,
+          "cpu_p95_ms": 15.031
+        },
+        {
+          "kind": "search",
+          "rows": 10,
+          "reads": 1,
+          "bytes": 12531,
+          "median_ms": 0.175,
+          "p95_ms": 0.424,
+          "cpu_median_ms": 0.16,
+          "cpu_p95_ms": 0.329
+        }
+      ]
+    },
+    {
+      "layout": "A",
+      "scenario": "many",
+      "rows": 1255212,
+      "files": 156102,
+      "payload_files": 156000,
+      "data_bytes": 44107365,
+      "raw_bytes": 44107365,
+      "index_bytes": 16268987,
+      "catalog_bytes": 125481,
+      "root_bytes": 2081,
+      "total_bytes": 60503914,
+      "generate_ms": 33561.253,
+      "generate_cpu_ms": 66574.245,
+      "peak_rss_kib": 251384,
+      "update_payload_before": 194,
+      "update_payload_after": 178,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 161816,
+          "median_ms": 2.573,
+          "p95_ms": 6.376,
+          "cpu_median_ms": 2.471,
+          "cpu_p95_ms": 7.358
+        },
+        {
+          "kind": "one-full",
+          "rows": 48,
+          "reads": 8,
+          "bytes": 163352,
+          "median_ms": 3.09,
+          "p95_ms": 8.576,
+          "cpu_median_ms": 2.816,
+          "cpu_p95_ms": 9.35
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 6,
+          "bytes": 162386,
+          "median_ms": 2.371,
+          "p95_ms": 4.188,
+          "cpu_median_ms": 2.231,
+          "cpu_p95_ms": 4.121
+        },
+        {
+          "kind": "four-long",
+          "rows": 96,
+          "reads": 14,
+          "bytes": 165019,
+          "median_ms": 4.644,
+          "p95_ms": 10.284,
+          "cpu_median_ms": 7.645,
+          "cpu_p95_ms": 9.909
+        },
+        {
+          "kind": "five-join",
+          "rows": 14,
+          "reads": 26,
+          "bytes": 807924,
+          "median_ms": 10.543,
+          "p95_ms": 33.113,
+          "cpu_median_ms": 9.959,
+          "cpu_p95_ms": 24.454
+        },
+        {
+          "kind": "search",
+          "rows": 100,
+          "reads": 1,
+          "bytes": 125481,
+          "median_ms": 0.766,
+          "p95_ms": 24.403,
+          "cpu_median_ms": 0.706,
+          "cpu_p95_ms": 0.943
+        }
+      ]
+    },
+    {
+      "layout": "B",
+      "scenario": "many",
+      "rows": 1255212,
+      "files": 26102,
+      "payload_files": 26000,
+      "data_bytes": 39180365,
+      "raw_bytes": 39180365,
+      "index_bytes": 2718990,
+      "catalog_bytes": 125481,
+      "root_bytes": 2081,
+      "total_bytes": 42026917,
+      "generate_ms": 12344.776,
+      "generate_cpu_ms": 16915.529,
+      "peak_rss_kib": 198760,
+      "update_payload_before": 1515,
+      "update_payload_after": 1499,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 30267,
+          "median_ms": 1.531,
+          "p95_ms": 8.272,
+          "cpu_median_ms": 1.405,
+          "cpu_p95_ms": 10.937
+        },
+        {
+          "kind": "one-full",
+          "rows": 48,
+          "reads": 3,
+          "bytes": 30267,
+          "median_ms": 2.396,
+          "p95_ms": 5.186,
+          "cpu_median_ms": 2.123,
+          "cpu_p95_ms": 4.918
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 6,
+          "bytes": 34714,
+          "median_ms": 1.414,
+          "p95_ms": 11.318,
+          "cpu_median_ms": 1.296,
+          "cpu_p95_ms": 7.699
+        },
+        {
+          "kind": "four-long",
+          "rows": 96,
+          "reads": 6,
+          "bytes": 34714,
+          "median_ms": 1.346,
+          "p95_ms": 5.662,
+          "cpu_median_ms": 1.236,
+          "cpu_p95_ms": 3.138
+        },
+        {
+          "kind": "five-join",
+          "rows": 14,
+          "reads": 26,
+          "bytes": 166283,
+          "median_ms": 8.219,
+          "p95_ms": 17.099,
+          "cpu_median_ms": 6.77,
+          "cpu_p95_ms": 12.218
+        },
+        {
+          "kind": "search",
+          "rows": 100,
+          "reads": 1,
+          "bytes": 125481,
+          "median_ms": 0.884,
+          "p95_ms": 3.004,
+          "cpu_median_ms": 0.866,
+          "cpu_p95_ms": 3.008
+        }
+      ]
+    },
+    {
+      "layout": "C",
+      "scenario": "many",
+      "rows": 1255212,
+      "files": 902,
+      "payload_files": 800,
+      "data_bytes": 38225285,
+      "raw_bytes": 38225285,
+      "index_bytes": 83190,
+      "catalog_bytes": 125481,
+      "root_bytes": 2081,
+      "total_bytes": 38436037,
+      "generate_ms": 1172.668,
+      "generate_cpu_ms": 1741.293,
+      "peak_rss_kib": 197788,
+      "update_payload_before": 48801,
+      "update_payload_after": 48785,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 51699,
+          "median_ms": 1.319,
+          "p95_ms": 2.508,
+          "cpu_median_ms": 1.097,
+          "cpu_p95_ms": 3.075
+        },
+        {
+          "kind": "one-full",
+          "rows": 48,
+          "reads": 3,
+          "bytes": 51699,
+          "median_ms": 0.993,
+          "p95_ms": 1.253,
+          "cpu_median_ms": 0.913,
+          "cpu_p95_ms": 1.429
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 3,
+          "bytes": 51699,
+          "median_ms": 1.026,
+          "p95_ms": 1.372,
+          "cpu_median_ms": 0.986,
+          "cpu_p95_ms": 1.273
+        },
+        {
+          "kind": "four-long",
+          "rows": 96,
+          "reads": 3,
+          "bytes": 51699,
+          "median_ms": 1.092,
+          "p95_ms": 1.718,
+          "cpu_median_ms": 0.974,
+          "cpu_p95_ms": 1.888
+        },
+        {
+          "kind": "five-join",
+          "rows": 14,
+          "reads": 11,
+          "bytes": 250198,
+          "median_ms": 4.557,
+          "p95_ms": 6.577,
+          "cpu_median_ms": 4.27,
+          "cpu_p95_ms": 5.778
+        },
+        {
+          "kind": "search",
+          "rows": 100,
+          "reads": 1,
+          "bytes": 125481,
+          "median_ms": 0.817,
+          "p95_ms": 1.468,
+          "cpu_median_ms": 0.771,
+          "cpu_p95_ms": 1.443
+        }
+      ]
+    },
+    {
+      "layout": "D",
+      "scenario": "many",
+      "rows": 1255212,
+      "files": 902,
+      "payload_files": 800,
+      "data_bytes": 30962473,
+      "raw_bytes": 30962473,
+      "index_bytes": 83190,
+      "catalog_bytes": 125481,
+      "root_bytes": 2081,
+      "total_bytes": 31173225,
+      "generate_ms": 1128.117,
+      "generate_cpu_ms": 1639.098,
+      "peak_rss_kib": 159432,
+      "update_payload_before": 39543,
+      "update_payload_after": 39527,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 42441,
+          "median_ms": 1.294,
+          "p95_ms": 5.032,
+          "cpu_median_ms": 1.15,
+          "cpu_p95_ms": 6.59
+        },
+        {
+          "kind": "one-full",
+          "rows": 48,
+          "reads": 3,
+          "bytes": 42441,
+          "median_ms": 1.087,
+          "p95_ms": 1.547,
+          "cpu_median_ms": 0.952,
+          "cpu_p95_ms": 1.753
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 3,
+          "bytes": 42441,
+          "median_ms": 1.053,
+          "p95_ms": 1.476,
+          "cpu_median_ms": 0.96,
+          "cpu_p95_ms": 1.525
+        },
+        {
+          "kind": "four-long",
+          "rows": 96,
+          "reads": 3,
+          "bytes": 42441,
+          "median_ms": 1.023,
+          "p95_ms": 1.272,
+          "cpu_median_ms": 0.93,
+          "cpu_p95_ms": 1.223
+        },
+        {
+          "kind": "five-join",
+          "rows": 14,
+          "reads": 11,
+          "bytes": 203908,
+          "median_ms": 5.264,
+          "p95_ms": 6.943,
+          "cpu_median_ms": 4.573,
+          "cpu_p95_ms": 6.267
+        },
+        {
+          "kind": "search",
+          "rows": 100,
+          "reads": 1,
+          "bytes": 125481,
+          "median_ms": 0.916,
+          "p95_ms": 1.486,
+          "cpu_median_ms": 0.821,
+          "cpu_p95_ms": 1.232
+        }
+      ]
+    },
+    {
+      "layout": "E",
+      "scenario": "many",
+      "rows": 1255212,
+      "files": 902,
+      "payload_files": 800,
+      "data_bytes": 7843237,
+      "raw_bytes": 30962473,
+      "index_bytes": 82684,
+      "catalog_bytes": 125481,
+      "root_bytes": 2081,
+      "total_bytes": 8053483,
+      "generate_ms": 2472.691,
+      "generate_cpu_ms": 3101.058,
+      "peak_rss_kib": 271024,
+      "update_payload_before": 10013,
+      "update_payload_after": 10007,
+      "queries": [
+        {
+          "kind": "one-point",
+          "rows": 1,
+          "reads": 3,
+          "bytes": 12906,
+          "median_ms": 1.339,
+          "p95_ms": 2.616,
+          "cpu_median_ms": 1.266,
+          "cpu_p95_ms": 3.657
+        },
+        {
+          "kind": "one-full",
+          "rows": 48,
+          "reads": 3,
+          "bytes": 12906,
+          "median_ms": 1.21,
+          "p95_ms": 1.623,
+          "cpu_median_ms": 1.139,
+          "cpu_p95_ms": 2.047
+        },
+        {
+          "kind": "four-point",
+          "rows": 4,
+          "reads": 3,
+          "bytes": 12906,
+          "median_ms": 1.358,
+          "p95_ms": 2.408,
+          "cpu_median_ms": 1.276,
+          "cpu_p95_ms": 2.488
+        },
+        {
+          "kind": "four-long",
+          "rows": 96,
+          "reads": 3,
+          "bytes": 12906,
+          "median_ms": 1.286,
+          "p95_ms": 1.791,
+          "cpu_median_ms": 1.216,
+          "cpu_p95_ms": 1.664
+        },
+        {
+          "kind": "five-join",
+          "rows": 14,
+          "reads": 11,
+          "bytes": 56159,
+          "median_ms": 5.944,
+          "p95_ms": 7.876,
+          "cpu_median_ms": 5.594,
+          "cpu_p95_ms": 7.171
+        },
+        {
+          "kind": "search",
+          "rows": 100,
+          "reads": 1,
+          "bytes": 125481,
+          "median_ms": 0.687,
+          "p95_ms": 0.908,
+          "cpu_median_ms": 0.631,
+          "cpu_p95_ms": 1.024
+        }
+      ]
+    }
+  ],
+  "integrated": {
+    "rows": 1000000,
+    "payload_files": 630,
+    "manifest_files": 10,
+    "root_bytes": 244785,
+    "build_ms": 2746.2878229999997,
+    "query_rows": 100,
+    "joined_rows": 20,
+    "peak_rss_kib": 253212
+  }
+}

@@ -166,7 +166,20 @@ async function describe(id: string, focus = false) {
       startInput.value = String(Math.max(dataset.period.start_year, dataset.period.end_year - 4));
       endInput.value = String(dataset.period.end_year);
     }
-    if (dataForm.hidden) queryStatus.textContent = dataset.capabilities.licensed ? "収録データの準備中です。" : errorText.LICENSE_RESTRICTED;
+    if (dataForm.hidden) {
+      if (dataset.metadata) {
+        queryStatus.textContent = "このデータ型は年次観測値の取得に未対応です。";
+        for (const reference of dataset.metadata.assets.flatMap(asset => asset.access)) {
+          const link = document.createElement("a");
+          link.textContent = " 配布元を開く";
+          link.href = reference.url;
+          link.rel = "noreferrer";
+          queryStatus.append(link);
+        }
+      } else {
+        queryStatus.textContent = dataset.capabilities.licensed ? "収録データの準備中です。" : errorText.LICENSE_RESTRICTED;
+      }
+    }
     note.hidden = true;
     panel.hidden = false;
     if (focus) byId("dataset-title").focus({ preventScroll: true });
