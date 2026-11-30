@@ -1,39 +1,38 @@
-import assert from "node:assert/strict";
-import { setTimeout as delay } from "node:timers/promises";
+import { compareScopes } from "./compare-scopes.ts";
+import type { Scope } from "./compare-scopes.ts";
+import { readFile } from "node:fs/promises";
 import { configuredTransport } from "../packages/connector-runtime/transport.ts";
-import { decodePage } from "../packages/connector-runtime/world-bank-envelope.ts";
-import { normalizeWorldBank } from "../packages/normalizers/world-bank.ts";
 import { validateRegistry } from "./validate.ts";
 import { withCollectionLock } from "./live-lock.ts";
+import { localDelivery } from "../packages/delivery/local.ts";
+import { validatePlan } from "./collection-plan.ts";
+import type { Observation } from "../packages/core/types.ts";
 
 await withCollectionLock(async () => {
   const { datasets, snapshots, connector } = validateRegistry();
-  const transport = configuredTransport();
-  let checked = 0;
-  for (const [id, snapshot] of Object.entries(snapshots)) {
-    const dataset = datasets.find(item => item.id === id)!;
-    const entities = Object.keys(snapshot.entities);
-    const start = Math.min(...snapshot.rows.map(row => row[1]));
-    const end = Math.max(...snapshot.rows.map(row => row[1]));
-    const url = new URL(snapshot.provenance.source_url);
-    url.searchParams.set("per_page", "50");
-    const live: unknown[] = [];
-    for (let page = 1, pages = 1; page <= pages; page++) {
-      url.searchParams.set("page", String(page));
-      await delay(connector.rate_limit.min_interval_ms);
-      const response = await transport(url, connector);
-      assert.equal(response.status, 200, "Stop on any upstream error");
-      const decoded = decodePage(JSON.parse(response.body.toString("utf8")), page, connector.pagination.max_pages);
-      assert.equal(decoded.total, snapshot.rows.length);
-      assert.equal(decoded.updated, snapshot.provenance.source_updated_at, "Source revision has changed. Review before refreshing.");
-      pages = decoded.pages;
-      live.push(...decoded.records);
+  const planPath = process.env.ATLAS_COLLECTION_PLAN;
+  const scopes: Scope[] = [];
+  const { delivery } = localDelivery();
+  if (planPath) {
+    const { release, revoked } = await delivery.current();
+    const plan = validatePlan(JSON.parse(await readFile(planPath, "utf8")), id => !revoked.includes(id) &&
+      Object.hasOwn(release.series, id) && datasets.some(item => item.id === id && item.capabilities.licensed));
+    for (const unit of plan) {
+      const entry = release.series[unit.dataset];
+      const rows: Observation[] = [];
+      for (const chunk of entry.chunks) if (unit.region.includes(chunk.entity) && chunk.start <= unit.end && chunk.end >= unit.start) {
+        rows.push(...(await delivery.read(chunk)).filter(row => row[1] >= unit.start && row[1] <= unit.end));
+      }
+      scopes.push({ id: unit.id, code: datasets.find(item => item.id === unit.dataset)!.code, entities: unit.region,
+        start: unit.start, end: unit.end, revision: entry.provenance.source_updated_at, rows });
     }
-    const actual = normalizeWorldBank(live, dataset.code, entities, start, end);
-    assert.deepEqual(actual, { rows: snapshot.rows, entities: snapshot.entities });
-    checked += actual.rows.length;
-    console.log(`${id}: ${actual.rows.length} matching rows`);
+  } else {
+    for (const [id, snapshot] of Object.entries(snapshots)) {
+      const years = snapshot.rows.map(row => row[1]);
+      scopes.push({ id, code: datasets.find(item => item.id === id)!.code, entities: Object.keys(snapshot.entities),
+        start: Math.min(...years), end: Math.max(...years), revision: snapshot.provenance.source_updated_at, rows: snapshot.rows });
+    }
   }
-  assert.ok(checked > 0, "A snapshot is required for an original-source comparison");
-  console.log(`Live comparison: ${checked} rows matched exactly`);
+  const report = await compareScopes(scopes, connector, configuredTransport());
+  console.log(JSON.stringify(report, null, 2));
 });

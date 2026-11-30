@@ -1,0 +1,99 @@
+{
+  "date_utc": "2026-11-30",
+  "verification": "independent live comparison of all existing observations using page size 50",
+  "status": "matched",
+  "requests": 10,
+  "series": [
+    {
+      "dataset_id": "wdi-nv-agr-totl-cd",
+      "source_revision": "2026-11-11",
+      "source_url": "https://api.worldbank.org/v2/country/BRA;DEU;JPN;USA/indicator/NV.AGR.TOTL.CD?source=2&format=json&date=2000%3A2024&per_page=100",
+      "entities": [
+        "BRA",
+        "DEU",
+        "JPN",
+        "USA"
+      ],
+      "first_year": 2000,
+      "last_year": 2024,
+      "rows": 100,
+      "explicit_nulls": 3,
+      "absent_keys": 0,
+      "normalized_rows_sha256": "b469ab781f1228e5c132ebd079761efe7edb420d85fbfa9406dfa9a3e0b63d7a"
+    },
+    {
+      "dataset_id": "wdi-eg-elc-accs-zs",
+      "source_revision": "2026-11-11",
+      "source_url": "https://api.worldbank.org/v2/country/BRA;DEU;JPN;USA/indicator/EG.ELC.ACCS.ZS?source=2&format=json&date=2000%3A2024&per_page=100",
+      "entities": [
+        "BRA",
+        "DEU",
+        "JPN",
+        "USA"
+      ],
+      "first_year": 2000,
+      "last_year": 2024,
+      "rows": 100,
+      "explicit_nulls": 0,
+      "absent_keys": 0,
+      "normalized_rows_sha256": "a9074d1c77e8dbbdba46197491032a4564eb510cc26a2374b328f3c5931671ec"
+    },
+    {
+      "dataset_id": "wdi-ne-exp-gnfs-cd",
+      "source_revision": "2026-11-11",
+      "source_url": "https://api.worldbank.org/v2/country/BRA;DEU;JPN;USA/indicator/NE.EXP.GNFS.CD?source=2&format=json&date=2000%3A2024&per_page=100",
+      "entities": [
+        "BRA",
+        "DEU",
+        "JPN",
+        "USA"
+      ],
+      "first_year": 2000,
+      "last_year": 2024,
+      "rows": 100,
+      "explicit_nulls": 0,
+      "absent_keys": 0,
+      "normalized_rows_sha256": "e7504edc4540eb5461c9f87cc84f7552a92dd5936aab0a6cd0302d1e47d8492a"
+    },
+    {
+      "dataset_id": "wdi-ne-imp-gnfs-cd",
+      "source_revision": "2026-11-11",
+      "source_url": "https://api.worldbank.org/v2/country/BRA;DEU;JPN;USA/indicator/NE.IMP.GNFS.CD?source=2&format=json&date=2000%3A2024&per_page=100",
+      "entities": [
+        "BRA",
+        "DEU",
+        "JPN",
+        "USA"
+      ],
+      "first_year": 2000,
+      "last_year": 2024,
+      "rows": 100,
+      "explicit_nulls": 0,
+      "absent_keys": 0,
+      "normalized_rows_sha256": "d50f68c698d416fbf2754eb3ff29cb37aab1931b415518846ba550fe8cb7c238"
+    },
+    {
+      "dataset_id": "wdi-eg-elc-accs-ur-zs",
+      "source_revision": "2026-11-11",
+      "source_url": "https://api.worldbank.org/v2/country/BRA;DEU;JPN;USA/indicator/EG.ELC.ACCS.UR.ZS?source=2&format=json&date=2000%3A2024&per_page=100",
+      "entities": [
+        "BRA",
+        "DEU",
+        "JPN",
+        "USA"
+      ],
+      "first_year": 2000,
+      "last_year": 2024,
+      "rows": 100,
+      "explicit_nulls": 0,
+      "absent_keys": 0,
+      "normalized_rows_sha256": "fe8030beac6bb4dd2800ec8b03e6f94527ffff4e068f8f9020aa13b746e61332"
+    }
+  ],
+  "expansion": {
+    "status": "blocked_before_network",
+    "reason": "existing collection cooldown",
+    "earliest_next_collection_utc": "2026-12-01T01:37:49.219Z",
+    "new_rows": 0
+  }
+}

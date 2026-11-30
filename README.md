@@ -63,3 +63,7 @@ MCPクライアントで stdio コマンドを登録します。スクリプト�
 ```
 
 各列に独立した単位・出典を保持し、双方に存在する観測キーだけを結合します。[Phase 2の運用手順](docs/phase2-operations.md)
+
+## WDI拡充と性能測定
+
+[二段階のWDI収集計画と原典照合手順](docs/wdi-expansion.md)を使って、許可済み5系列の地域・期間を拡張します。合成データによるローカル試験は `npm run bench:scale` で実行できます。[性能測定結果](docs/scale-benchmark.md)

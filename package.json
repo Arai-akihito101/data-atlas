@@ -15,7 +15,8 @@
     "test:web": "npm run build && node tests/integration/browser.ts",
     "release": "node scripts/release.ts",
     "audit:repo": "node scripts/repo-audit.ts",
-    "retention": "node scripts/retention.ts"
+    "retention": "node scripts/retention.ts",
+    "bench:scale": "node scripts/benchmark-scale.ts"
   },
   "type": "module",
   "engines": {

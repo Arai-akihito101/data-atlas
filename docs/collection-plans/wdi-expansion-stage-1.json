@@ -1,0 +1,322 @@
+[
+  {
+    "id": "wdi-nv-agr-totl-cd-1995",
+    "dataset": "wdi-nv-agr-totl-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 1995,
+    "end": 1999
+  },
+  {
+    "id": "wdi-nv-agr-totl-cd-2000",
+    "dataset": "wdi-nv-agr-totl-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2000,
+    "end": 2009
+  },
+  {
+    "id": "wdi-nv-agr-totl-cd-2010",
+    "dataset": "wdi-nv-agr-totl-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2010,
+    "end": 2019
+  },
+  {
+    "id": "wdi-nv-agr-totl-cd-2020",
+    "dataset": "wdi-nv-agr-totl-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2020,
+    "end": 2024
+  },
+  {
+    "id": "wdi-eg-elc-accs-zs-1995",
+    "dataset": "wdi-eg-elc-accs-zs",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 1995,
+    "end": 1999
+  },
+  {
+    "id": "wdi-eg-elc-accs-zs-2000",
+    "dataset": "wdi-eg-elc-accs-zs",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2000,
+    "end": 2009
+  },
+  {
+    "id": "wdi-eg-elc-accs-zs-2010",
+    "dataset": "wdi-eg-elc-accs-zs",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2010,
+    "end": 2019
+  },
+  {
+    "id": "wdi-eg-elc-accs-zs-2020",
+    "dataset": "wdi-eg-elc-accs-zs",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2020,
+    "end": 2024
+  },
+  {
+    "id": "wdi-ne-exp-gnfs-cd-1995",
+    "dataset": "wdi-ne-exp-gnfs-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 1995,
+    "end": 1999
+  },
+  {
+    "id": "wdi-ne-exp-gnfs-cd-2000",
+    "dataset": "wdi-ne-exp-gnfs-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2000,
+    "end": 2009
+  },
+  {
+    "id": "wdi-ne-exp-gnfs-cd-2010",
+    "dataset": "wdi-ne-exp-gnfs-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2010,
+    "end": 2019
+  },
+  {
+    "id": "wdi-ne-exp-gnfs-cd-2020",
+    "dataset": "wdi-ne-exp-gnfs-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2020,
+    "end": 2024
+  },
+  {
+    "id": "wdi-ne-imp-gnfs-cd-1995",
+    "dataset": "wdi-ne-imp-gnfs-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 1995,
+    "end": 1999
+  },
+  {
+    "id": "wdi-ne-imp-gnfs-cd-2000",
+    "dataset": "wdi-ne-imp-gnfs-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2000,
+    "end": 2009
+  },
+  {
+    "id": "wdi-ne-imp-gnfs-cd-2010",
+    "dataset": "wdi-ne-imp-gnfs-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2010,
+    "end": 2019
+  },
+  {
+    "id": "wdi-ne-imp-gnfs-cd-2020",
+    "dataset": "wdi-ne-imp-gnfs-cd",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2020,
+    "end": 2024
+  },
+  {
+    "id": "wdi-eg-elc-accs-ur-zs-1995",
+    "dataset": "wdi-eg-elc-accs-ur-zs",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 1995,
+    "end": 1999
+  },
+  {
+    "id": "wdi-eg-elc-accs-ur-zs-2000",
+    "dataset": "wdi-eg-elc-accs-ur-zs",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2000,
+    "end": 2009
+  },
+  {
+    "id": "wdi-eg-elc-accs-ur-zs-2010",
+    "dataset": "wdi-eg-elc-accs-ur-zs",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2010,
+    "end": 2019
+  },
+  {
+    "id": "wdi-eg-elc-accs-ur-zs-2020",
+    "dataset": "wdi-eg-elc-accs-ur-zs",
+    "region": [
+      "BRA",
+      "CAN",
+      "DEU",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "USA"
+    ],
+    "start": 2020,
+    "end": 2024
+  }
+]

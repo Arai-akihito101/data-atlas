@@ -9,7 +9,7 @@ import { previousRelease } from "./release.ts";
 import { validateRegistry } from "./validate.ts";
 import { withCollectionLock } from "./live-lock.ts";
 import { update } from "./update.ts";
-import type { Unit } from "./update.ts";
+import { validatePlan } from "./collection-plan.ts";
 
 const ledger = new URL("../.atlas-collection-last-run", import.meta.url);
 async function main() {
@@ -27,18 +27,10 @@ async function main() {
   const eligible = datasets.filter(dataset => allowed(dataset.id) && (!selected.length || selected.includes(dataset.id)));
   if (!eligible.length) throw new AtlasError("LICENSE_RESTRICTED", "No approved datasets");
   const planPath = process.env.ATLAS_COLLECTION_PLAN;
-  const units: Unit[] = planPath ? JSON.parse(await readFile(planPath, "utf8")) : eligible.flatMap(dataset =>
+  const units = validatePlan(planPath ? JSON.parse(await readFile(planPath, "utf8")) : eligible.flatMap(dataset =>
     [[2000, 2009], [2010, 2019], [2020, 2024]].map(([start, end]) =>
-      ({ id: `${dataset.id}-${start}`, dataset: dataset.id, region: ["BRA", "DEU", "JPN", "USA"], start, end })));
-  if (!Array.isArray(units) || !units.length || units.length > 300 ||
-      units.some(unit => !unit || typeof unit.id !== "string" || !/^[a-z0-9-]{1,80}$/.test(unit.id) ||
-        !eligible.some(dataset => dataset.id === unit.dataset) || !Array.isArray(unit.region) ||
-        unit.region.length < 1 || unit.region.length > 30 || new Set(unit.region).size !== unit.region.length ||
-        unit.region.some(entity => typeof entity !== "string" || !/^[A-Z]{3}$/.test(entity)) ||
-        !Number.isInteger(unit.start) || !Number.isInteger(unit.end) || unit.start < 1900 || unit.end > 2100 ||
-        unit.end < unit.start || unit.end - unit.start >= 10) || new Set(units.map(unit => unit.id)).size !== units.length) {
-    throw new AtlasError("INVALID_PARAMETER", "Invalid collection plan or unit scope");
-  }
+      ({ id: `${dataset.id}-${start}`, dataset: dataset.id, region: ["BRA", "DEU", "JPN", "USA"], start, end }))),
+    id => eligible.some(dataset => dataset.id === id));
   const last = await readFile(ledger, "utf8").catch(error => {
     if (error.code === "ENOENT") return "0";
     throw error;

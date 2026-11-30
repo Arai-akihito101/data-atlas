@@ -54,6 +54,14 @@ export async function prepareSeries(store: ObjectStore, snapshot: Snapshot): Pro
   return { entities: snapshot.entities, start, end, rows: snapshot.rows.length, nulls, chunks, provenance: snapshot.provenance };
 }
 
+export function encodePublication(eligible: Record<string, SeriesRelease>, deny: string[], previousInventory?: Inventory) {
+  const release: Release = { version: 1, id: hash(encode(eligible)), series: eligible };
+  const inventory = { ...previousInventory, ...Object.fromEntries(Object.entries(eligible).map(([id, { start, end, entities, rows, nulls }]) =>
+    [id, { start, end, entities, rows, nulls }])) };
+  const publication = encode({ release, revoked: deny, inventory });
+  return { release, publication };
+}
+
 export async function activate(store: ObjectStore, series: Record<string, SeriesRelease>, allowed: (id: string) => boolean, revoked?: string[]) {
   const previous = await previousRelease(store);
   const deny = [...new Set([...(previous?.revoked ?? []), ...(revoked ?? [])])].sort();
@@ -64,10 +72,7 @@ export async function activate(store: ObjectStore, series: Record<string, Series
           !await store.verify(chunkKey(chunk.id), chunk.sha256)) throw new Error("Release contains a missing or corrupt chunk");
     }
   }
-  const release: Release = { version: 1, id: hash(encode(eligible)), series: eligible };
-  const inventory = { ...previous?.inventory, ...Object.fromEntries(Object.entries(eligible).map(([id, { start, end, entities, rows, nulls }]) =>
-    [id, { start, end, entities, rows, nulls }])) };
-  const publication = encode({ release, revoked: deny, inventory });
+  const { release, publication } = encodePublication(eligible, deny, previous?.inventory);
   if (publication.length > catalogueBytes) throw new Error("Release index exceeds configured size");
   if (!previous || previous.release.id !== release.id || JSON.stringify(previous.revoked) !== JSON.stringify(deny)) {
     await store.write("current.json", publication);

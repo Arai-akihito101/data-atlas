@@ -1,0 +1,96 @@
+[
+  {
+    "origin": "real",
+    "rows": 500,
+    "series": 5,
+    "chunks": 60,
+    "chunk_bytes": 14805,
+    "full_index_bytes": 20788,
+    "queries": [
+      {
+        "query": "narrow",
+        "rows": 1,
+        "chunk_reads": 1,
+        "chunk_bytes_read": 129,
+        "total_payload_bytes_read": 20917,
+        "median_ms": 1.153,
+        "p95_ms": 2.337
+      },
+      {
+        "query": "regional",
+        "rows": 100,
+        "chunk_reads": 12,
+        "chunk_bytes_read": 2248,
+        "total_payload_bytes_read": 23036,
+        "median_ms": 7.052,
+        "p95_ms": 10.143
+      }
+    ]
+  },
+  {
+    "origin": "synthetic",
+    "rows": 100000,
+    "regions": 100,
+    "series": 10,
+    "chunks": 10000,
+    "chunk_bytes": 2541708,
+    "full_index_bytes": 2738015,
+    "full_index_admitted": true,
+    "measured_index": "full_index",
+    "measured_index_bytes": 2738015,
+    "build_chunks_ms": 18322.541,
+    "queries": [
+      {
+        "query": "narrow",
+        "rows": 1,
+        "chunk_reads": 1,
+        "chunk_bytes_read": 228,
+        "total_payload_bytes_read": 2738243,
+        "median_ms": 10.393,
+        "p95_ms": 45.15
+      },
+      {
+        "query": "regional",
+        "rows": 100,
+        "chunk_reads": 12,
+        "chunk_bytes_read": 2732,
+        "total_payload_bytes_read": 2740747,
+        "median_ms": 12.593,
+        "p95_ms": 30.299
+      }
+    ]
+  },
+  {
+    "origin": "synthetic",
+    "rows": 1000000,
+    "regions": 1000,
+    "series": 10,
+    "chunks": 100000,
+    "chunk_bytes": 25434124,
+    "full_index_bytes": 27344055,
+    "full_index_admitted": false,
+    "measured_index": "single_series_index_experiment",
+    "measured_index_bytes": 2734527,
+    "build_chunks_ms": 198040.531,
+    "queries": [
+      {
+        "query": "narrow",
+        "rows": 1,
+        "chunk_reads": 1,
+        "chunk_bytes_read": 228,
+        "total_payload_bytes_read": 2734755,
+        "median_ms": 13.513,
+        "p95_ms": 56.522
+      },
+      {
+        "query": "regional",
+        "rows": 100,
+        "chunk_reads": 12,
+        "chunk_bytes_read": 2732,
+        "total_payload_bytes_read": 2737259,
+        "median_ms": 15.58,
+        "p95_ms": 31.327
+      }
+    ]
+  }
+]
