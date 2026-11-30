@@ -1,0 +1,357 @@
+{
+  "source": "https://api.worldbank.org/v2/indicator?source=2&format=json&per_page=2000",
+  "source_sha256": "f92cb816bdfd887e2a6cfe1281e15981069d536896d170267bbf9e7a531adb77",
+  "checked_at": "2026-11-30",
+  "indicators": [
+    {
+      "code": "SP.POP.TOTL",
+      "name": "Population, total",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "SP.POP.GROW",
+      "name": "Population growth (annual %)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "NY.GDP.MKTP.CD",
+      "name": "GDP (current US$)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "NY.GDP.MKTP.KD",
+      "name": "GDP (constant 2015 US$)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "NY.GDP.MKTP.KD.ZG",
+      "name": "GDP growth (annual %)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "NY.GDP.PCAP.CD",
+      "name": "GDP per capita (current US$)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "NY.GDP.PCAP.KD",
+      "name": "GDP per capita (constant 2015 US$)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "SP.DYN.TFRT.IN",
+      "name": "Fertility rate, total (births per woman)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "SP.DYN.LE00.IN",
+      "name": "Life expectancy at birth, total (years)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "SP.URB.TOTL.IN.ZS",
+      "name": "Urban population (% of total population)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "SL.UEM.TOTL.ZS",
+      "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "FP.CPI.TOTL.ZG",
+      "name": "Inflation, consumer prices (annual %)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "AG.LND.AGRI.ZS",
+      "name": "Agricultural land (% of land area)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "AG.LND.ARBL.HA",
+      "name": "Arable land (hectares)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "NV.AGR.TOTL.CD",
+      "name": "Agriculture, forestry, and fishing, value added (current US$)",
+      "status": "licensed"
+    },
+    {
+      "code": "EG.USE.ELEC.KH.PC",
+      "name": "Electric power consumption (kWh per capita)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "EG.ELC.ACCS.ZS",
+      "name": "Access to electricity (% of population)",
+      "status": "licensed"
+    },
+    {
+      "code": "NE.EXP.GNFS.CD",
+      "name": "Exports of goods and services (current US$)",
+      "status": "licensed"
+    },
+    {
+      "code": "NE.IMP.GNFS.CD",
+      "name": "Imports of goods and services (current US$)",
+      "status": "licensed"
+    },
+    {
+      "code": "IT.NET.USER.ZS",
+      "name": "Individuals using the Internet (% of population)",
+      "status": "catalogue_only"
+    },
+    {
+      "code": "EG.ELC.ACCS.UR.ZS",
+      "name": "Access to electricity, urban (% of urban population)",
+      "status": "licensed"
+    },
+    {
+      "code": "NY.GNP.MKTP.CD",
+      "name": "GNI (current US$)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NE.GDI.TOTL.ZS",
+      "name": "Gross capital formation (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NE.CON.PRVT.ZS",
+      "name": "Households and NPISHs final consumption expenditure (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NE.CON.GOVT.ZS",
+      "name": "General government final consumption expenditure (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NY.GDP.PCAP.PP.CD",
+      "name": "GDP per capita, PPP (current international $)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NY.GDP.PCAP.PP.KD",
+      "name": "GDP per capita, PPP (constant 2021 international $)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NY.GNP.PCAP.CD",
+      "name": "GNI per capita, Atlas method (current US$)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NY.GNP.PCAP.PP.CD",
+      "name": "GNI per capita, PPP (current international $)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NY.GDP.DEFL.KD.ZG",
+      "name": "Inflation, GDP deflator (annual %)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NE.TRD.GNFS.ZS",
+      "name": "Trade (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "BX.KLT.DINV.WD.GD.ZS",
+      "name": "Foreign direct investment, net inflows (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "GC.DOD.TOTL.GD.ZS",
+      "name": "Central government debt, total (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "GC.TAX.TOTL.GD.ZS",
+      "name": "Tax revenue (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SP.DYN.CBRT.IN",
+      "name": "Birth rate, crude (per 1,000 people)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SP.DYN.CDRT.IN",
+      "name": "Death rate, crude (per 1,000 people)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SP.POP.0014.TO.ZS",
+      "name": "Population ages 0-14 (% of total population)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SP.POP.1564.TO.ZS",
+      "name": "Population ages 15-64 (% of total population)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SP.POP.65UP.TO.ZS",
+      "name": "Population ages 65 and above (% of total population)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SP.RUR.TOTL.ZS",
+      "name": "Rural population (% of total population)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SM.POP.NETM",
+      "name": "Net migration",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SH.DYN.MORT",
+      "name": "Mortality rate, under-5 (per 1,000 live births)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SH.STA.MMRT",
+      "name": "Maternal mortality ratio (modeled estimate, per 100,000 live births)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SH.XPD.CHEX.GD.ZS",
+      "name": "Current health expenditure (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SH.H2O.SMDW.ZS",
+      "name": "People using safely managed drinking water services (% of population)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SH.STA.SMSS.ZS",
+      "name": "People using safely managed sanitation services (% of population)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SE.PRM.ENRR",
+      "name": "School enrollment, primary (% gross)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SE.SEC.ENRR",
+      "name": "School enrollment, secondary (% gross)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SE.TER.ENRR",
+      "name": "School enrollment, tertiary (% gross)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SE.ADT.LITR.ZS",
+      "name": "Literacy rate, adult total (% of people ages 15 and above)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SE.XPD.TOTL.GD.ZS",
+      "name": "Government expenditure on education, total (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SL.TLF.CACT.ZS",
+      "name": "Labor force participation rate, total (% of total population ages 15+) (modeled ILO estimate)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SL.TLF.CACT.FE.ZS",
+      "name": "Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SL.UEM.1524.ZS",
+      "name": "Unemployment, youth total (% of total labor force ages 15-24) (modeled ILO estimate)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SL.AGR.EMPL.ZS",
+      "name": "Employment in agriculture (% of total employment) (modeled ILO estimate)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SL.IND.EMPL.ZS",
+      "name": "Employment in industry (% of total employment) (modeled ILO estimate)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SL.SRV.EMPL.ZS",
+      "name": "Employment in services (% of total employment) (modeled ILO estimate)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NV.IND.MANF.ZS",
+      "name": "Manufacturing, value added (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NV.IND.TOTL.ZS",
+      "name": "Industry (including construction), value added (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NV.SRV.TOTL.ZS",
+      "name": "Services, value added (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "NV.AGR.TOTL.ZS",
+      "name": "Agriculture, forestry, and fishing, value added (% of GDP)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "AG.YLD.CREL.KG",
+      "name": "Cereal yield (kg per hectare)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "AG.PRD.FOOD.XD",
+      "name": "Food production index (2014-2016 = 100)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "AG.LND.FRST.ZS",
+      "name": "Forest area (% of land area)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "EG.FEC.RNEW.ZS",
+      "name": "Renewable energy consumption (% of total final energy consumption)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "EG.ELC.RNWX.ZS",
+      "name": "Electricity production from renewable sources, excluding hydroelectric (% of total)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "IT.CEL.SETS.P2",
+      "name": "Mobile cellular subscriptions (per 100 people)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "IT.NET.BBND.P2",
+      "name": "Fixed broadband subscriptions (per 100 people)",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SI.POV.GINI",
+      "name": "Gini index",
+      "status": "metadata_only_candidate"
+    },
+    {
+      "code": "SI.POV.NAHC",
+      "name": "Poverty headcount ratio at national poverty lines (% of population)",
+      "status": "metadata_only_candidate"
+    }
+  ]
+}

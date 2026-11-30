@@ -15,3 +15,13 @@ jobs:
       - run: npm ci
       - run: npm run audit:repo
       - run: npm run check
+  windows-recovery:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test -- tests/integration/backup.test.ts tests/unit/eurostat.test.ts

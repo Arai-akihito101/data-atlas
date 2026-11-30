@@ -1,0 +1,25 @@
+[
+  {
+    "id": "eurostat-renewable-share",
+    "source_id": "eurostat",
+    "connector_id": "eurostat-statistics",
+    "license_id": "eurostat-renewable-share",
+    "kind": "time_series",
+    "intent": "energy",
+    "code": "NRG_IND_REN",
+    "title": "Share of renewable energy in gross final consumption",
+    "title_ja": "再生可能エネルギー比率（Eurostat）",
+    "keywords": "再エネ 再生可能 renewable energy share Eurostat",
+    "definition": "Annual percentage of gross final energy consumption from renewable sources, Eurostat SHARES methodology, REN aggregate.",
+    "upstream_provider": "Eurostat, reporting EU Member States",
+    "unit": "percent_of_gross_final_energy_consumption",
+    "reference_url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table",
+    "level": 2,
+    "capabilities": {
+      "retrievable": true,
+      "licensed": true,
+      "health": "verified",
+      "normalized": false
+    }
+  }
+]

@@ -57,7 +57,7 @@
       "code": {
         "type": "string",
         "minLength": 1,
-        "pattern": "^[A-Z0-9]+(\\.[A-Z0-9]+)+$"
+        "pattern": "^[A-Z0-9]+([._][A-Z0-9]+)+$"
       },
       "title": {
         "type": "string",

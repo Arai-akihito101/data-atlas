@@ -22,3 +22,13 @@
 |4|FAOSTAT。農業の候補|原則CC BY 4.0にFAOの補足条件が付く。商業事業の宣伝に関連する利用や第三者データに制約があるため、対象系列と提供目的の条件を確認するまで保留。|
 
 [Eurostat再利用条件](https://ec.europa.eu/eurostat/web/main/help/copyright-notice) · [Eurostat API](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access) · [EIAの著作物利用条件](https://www.eia.gov/about/copyrights_reuse.php) · [EIA Open Data](https://www.eia.gov/opendata/register.php) · [Wikidata利用条件](https://www.wikidata.org/wiki/Wikidata:Licensing) · [FAOデータベース条件](https://www.fao.org/contact-us/terms/db-terms-of-use/en/)
+
+## 全世界候補と長期収集計画の生成
+
+World Bankの公式一覧296件から集計地域を除いた217の国・経済圏コードを候補とした。これらのコードは収録済みの国数を示さない。WDIの既存実績は5系列、4か国、2000〜2024年の500行。既存カタログのメタデータ候補16系列も、再配布条件の確認までは観測収集に使わない。[地域候補と原典ハッシュ](collection-plans/wdi-region-candidates.json)
+
+```sh
+npm run --silent plan:wdi -- wdi-eg-elc-accs-zs 1960 2024 > .atlas-wdi-proposed-plan.json
+```
+
+生成器は権利確認済みの1系列を、最大30地域・10年ずつの重複しない単位に分割する。217地域・1960〜2024年なら56単位。これは候補計画であり、各系列の元の対象年と許容地域を確定してから対象を絞る。1960年に観測があるとは限らない。元データがすべて明示的nullの単位も成功応答に限り保管し、空応答は自動的な欠損として扱わない。国・年の拡大後は新しい公開版で過去のキーを保持し、同じ改訂内で照合する。上限を超える計画は同じ実行IDと元の台帳で日をまたいで再開する。原典の改訂日が変わったら混合を拒否し、未完成の版を公開しない。公式WDIメタデータ1,498件から70指標を段階候補とした。内訳は収録許諾済み5、既存のメタデータのみ16、新規のメタデータ確認49。未許諾65指標には値の確認・収録を行っていない。1回の審査で対象分野を小さく分け、出典、権利、系列定義、長期の改訂ルールを確かめてから登録する。 [候補70指標と原典ハッシュ](collection-plans/wdi-indicator-candidates.json)。[Windowsでの単一実行元運用](windows-operations.md)

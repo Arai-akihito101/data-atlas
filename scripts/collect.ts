@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { readBounded } from "../packages/core/errors.ts";
+import { catalog } from "../packages/core/catalog.ts";
 import { configuredTransport } from "../packages/connector-runtime/transport.ts";
 import { readFile, writeFile } from "node:fs/promises";
 import { createWorldBankCollector } from "../packages/connector-runtime/world-bank.ts";
@@ -31,6 +34,12 @@ async function main() {
     [[2000, 2009], [2010, 2019], [2020, 2024]].map(([start, end]) =>
       ({ id: `${dataset.id}-${start}`, dataset: dataset.id, region: ["BRA", "DEU", "JPN", "USA"], start, end }))),
     id => eligible.some(dataset => dataset.id === id));
+  const savedState = await archive.read(`runs/${run}/state.json`);
+  if (savedState) {
+    const saved = JSON.parse(await readBounded(savedState, 8192));
+    if (saved.plan !== createHash("sha256").update(JSON.stringify(units)).digest("hex")) throw new Error("Run ID belongs to a different plan");
+    if (saved.status === "committed") { console.log("WDI run already committed"); return; }
+  }
   const last = await readFile(ledger, "utf8").catch(error => {
     if (error.code === "ENOENT") return "0";
     throw error;
@@ -52,7 +61,7 @@ async function main() {
     const rows = [];
     for (const chunk of entry.chunks) rows.push(...await local.read(chunk));
     return rows;
-  });
+  }, id => catalog.datasets.some(dataset => dataset.id === id && dataset.capabilities.licensed));
   console.log("Verified delivery", release?.id);
 }
 withCollectionLock(main).catch(error => {

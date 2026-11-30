@@ -5,7 +5,7 @@ import { LocalStore } from "../packages/storage/local.ts";
 import { deliveryRoot, localDelivery } from "../packages/delivery/local.ts";
 import { chunkKey, manifestKey } from "../packages/delivery/model.ts";
 import { readBounded } from "../packages/core/errors.ts";
-import { validateRegistry } from "./validate.ts";
+import { catalog } from "../packages/core/catalog.ts";
 import { withCollectionLock } from "./live-lock.ts";
 import type { Completed } from "./update.ts";
 
@@ -13,21 +13,24 @@ const encoder = new TextEncoder();
 const digest = (s: Uint8Array | string) => createHash("sha256").update(s).digest("hex");
 const sha = /^[a-f0-9]{64}$/;
 const ledger = new URL("../.atlas-collection-last-run", import.meta.url);
+const eurostatLedger = new URL("../.atlas-eurostat-last-run", import.meta.url);
+const eurostatControl = "control/eurostat-last-run";
+const validLedger = (value: string) => /^\d{1,16}$/.test(value) && Number.isSafeInteger(Number(value));
 const base = new URL("../", import.meta.url);
 const metadataKeys = [
   "registry/catalog-v04.json", "registry/connectors/world-bank-wdi.json", "registry/datasets/world-bank.json",
   "registry/licenses/world-bank.json", "registry/mappings/world-bank.json", "registry/policy/world-bank.json",
-  "registry/sources/world-bank.json"
+  "registry/sources/world-bank.json", "registry/sources/eurostat.json", "registry/datasets/eurostat.json", "registry/licenses/eurostat.json"
 ];
 const archiveKey = /^runs\/[a-z0-9-]{1,64}\/(?:state\.json|changes\/[a-z0-9-]+\.json|[a-z0-9-]+\/(?:checkpoint\.json|normalized\.csv\.gz|raw\/[a-f0-9]{64}\.json))$/;
-const safePath = (key: string) => metadataKeys.includes(key) || key === "control/collection-last-run" ||
+const safePath = (key: string) => metadataKeys.includes(key) || key === "control/collection-last-run" || key === eurostatControl ||
   key === "delivery/current.json" || /^delivery\/(?:manifests|chunks)\/[a-f0-9]{2}\/[a-f0-9]{64}\.json$/.test(key) ||
-  key.startsWith("archive/") && archiveKey.test(key.slice(8));
+  key.startsWith("archive/") && (archiveKey.test(key.slice(8)) || /^archive\/verification\/wdi-expansion-stage-[12]\.json$/.test(key));
 interface Entry { key: string; bytes: number; sha256: string }
 interface Manifest { version: 1; release_id: string; committed_runs: string[]; skipped_runs: number; objects: Entry[] }
 const maxManifest = 8 * 1024 * 1024;
 const limit = 1024 * 1024 * 1024;
-const allowedSeries = () => new Set(validateRegistry().datasets.filter(d => d.capabilities.licensed).map(d => d.id));
+const allowedSeries = () => new Set(catalog.datasets.filter(d => d.capabilities.licensed).map(d => d.id));
 async function json<T>(store: LocalStore, key: string, limitBytes: number): Promise<T> {
   const body = await store.read(key);
   if (!body) throw new Error("Required backup object is missing");
@@ -85,6 +88,7 @@ async function archiveFiles(store: LocalStore, allowed: Set<string>, revoked: st
   const states = all.filter(path => /^runs\/[a-z0-9-]{1,64}\/state\.json$/.test(path));
   const files = new Set<string>();
   const committed: string[] = [];
+  const datasets = new Set<string>();
   let skipped = 0;
   for (const state of states) {
     const { status } = await json<{ status: string }>(store, state, 8192);
@@ -108,13 +112,22 @@ async function archiveFiles(store: LocalStore, allowed: Set<string>, revoked: st
       if (raw.length !== snapshot.provenance.pages.length || raw.some((page, i) =>
         page.sha256 !== snapshot.provenance.pages[i].sha256 || page.url !== snapshot.provenance.pages[i].url)) throw new Error("Archive provenance mismatch");
       files.add(file);
+      datasets.add(snapshot.dataset_id);
       const change = root + "/changes/" + snapshot.dataset_id + ".json";
       if (member.includes(change)) files.add(change);
     }
     files.add(state);
     committed.push(root.slice(5));
   }
-  return { files, committed, skipped };
+  for (const run of committed.filter(id => /^wdi-expansion-stage-[12]$/.test(id))) {
+    const key = "verification/" + run + ".json";
+    if (await store.stat(key)) {
+      const report = await json<{ mode: string; scopes: unknown[] }>(store, key, 4 * 1024 * 1024);
+      if (report.mode !== "all_rows" || !Array.isArray(report.scopes) || report.scopes.length !== 20) throw new Error("Invalid WDI verification report");
+      files.add(key);
+    }
+  }
+  return { files, committed, skipped, datasets };
 }
 
 async function newDirectory<T>(root: string, work: () => Promise<T>) {
@@ -123,11 +136,14 @@ async function newDirectory<T>(root: string, work: () => Promise<T>) {
   catch (error) { await rm(root, { recursive: true, force: true }); throw error; }
 }
 
-export async function exportBackup(target: string, delivery: LocalStore, archive: LocalStore, lastRun: string) {
+export async function exportBackup(target: string, delivery: LocalStore, archive: LocalStore, lastRun: string, eurostatLastRun?: string) {
   const allowed = allowedSeries();
-  if (!/^\d{1,16}$/.test(lastRun) || !Number.isSafeInteger(Number(lastRun))) throw new Error("Invalid collection ledger");
+  if (!validLedger(lastRun) || eurostatLastRun !== undefined && !validLedger(eurostatLastRun)) throw new Error("Invalid collection ledger");
   const { current, files } = await deliveryFiles(delivery, allowed);
   const archives = await archiveFiles(archive, allowed, current.revoked);
+  if ((archives.datasets.has("eurostat-renewable-share") || current.release.series["eurostat-renewable-share"]) && !eurostatLastRun) {
+    throw new Error("Eurostat collection ledger is required for this backup");
+  }
   return newDirectory(target, async () => {
     const store = new LocalStore(target), entries: Entry[] = [];
     let total = 0;
@@ -137,6 +153,7 @@ export async function exportBackup(target: string, delivery: LocalStore, archive
     }
     for (const key of metadataKeys) record(key, await store.write(key, await readFile(new URL(key, base))));
     record("control/collection-last-run", await store.write("control/collection-last-run", encoder.encode(lastRun)));
+    if (eurostatLastRun !== undefined) record(eurostatControl, await store.write(eurostatControl, encoder.encode(eurostatLastRun)));
     const manifest: Manifest = { version: 1, release_id: current.release.id, committed_runs: archives.committed, skipped_runs: archives.skipped,
       objects: entries.sort((a, b) => a.key.localeCompare(b.key)) };
     const bytes = encoder.encode(JSON.stringify(manifest));
@@ -179,9 +196,15 @@ export async function restoreBackup(source: string, target: string, expected: st
     const archive = await archiveFiles(new LocalStore(resolve(target, "archive")), allowed, delivery.current.revoked);
     const restoredLedger = await output.read("control/collection-last-run");
     const lastRun = await readBounded(restoredLedger, 32);
-    if (!/^\d{1,16}$/.test(lastRun) || !Number.isSafeInteger(Number(lastRun))) throw new Error("Invalid restored collection ledger");
+    if (!validLedger(lastRun)) throw new Error("Invalid restored collection ledger");
     const expectedKeys = new Set([...metadataKeys, "control/collection-last-run", ...[...delivery.files].map(path => "delivery/" + path),
       ...[...archive.files].map(path => "archive/" + path)]);
+    if (objects.has(eurostatControl)) {
+      if (!validLedger(await readBounded(await output.read(eurostatControl), 32))) throw new Error("Invalid restored Eurostat ledger");
+      expectedKeys.add(eurostatControl);
+    } else if (archive.datasets.has("eurostat-renewable-share") || delivery.current.release.series["eurostat-renewable-share"]) {
+      throw new Error("Backup lacks the Eurostat ledger");
+    }
     if (expectedKeys.size !== objects.size || [...expectedKeys].some(key => !objects.has(key))
       || delivery.current.release.id !== manifest.release_id || archive.committed.sort().join() !== manifest.committed_runs.slice().sort().join()) {
       throw new Error("Backup object inventory differs from verified contents");
@@ -196,8 +219,9 @@ if (import.meta.main) await withCollectionLock(async () => {
   const delivery = new LocalStore(deliveryRoot());
   if (command === "export" && source && !target) {
     const last = await readFile(ledger, "utf8");
+    const eurostatLast = await readFile(eurostatLedger, "utf8").catch(error => { if (error.code === "ENOENT") return undefined; throw error; });
     console.log(JSON.stringify(await exportBackup(resolve(source), delivery,
-      new LocalStore(process.env.ATLAS_ARCHIVE_DIR ?? ".atlas-archive"), last.trim())));
+      new LocalStore(process.env.ATLAS_ARCHIVE_DIR ?? ".atlas-archive"), last.trim(), eurostatLast?.trim())));
   } else if (command === "restore" && source && target && expected) {
     const currentWithdrawals = process.env.ATLAS_RESTORE_REVOCATIONS;
     const localRevoked = await delivery.stat("current.json") ? (await localDelivery(delivery).delivery.current()).revoked : undefined;
@@ -211,11 +235,15 @@ if (import.meta.main) await withCollectionLock(async () => {
   } else if (command === "adopt-ledger" && source && expected === undefined && !target) {
     const restored = new LocalStore(resolve(source));
     await json(restored, "restored.json", 8192);
-    const last = Number(await readBounded(await restored.read("control/collection-last-run"), 32));
-    const oldText = await readFile(ledger, "utf8").catch(error => { if (error.code === "ENOENT") return "0"; throw error; });
-    if (!/^\d+$/.test(oldText) || !Number.isSafeInteger(last) || last <= 0 || !Number.isSafeInteger(Number(oldText))) throw new Error("Invalid collection ledger");
-    const next = new URL(ledger.href + ".tmp");
-    await writeFile(next, String(Math.max(last, Number(oldText))), { mode: 0o600, flag: "wx" });
-    await rename(next, ledger);
+    for (const [key, destination] of [["control/collection-last-run", ledger], [eurostatControl, eurostatLedger]] as const) {
+      const body = await restored.read(key);
+      if (!body && key === eurostatControl) continue;
+      const last = await readBounded(body, 32);
+      const old = await readFile(destination, "utf8").catch(error => { if (error.code === "ENOENT") return "0"; throw error; });
+      if (!validLedger(last) || Number(last) <= 0 || !validLedger(old)) throw new Error("Invalid collection ledger");
+      const next = new URL(destination.href + ".tmp");
+      await writeFile(next, String(Math.max(Number(last), Number(old))), { mode: 0o600, flag: "wx" });
+      await rename(next, destination);
+    }
   } else throw new Error("Use export TARGET, restore SOURCE TARGET MANIFEST_SHA256, or adopt-ledger RESTORED_DIR");
 });

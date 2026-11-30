@@ -20,7 +20,8 @@ const encode = (data: unknown) => new TextEncoder().encode(JSON.stringify(data))
 export async function update(
   archive: ObjectStore, delivery: ObjectStore, run: string, units: Unit[],
   fetchUnit: (unit: Unit, save: (url: string, sha256: string, bytes: Uint8Array) => Promise<void>) => Promise<Snapshot>,
-  allowed: (id: string) => boolean, lookupOld: (entry: SeriesRelease) => Promise<Snapshot["rows"]>
+  allowed: (id: string) => boolean, lookupOld: (entry: SeriesRelease) => Promise<Snapshot["rows"]>,
+  allowedPublish = allowed
 ) {
   if (!/^[a-z0-9-]{1,64}$/.test(run) || !units.length || new Set(units.map(unit => unit.id)).size !== units.length) throw new Error("Invalid update plan");
   if (units.some(unit => !allowed(unit.dataset))) throw new AtlasError("LICENSE_RESTRICTED", "Update plan includes a restricted dataset");
@@ -58,7 +59,7 @@ export async function update(
           raw.push({ key, sha256, url });
         });
         if (snapshot.dataset_id !== unit.dataset || snapshot.rows.some(([entity, year]) => !unit.region.includes(entity) || year < unit.start || year > unit.end)) throw new Error("Unexpected update scope");
-        await prepareSeries(delivery, snapshot);
+        if (snapshot.rows.some(row => row[2] !== null)) await prepareSeries(delivery, snapshot);
         if (raw.length !== snapshot.provenance.pages.length || raw.some((page, index) =>
           page.sha256 !== snapshot.provenance.pages[index].sha256 || page.url !== snapshot.provenance.pages[index].url)) throw new Error("Incomplete raw provenance");
         const key = `${prefix}/normalized.csv.gz`;
@@ -96,7 +97,7 @@ export async function update(
         added: rows.length - old.length, comparison: "all_rows_against_previous_release", indexed_at: new Date().toISOString() }));
       if (changed || !series[id] || series[id].provenance.source_updated_at !== revision) series[id] = await prepareSeries(delivery, aggregate);
     }
-    const release = await activate(delivery, series, allowed);
+    const release = await activate(delivery, series, allowedPublish);
     job.status = "committed";
     await saveState();
     return release;

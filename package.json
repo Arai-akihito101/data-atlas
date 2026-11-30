@@ -20,7 +20,12 @@
     "bench:v04": "node scripts/benchmark-v04.ts",
     "bench:v04:runtime": "node scripts/benchmark-v04-runtime.ts",
     "backup": "node scripts/backup.ts",
-    "probe:worker": "node scripts/probe-worker.ts"
+    "probe:worker": "node scripts/probe-worker.ts",
+    "collect:eurostat": "node scripts/collect-eurostat.ts",
+    "plan:wdi": "node scripts/plan-wdi.ts",
+    "collect:wdi:stage": "node scripts/run-wdi-stages.ts",
+    "probe:worker:million": "node scripts/probe-worker-million.ts",
+    "test:web:eurostat": "node tests/integration/eurostat-browser.ts"
   },
   "type": "module",
   "engines": {

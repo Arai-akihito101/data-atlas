@@ -1,0 +1,7 @@
+{
+  "id": "eurostat",
+  "name": "Eurostat",
+  "home_url": "https://ec.europa.eu/eurostat/",
+  "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/",
+  "license_id": "eurostat-reuse"
+}

@@ -1,3 +1,4 @@
+import { assertEurostatTarget, eurostatRegions } from "../packages/connector-runtime/eurostat.ts";
 import { catalog } from "../packages/core/catalog.ts";
 import type { CoverageRange } from "../packages/core/annual.ts";
 import { compactRows } from "../packages/delivery/codec.ts";
@@ -72,6 +73,13 @@ export async function prepareSeries(store: ObjectStore, snapshot: Snapshot): Pro
   const scopes = new Set<string>();
   for (const page of snapshot.provenance.pages) {
     const url = new URL(page.url);
+    if (snapshot.dataset_id === "eurostat-renewable-share") {
+      assertEurostatTarget(url);
+      const years = url.searchParams.getAll("time").map(Number);
+      const entities = url.searchParams.getAll("geo").map(code => eurostatRegions[code as keyof typeof eurostatRegions]);
+      for (const year of years) coverage.push({ entities, start: year, end: year });
+      continue;
+    }
     const path = /^\/v2\/country\/([A-Z]{3}(?:;[A-Z]{3})*)\/indicator\//.exec(url.pathname);
     const date = /^(\d{4}):(\d{4})$/.exec(url.searchParams.get("date") ?? "");
     if (url.origin !== "https://api.worldbank.org" || !path || !date) continue;
@@ -125,7 +133,8 @@ export async function activate(store: ObjectStore, series: Record<string, Series
 }
 
 async function main() {
-  const { datasets } = validateRegistry();
+  validateRegistry();
+  const { datasets } = catalog;
   const allowed = (id: string) => datasets.some(dataset => dataset.id === id && dataset.capabilities.licensed);
   const store = new LocalStore(deliveryRoot());
   const previous = await previousRoot(store);

@@ -23,8 +23,8 @@ export interface TransportOptions { timeout_ms: number; max_response_bytes: numb
 export interface UpstreamResponse { status: number; body: Buffer; retryAfter?: string }
 export type Transport = (url: URL, options: TransportOptions) => Promise<UpstreamResponse>;
 
-export const requestWorldBank: Transport = (url, options) => {
-  assertTarget(url);
+function direct(assertAllowed: (url: URL) => void): Transport { return (url, options) => {
+  assertAllowed(url);
   return new Promise((resolve, reject) => {
     const outgoing = request(url, {
       family: 4, agent: false, method: "GET",
@@ -62,12 +62,14 @@ export const requestWorldBank: Transport = (url, options) => {
     outgoing.on("error", reject);
     outgoing.end();
   });
-};
+}; }
+
+export const requestWorldBank = direct(assertTarget);
 
 // For environments whose approved outbound proxy performs DNS and TLS enforcement.
 // Direct mode pins the checked address to the socket instead.
-async function requestViaTrustedProxy(url: URL, options: TransportOptions, dispatcher: ProxyAgent): Promise<UpstreamResponse> {
-  assertTarget(url);
+async function requestViaTrustedProxy(url: URL, options: TransportOptions, dispatcher: ProxyAgent, assertAllowed: (url: URL) => void): Promise<UpstreamResponse> {
+  assertAllowed(url);
   const timeout = AbortSignal.timeout(options.timeout_ms);
   const resolver = new Resolver({ timeout: options.timeout_ms, tries: 1 });
   const addresses = await resolver.resolve4(url.hostname);
@@ -98,10 +100,10 @@ async function requestViaTrustedProxy(url: URL, options: TransportOptions, dispa
   return { status: response.status, body: Buffer.concat(chunks) };
 }
 
-export function configuredTransport(): Transport {
-  if (process.env.ATLAS_TRUST_HTTPS_PROXY !== "1") return requestWorldBank;
+export function configuredTransport(assertAllowed = assertTarget): Transport {
+  if (process.env.ATLAS_TRUST_HTTPS_PROXY !== "1") return direct(assertAllowed);
   const proxy = process.env.HTTPS_PROXY;
   if (!proxy) throw new Error("Trusted proxy mode requires HTTPS_PROXY");
   const dispatcher = new ProxyAgent(proxy);
-  return (url, options) => requestViaTrustedProxy(url, options, dispatcher);
+  return (url, options) => requestViaTrustedProxy(url, options, dispatcher, assertAllowed);
 }

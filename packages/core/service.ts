@@ -50,7 +50,7 @@ export interface ReleaseContext {
   chunks?: Delivery["chunks"];
 }
 export function createService(catalog: Catalog, release?: ReleaseContext) {
-  const sourceTerms = publicLicense(catalog.baseLicense);
+  const sourceLicense = (dataset: Dataset) => catalog.sourceLicenses?.[dataset.source_id] ?? catalog.baseLicense;
   const records = [...(catalog.metadata?.values() ?? [])].filter(record =>
     record.status !== "withdrawn" && record.metadata_rights === "allowed" && !release?.revoked.includes(record.id));
   const projections: Dataset[] = records.map(record => ({
@@ -93,7 +93,7 @@ export function createService(catalog: Catalog, release?: ReleaseContext) {
   }
   async function observations(id: unknown, selection: ReturnType<typeof annualScope>, chunks: Chunk[]) {
     const { dataset, license, snapshot, entry } = find(id);
-    requireDistribution(catalog.baseLicense, license);
+    requireDistribution(sourceLicense(dataset), license);
     if (release?.revoked.includes(dataset.id)) throw new AtlasError("LICENSE_RESTRICTED", "Dataset delivery was revoked");
     const provenance = entry?.provenance ?? snapshot?.provenance;
     if (!provenance) throw new AtlasError("NO_DATA", "Dataset has no verified snapshot");
@@ -142,7 +142,7 @@ export function createService(catalog: Catalog, release?: ReleaseContext) {
           license: revoked ? "revoked" : dataset.capabilities.licensed ? "eligible" : "unconfirmed", delivery: published ? "available" : "unavailable" },
         coverage: { source: null, stored: stored ? { period: { start_year: stored.start, end_year: stored.end }, entities: Object.keys(stored.entities), rows: stored.rows, explicit_nulls: stored.nulls } : null,
           available: published ? { period, entities: Object.keys(published.entities) } : null, absent: "Unobserved entity-year keys are omitted" }
-      } : {}), source_terms: sourceTerms, provenance: published ? publicProvenance(published.provenance) : null, last_retrieved_at: published?.provenance.retrieved_at ?? null,
+      } : {}), source_terms: publicLicense(sourceLicense(dataset)), provenance: published ? publicProvenance(published.provenance) : null, last_retrieved_at: published?.provenance.retrieved_at ?? null,
         period, entities: published?.entities ?? {}, operations: published ? ["describe", "query"] : ["describe"] };
     },
     async query(input: unknown) {
@@ -152,7 +152,7 @@ export function createService(catalog: Catalog, release?: ReleaseContext) {
       const selection = annualScope(request);
       const { start, end, count, selected } = selection;
       const target = find(request.dataset_id);
-      requireDistribution(catalog.baseLicense, target.license);
+      requireDistribution(sourceLicense(target.dataset), target.license);
       if (release?.revoked.includes(target.dataset.id)) throw new AtlasError("LICENSE_RESTRICTED", "Dataset delivery was revoked");
       const chunks = await selectedChunks(target.entry, selection);
       ensureReadBudget([chunks], Number(!!target.entry?.manifest));
@@ -162,7 +162,7 @@ export function createService(catalog: Catalog, release?: ReleaseContext) {
       const page = await paginate(rows, count, request.cursor, ["query", release?.id, dataset.id, provenance.sha256, selected, start, end]);
       return { dataset_id: dataset.id, status: warnings.length ? "partial" : "ok", complete: !page.next_cursor && warnings.length === 0,
         dimensions: { entities: selected, start_year: start, end_year: end }, unit: dataset.unit, columns: ["entity_id", "year", "value"],
-        ...page, provenance: publicProvenance(provenance), license: publicLicense(license), source_terms: sourceTerms, warnings,
+        ...page, provenance: publicProvenance(provenance), license: publicLicense(license), source_terms: publicLicense(sourceLicense(dataset)), warnings,
         ...(target.entry?.coverage ? { observation_status: annualCoverage(rows, selection, target.entry.coverage) } : {}) };
     },
     async queryMany(input: unknown) {
@@ -176,7 +176,7 @@ export function createService(catalog: Catalog, release?: ReleaseContext) {
       const profile = release?.joins[datasets[0].id];
       for (const dataset of datasets) {
         const license = catalog.licenses[dataset.license_id];
-        requireDistribution(catalog.baseLicense, license);
+        requireDistribution(sourceLicense(dataset), license);
         if (release?.revoked.includes(dataset.id)) throw new AtlasError("LICENSE_RESTRICTED", "Dataset delivery was revoked");
         if (!profile || dataset.kind !== "time_series" || release?.joins[dataset.id] !== profile) {
           throw new AtlasError("INCOMPATIBLE_DATASETS", `${dataset.id} has no matching verified grain, regional scheme and definition profile`);
@@ -194,7 +194,7 @@ export function createService(catalog: Catalog, release?: ReleaseContext) {
         complete: !page.next_cursor && !warnings.length, columns: ["entity_id", "year", ...ids as string[]], ...page,
         dimensions: { entities: selected, start_year: start, end_year: end },
         series: results.map(({ dataset, provenance, license }) => ({ dataset_id: dataset.id, unit: dataset.unit, provenance: publicProvenance(provenance), license: publicLicense(license) })),
-        source_terms: sourceTerms, warnings };
+        source_terms: publicLicense(sourceLicense(datasets[0])), warnings };
     }
   };
 }

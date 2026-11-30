@@ -45,4 +45,5 @@ export interface Catalog {
   licenses: Record<string, License>;
   snapshots: Record<string, Snapshot>;
   baseLicense: License;
+  sourceLicenses?: Record<string, License>;
 }

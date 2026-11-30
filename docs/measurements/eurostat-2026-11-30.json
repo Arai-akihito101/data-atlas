@@ -1,0 +1,36 @@
+{
+  "release": "f06c0898dd806c52db624631a040cb522320c2c57a0c1e79c83b941ada13c947",
+  "rows": 9,
+  "explicit_nulls": 0,
+  "series": "eurostat-renewable-share",
+  "revision": "2026-09-15T23:00:00+0200",
+  "provenance": {
+    "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&freq=A&unit=PC&nrg_bal=REN&geo=DE&geo=FR&geo=IT&time=2021&time=2022&time=2023",
+    "retrieved_at": "2026-11-30T08:01:48.055Z",
+    "source_updated_at": "2026-09-15T23:00:00+0200",
+    "sha256": "1d6950b549b4a1fbd32d1c1837fc5d4dcacc2cc7936a7f68032b61109da3d503",
+    "pages": [
+      {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&freq=A&unit=PC&nrg_bal=REN&geo=DE&geo=FR&geo=IT&time=2021&time=2022&time=2023",
+        "sha256": "d218fc3bc5116c4a1fdd0d1ad13147584a632184d46620717cc9a65ec3ae6cb3"
+      }
+    ]
+  },
+  "independent": [
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&freq=A&unit=PC&nrg_bal=REN&geo=DE&time=2021&time=2022&time=2023",
+      "sha256": "607a59310a96fd0cb0f8e891a0b09cb99da215a407c32b9f771e5e1e4268cc30",
+      "rows": 3
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&freq=A&unit=PC&nrg_bal=REN&geo=FR&time=2021&time=2022&time=2023",
+      "sha256": "6e62c32f9632160931cbfa4651009d07b0a38312ffb30b3ed46e40680363401f",
+      "rows": 3
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&freq=A&unit=PC&nrg_bal=REN&geo=IT&time=2021&time=2022&time=2023",
+      "sha256": "a42ee60b4c773c3695d06215d3dce6e2932bec62de08b78640fbc0467f35ffaf",
+      "rows": 3
+    }
+  ]
+}

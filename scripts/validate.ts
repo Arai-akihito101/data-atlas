@@ -18,6 +18,17 @@ function validate(name: string, value: unknown) {
 }
 export function validateRegistry() {
   registerMetadata(read("registry/catalog-v04.json"));
+  const eurostatSource = read("registry/sources/eurostat.json");
+  const eurostatDatasets: Catalog["datasets"] = read("registry/datasets/eurostat.json");
+  const eurostatLicenses: Catalog["baseLicense"][] = read("registry/licenses/eurostat.json");
+  validate("source", eurostatSource);
+  validate("dataset", eurostatDatasets);
+  validate("license", eurostatLicenses);
+  for (const dataset of eurostatDatasets) {
+    ok(dataset.source_id === eurostatSource.id && dataset.connector_id === "eurostat-statistics" &&
+      dataset.capabilities.licensed === (canDistribute(eurostatLicenses.find(license => license.id === eurostatSource.license_id)) &&
+        canDistribute(eurostatLicenses.find(license => license.id === dataset.license_id))));
+  }
   const source = read("registry/sources/world-bank.json");
   const connector = read("registry/connectors/world-bank-wdi.json");
   const datasets: Catalog["datasets"] = read("registry/datasets/world-bank.json");

@@ -87,7 +87,7 @@ export function createWorldBankCollector(config: Connector, transport: Transport
       }
       if (!first || records.length !== first.total) throw new AtlasError("UPSTREAM_SCHEMA_CHANGED", "Collection was incomplete");
       const normalized = normalizeWorldBank(records, code, entities, start, end);
-      if (!normalized.rows.some(row => row[2] !== null)) throw new AtlasError("NO_DATA", "No numeric observations in collection scope");
+      if (!normalized.rows.length) throw new AtlasError("NO_DATA", "No numeric observations in collection scope");
       return {
         kind: "time_series", dataset_id: datasetId, ...normalized,
         provenance: { source_url, retrieved_at: new Date().toISOString(), sha256: hash(JSON.stringify(pages.map(page => page.sha256))), source_updated_at: first.updated, pages }
