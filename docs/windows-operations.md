@@ -34,3 +34,9 @@ PCの専用ユーザーだけが保存先を読み書きできるようにし、
 Windowsタスク スケジューラを使う場合は、元のホストの収集を停止してから、単一のWindowsユーザーでタスクを登録する。操作は `powershell.exe`、引数は `-NoProfile -File "C:\Repos\data-atlas\scripts\windows\Run-WdiStage.ps1" -Stage 1 -Repository "C:\Repos\data-atlas" -DataRoot "D:\AtlasData"`。開始フォルダーはチェックアウト先とし、`npm.cmd` と `node.exe` がタスクのPATHから解決できることを確認する。次の実行時刻を台帳上の解禁後に設定し、「既に実行中の場合は新しいインスタンスを開始しない」を選ぶ。最初の運転は手動実行で確認する。第1段階の照合結果が出た後、引数の段階だけを2へ変更する。台帳とアーカイブを削除して早めに再動作させない。
 
 Eurostatは別の24時間台帳を持つ。復元時に元のWDIとEurostatの両台帳がある場合は両方引き継ぐ。独立比較の成功レポートも対応する完了済み収集と一緒にバックアップする。[バックアップの原則](backup-and-restore.md)
+
+第1段階または第2段階の全行照合に成功した時点でバックアップも作成するには、別の既存ローカル媒体に未使用の出力先を指定する。前回の照合が記録済みなら、原典へ再照会せずにバックアップを再試行できる。出力ログのマニフェストSHA-256は別経路で保管する。
+
+```powershell
+.\scripts\windows\Run-WdiStage.ps1 -Stage 1 -Repository 'C:\Repos\data-atlas' -DataRoot 'D:\AtlasData' -BackupTarget 'E:\AtlasBackup\wdi-stage-1'
+```

@@ -49,7 +49,7 @@ export interface ReleaseContext {
   read: Delivery["read"];
   chunks?: Delivery["chunks"];
 }
-export function createService(catalog: Catalog, release?: ReleaseContext) {
+export function createService(catalog: Catalog, release?: ReleaseContext, onJoinTiming?: (milliseconds: number) => void) {
   const sourceLicense = (dataset: Dataset) => catalog.sourceLicenses?.[dataset.source_id] ?? catalog.baseLicense;
   const records = [...(catalog.metadata?.values() ?? [])].filter(record =>
     record.status !== "withdrawn" && record.metadata_rights === "allowed" && !release?.revoked.includes(record.id));
@@ -186,7 +186,9 @@ export function createService(catalog: Catalog, release?: ReleaseContext) {
       ensureReadBudget(groups, datasets.filter(dataset => release?.series[dataset.id]?.manifest).length);
       const results = [];
       for (const [index, id] of ids.entries()) results.push(await observations(id, selection, groups[index]));
+      const joinStarted = onJoinTiming ? performance.now() : 0;
       const rows = innerAnnual(results.map(result => result.rows));
+      onJoinTiming?.(performance.now() - joinStarted);
       if (!rows.length) throw new AtlasError("NO_DATA", "No common observation keys");
       const warnings = rows.length < selected.length * (end - start + 1) ? ["Some requested keys have no observation row in at least one series."] : [];
       const page = await paginate(rows, count, request.cursor, ["join", release?.id, ids, selected, start, end]);

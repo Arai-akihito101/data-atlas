@@ -24,6 +24,13 @@ if (await verified(report, 20)) {
 if (stage === 2 && !await verified(join(control, "wdi-expansion-stage-1.json"), 20)) {
   throw new Error("Complete and independently verify WDI stage 1 first");
 }
+const ledger = await readFile(new URL("../.atlas-collection-last-run", import.meta.url), "utf8").catch(error => {
+  if (error.code === "ENOENT") return "";
+  throw error;
+});
+if (!/^\d{1,16}$/.test(ledger) || !Number.isSafeInteger(Number(ledger)) || Number(ledger) <= 0) {
+  throw new Error("Restore the original WDI collection ledger before resuming expansion");
+}
 const env = { ...process.env, ATLAS_COLLECTION_PLAN: `docs/collection-plans/${run}.json` };
 const collect = spawnSync(process.execPath, ["scripts/collect.ts", run], { env, stdio: "inherit" });
 if (collect.status !== 0) throw collect.error ?? new Error("Collection stopped. The ledger and existing interval still apply.");

@@ -36,6 +36,7 @@ try {
     { name: "search", path: "/v1/search?q=electric", init: undefined },
     { name: "single-point", path: "/v1/query", init: post({ dataset_id: "wdi-eg-elc-accs-zs", entities: ["JPN"], start_year: 2020, end_year: 2020 }) },
     { name: "series-100", path: "/v1/query", init: post({ dataset_id: "wdi-eg-elc-accs-zs", entities, start_year: 2000, end_year: 2024 }) },
+    { name: "join-2", path: "/v1/query", init: post({ dataset_ids: datasets.slice(0, 2), entities, start_year: 2000, end_year: 2024 }) },
     { name: "join-5", path: "/v1/query", init: post({ dataset_ids: datasets.slice(0, 5), entities, start_year: 2000, end_year: 2024 }) }
   ];
   const results = [];
