@@ -1,4 +1,4 @@
-import { mkdtemp, rm, writeFile, access } from "node:fs/promises";
+import { mkdtemp, mkdir, rm, writeFile, access, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
@@ -7,7 +7,7 @@ import { LocalStore } from "../../packages/storage/local.ts";
 import { localDelivery } from "../../packages/delivery/local.ts";
 import { releasedService } from "../../packages/delivery/service.ts";
 import { validateRegistry } from "../../scripts/validate.ts";
-import { exportBackup, restoreBackup } from "../../scripts/backup.ts";
+import { exportBackup, exportDriveBackup, restoreBackup } from "../../scripts/backup.ts";
 import { update } from "../../scripts/update.ts";
 
 const roots: string[] = [];
@@ -64,5 +64,28 @@ test("rejects tampering, old withdrawal state and existing restore destination",
   await expect(restoreBackup(backup, root, manifest.sha256)).rejects.toMatchObject({ code: "EEXIST" });
   await writeFile(join(backup, "archive/runs/backup-fixture/test-unit/raw", sha256 + ".json"), "tampered");
   await expect(restoreBackup(backup, target, manifest.sha256)).rejects.toThrow();
+  await expect(access(target)).rejects.toMatchObject({ code: "ENOENT" });
+});
+
+test("exports nonoverwriting Drive generations and restores both collection ledgers", async () => {
+  const { root, deliver, archive } = await createFixture();
+  const synced = join(root, "synced");
+  await mkdir(synced);
+  await expect(exportDriveBackup(root, deliver, archive, "1")).rejects.toThrow("outside the active stores");
+  await expect(exportDriveBackup(synced, deliver, archive, "0")).rejects.toThrow("original collection ledgers");
+  const first = await exportDriveBackup(synced, deliver, archive, "946684800000", "946684800001");
+  const second = await exportDriveBackup(synced, deliver, archive, "946684800002", "946684800003");
+  expect(first.backup).not.toEqual(second.backup);
+  const target = join(root, "restored-from-sync");
+  await expect(restoreBackup(join(synced, second.backup), target, second.sha256)).resolves.toMatchObject({ archive_runs: 1 });
+  expect(await readFile(join(target, "control/collection-last-run"), "utf8")).toEqual("946684800002");
+  expect(await readFile(join(target, "control/eurostat-last-run"), "utf8")).toEqual("946684800003");
+  await expect(access(join(synced, first.backup, "manifest.json"))).resolves.toBeUndefined();
+});
+
+test("stops an export if the remaining allowance cannot hold the complete backup", async () => {
+  const { root, deliver, archive } = await createFixture();
+  const target = join(root, "too-small");
+  await expect(exportBackup(target, deliver, archive, "946684800000", undefined, 4096)).rejects.toThrow(/budget|size/);
   await expect(access(target)).rejects.toMatchObject({ code: "ENOENT" });
 });

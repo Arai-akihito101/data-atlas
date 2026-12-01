@@ -1,6 +1,6 @@
-import { createHash } from "node:crypto";
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { createHash, randomUUID } from "node:crypto";
+import { lstat, mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { isAbsolute, relative, resolve, sep } from "node:path";
 import { LocalStore } from "../packages/storage/local.ts";
 import { deliveryRoot, localDelivery } from "../packages/delivery/local.ts";
 import { chunkKey, manifestKey } from "../packages/delivery/model.ts";
@@ -30,6 +30,7 @@ interface Entry { key: string; bytes: number; sha256: string }
 interface Manifest { version: 1; release_id: string; committed_runs: string[]; skipped_runs: number; objects: Entry[] }
 const maxManifest = 8 * 1024 * 1024;
 const limit = 1024 * 1024 * 1024;
+const driveBudget = 100_000_000_000;
 const allowedSeries = () => new Set(catalog.datasets.filter(d => d.capabilities.licensed).map(d => d.id));
 async function json<T>(store: LocalStore, key: string, limitBytes: number): Promise<T> {
   const body = await store.read(key);
@@ -136,7 +137,7 @@ async function newDirectory<T>(root: string, work: () => Promise<T>) {
   catch (error) { await rm(root, { recursive: true, force: true }); throw error; }
 }
 
-export async function exportBackup(target: string, delivery: LocalStore, archive: LocalStore, lastRun: string, eurostatLastRun?: string) {
+export async function exportBackup(target: string, delivery: LocalStore, archive: LocalStore, lastRun: string, eurostatLastRun?: string, storageAllowance = limit + maxManifest) {
   const allowed = allowedSeries();
   if (!validLedger(lastRun) || eurostatLastRun !== undefined && !validLedger(eurostatLastRun)) throw new Error("Invalid collection ledger");
   const { current, files } = await deliveryFiles(delivery, allowed);
@@ -149,18 +150,55 @@ export async function exportBackup(target: string, delivery: LocalStore, archive
     let total = 0;
     const record = (key: string, value: Omit<Entry, "key">) => { total += value.bytes; entries.push({ key, ...value }); };
     for (const [prefix, source, keys] of [["delivery", delivery, files], ["archive", archive, archives.files]] as const) {
-      for (const key of keys) record(prefix + "/" + key, await copy(source, key, store, prefix + "/" + key, limit - total));
+      for (const key of keys) record(prefix + "/" + key, await copy(source, key, store, prefix + "/" + key, Math.min(limit, storageAllowance) - total));
     }
-    for (const key of metadataKeys) record(key, await store.write(key, await readFile(new URL(key, base))));
-    record("control/collection-last-run", await store.write("control/collection-last-run", encoder.encode(lastRun)));
-    if (eurostatLastRun !== undefined) record(eurostatControl, await store.write(eurostatControl, encoder.encode(eurostatLastRun)));
+    async function writeMetadata(key: string, body: Uint8Array) {
+      if (total + body.byteLength > Math.min(limit, storageAllowance)) throw new Error("Backup byte budget exceeded");
+      record(key, await store.write(key, body));
+    }
+    for (const key of metadataKeys) await writeMetadata(key, await readFile(new URL(key, base)));
+    await writeMetadata("control/collection-last-run", encoder.encode(lastRun));
+    if (eurostatLastRun !== undefined) await writeMetadata(eurostatControl, encoder.encode(eurostatLastRun));
     const manifest: Manifest = { version: 1, release_id: current.release.id, committed_runs: archives.committed, skipped_runs: archives.skipped,
       objects: entries.sort((a, b) => a.key.localeCompare(b.key)) };
     const bytes = encoder.encode(JSON.stringify(manifest));
-    if (bytes.length > maxManifest || total > limit) throw new Error("Backup exceeds configured local size");
+    if (bytes.length > maxManifest || total > limit || total + bytes.length > storageAllowance) throw new Error("Backup exceeds configured local size");
     return { ...await store.write("manifest.json", bytes), objects: entries.length, payload_bytes: total,
       archive_runs: archives.committed.length, skipped_runs: archives.skipped };
   });
+}
+
+async function usedDriveBytes(root: string): Promise<number> {
+  const info = await lstat(root);
+  if (!info.isDirectory() || info.isSymbolicLink()) throw new Error("Drive backup root must be an existing directory");
+  let bytes = 0;
+  for (const name of await readdir(root)) {
+    const path = resolve(root, name);
+    const child = await lstat(path);
+    if (child.isSymbolicLink()) throw new Error("Unexpected link in Drive backup root");
+    if (child.isDirectory()) bytes += await usedDriveBytes(path);
+    else if (child.isFile()) bytes += child.size;
+    else throw new Error("Unexpected object in Drive backup root");
+    if (bytes >= driveBudget) throw new Error("Drive backup budget exhausted");
+  }
+  return bytes;
+}
+
+export async function exportDriveBackup(root: string, delivery: LocalStore, archive: LocalStore, lastRun: string, eurostatLastRun?: string) {
+  const folder = resolve(root);
+  for (const local of [delivery.root, archive.root]) {
+    const distance = relative(folder, local);
+    const reverse = relative(local, folder);
+    const outside = (path: string) => path === ".." || path.startsWith(".." + sep) || isAbsolute(path);
+    if (!outside(distance) || !outside(reverse)) {
+      throw new Error("Drive backup folder must be outside the active stores");
+    }
+  }
+  if (!validLedger(lastRun) || Number(lastRun) <= 0 || (eurostatLastRun !== undefined &&
+      (!validLedger(eurostatLastRun) || Number(eurostatLastRun) <= 0))) throw new Error("Restore the original collection ledgers first");
+  const remaining = driveBudget - await usedDriveBytes(folder);
+  const name = `backup-${new Date().toISOString().replace(/[:.]/g, "-").toLowerCase()}-${randomUUID()}`;
+  return { backup: name, ...await exportBackup(resolve(folder, name), delivery, archive, lastRun, eurostatLastRun, remaining) };
 }
 
 export async function restoreBackup(source: string, target: string, expected: string, knownRevoked: string[] = []) {
@@ -217,10 +255,14 @@ export async function restoreBackup(source: string, target: string, expected: st
 if (import.meta.main) await withCollectionLock(async () => {
   const [command, source, target, expected] = process.argv.slice(2);
   const delivery = new LocalStore(deliveryRoot());
-  if (command === "export" && source && !target) {
+  if ((command === "export" || command === "export-drive") && source && !target) {
+    if (command === "export-drive" && (!process.env.ATLAS_DELIVERY_DIR || !process.env.ATLAS_ARCHIVE_DIR)) {
+      throw new Error("Set both active local store directories before backing up to Drive");
+    }
     const last = await readFile(ledger, "utf8");
     const eurostatLast = await readFile(eurostatLedger, "utf8").catch(error => { if (error.code === "ENOENT") return undefined; throw error; });
-    console.log(JSON.stringify(await exportBackup(resolve(source), delivery,
+    const exportTo = command === "export-drive" ? exportDriveBackup : exportBackup;
+    console.log(JSON.stringify(await exportTo(resolve(source), delivery,
       new LocalStore(process.env.ATLAS_ARCHIVE_DIR ?? ".atlas-archive"), last.trim(), eurostatLast?.trim())));
   } else if (command === "restore" && source && target && expected) {
     const currentWithdrawals = process.env.ATLAS_RESTORE_REVOCATIONS;
@@ -245,5 +287,5 @@ if (import.meta.main) await withCollectionLock(async () => {
       await writeFile(next, String(Math.max(Number(last), Number(old))), { mode: 0o600, flag: "wx" });
       await rename(next, destination);
     }
-  } else throw new Error("Use export TARGET, restore SOURCE TARGET MANIFEST_SHA256, or adopt-ledger RESTORED_DIR");
+  } else throw new Error("Use export TARGET, export-drive DRIVE_FOLDER, restore SOURCE TARGET MANIFEST_SHA256, or adopt-ledger RESTORED_DIR");
 });
