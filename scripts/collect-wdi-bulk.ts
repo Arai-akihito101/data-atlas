@@ -17,14 +17,14 @@ type RecordState = Validators & { attempt_ms: number; retry_not_before_ms?: numb
 const validTime = (value: unknown) => typeof value === "number" && Number.isSafeInteger(value) && value > 0;
 const ledger = new URL("../.atlas-collection-last-run", import.meta.url);
 
-async function fetchZip(destination: string, validators: Validators) {
+async function fetchZip(destination: string, validators: Validators, timeout: number) {
   const headers: Record<string, string> = { accept: "application/zip", "accept-encoding": "identity" };
   if (validators.etag) headers["if-none-match"] = validators.etag;
   if (validators.last_modified) headers["if-modified-since"] = validators.last_modified;
   const response = await new Promise<import("node:http").IncomingMessage>((resolve, reject) => {
     const outgoing = request(config.url, {
       headers, family: 4, agent: false, rejectUnauthorized: true,
-      signal: AbortSignal.timeout(config.timeout_ms),
+      signal: AbortSignal.timeout(timeout),
       lookup(host, _options, callback) {
         lookup(host, { family: 4 }, (error, address, family) => {
           if (error) return callback(error, address, family);
@@ -86,6 +86,12 @@ await withCollectionLock(async () => {
   const now = Date.now();
   if (now < Math.max(apiLast + config.inherited_min_interval_ms, old ? old.attempt_ms + config.min_interval_ms : 0,
     old?.retry_not_before_ms ?? 0)) throw new Error("WDI collection interval has not elapsed");
+  const deadline = now + config.timeout_ms;
+  const remaining = () => {
+    const ms = deadline - Date.now();
+    if (ms <= 0) throw new Error("WDI bulk execution deadline exceeded");
+    return ms;
+  };
   const out = resolve(outputArg);
   if (out === statePath) throw new Error("Output and state must differ");
   const { revoked } = await localDelivery().delivery.current();
@@ -113,7 +119,7 @@ await withCollectionLock(async () => {
     const parser = new URL("./import-wdi-zip.py", import.meta.url);
     const execute = (path: string, digest: string, output: string, extra: string[] = []) =>
       spawnSync("python3", [fileURLToPath(parser), path, digest, ...scope, "--withdrawals", withdrawals, "--output", output, ...extra], {
-        stdio: "inherit", timeout: config.timeout_ms
+        stdio: "inherit", timeout: remaining()
       });
     // Validate scope before spending a source request or recording a live attempt.
     const preflight = execute(zip, "0".repeat(64), out, ["--scope-only"]);
@@ -121,7 +127,7 @@ await withCollectionLock(async () => {
     await mkdir(dirname(statePath), { recursive: true, mode: 0o700 });
     await save({ attempt_ms: now, status: "in_progress" });
     try {
-      const result = await fetchZip(zip, prior ?? {});
+      const result = await fetchZip(zip, prior ?? {}, remaining());
       if (result.status === 304) {
         if (!prior?.sha256) throw new Error("Unexpected unconditional 304 response");
         await save({ ...prior, attempt_ms: now, status: "unchanged" });
