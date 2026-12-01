@@ -200,19 +200,19 @@
   {
     "id": "wdi-sl-uem-totl-zs",
     "terms_url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
-    "checked_at": "2026-11-30",
-    "evidence": "World Bank lists CC BY-4.0, while the named external inputs carry potentially distinct reuse terms. Independent upstream clearance remains pending.",
-    "attribution": "World Bank, World Development Indicators, Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS). Source: ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026. CC BY 4.0 where applicable. DATA ATLAS selected regions and years, sorted rows, and preserved nulls.",
-    "conditions_satisfied": false,
+    "checked_at": "2026-12-01",
+    "evidence": "WDI identifies the public ILO Modelled Estimates (ILOEST) source accessed 2026-01-17 and CC BY 4.0. ILO datasets published from 2023-05-03 use CC BY 4.0. The November 2025 annual public estimates are covered. Restricted input microdata are outside this series. https://www.ilo.org/rights-and-permissions https://ilostat.ilo.org/databases/iloest/",
+    "attribution": "World Bank, World Development Indicators, Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS), https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS. Underlying source: ILOSTAT, International Labour Organization, ILO Modelled Estimates (ILOEST), public annual estimates, https://ilostat.ilo.org/databases/iloest/. Licence reference checked against the November 2025 edition. CC BY 4.0. DATA ATLAS selects countries and years, maps ISO3 keys, sorts records and preserves source nulls.",
+    "conditions_satisfied": true,
     "permissions": {
-      "commercial": "unknown",
-      "redistribution": "unknown",
-      "cache": "unknown",
-      "transformation": "unknown",
-      "derived_redistribution": "unknown",
-      "attribution": "unknown",
-      "inheritance": "unknown",
-      "third_party": "unknown"
+      "commercial": "conditional",
+      "redistribution": "conditional",
+      "cache": "conditional",
+      "transformation": "conditional",
+      "derived_redistribution": "conditional",
+      "attribution": "conditional",
+      "inheritance": "conditional",
+      "third_party": "conditional"
     }
   },
   {
@@ -392,6 +392,60 @@
       "derived_redistribution": "conditional",
       "attribution": "conditional",
       "inheritance": "allowed",
+      "third_party": "conditional"
+    }
+  },
+  {
+    "id": "wdi-sl-tlf-cact-zs",
+    "terms_url": "https://data.worldbank.org/indicator/SL.TLF.CACT.ZS",
+    "checked_at": "2026-12-01",
+    "evidence": "WDI identifies the public ILO Modelled Estimates (ILOEST) source accessed 2026-01-17 and CC BY 4.0. ILO datasets published from 2023-05-03 use CC BY 4.0. The November 2025 annual public estimates are covered. Restricted input microdata are outside this series. https://www.ilo.org/rights-and-permissions https://ilostat.ilo.org/databases/iloest/",
+    "attribution": "World Bank, World Development Indicators, Labor force participation rate, total (% of total population ages 15+) (modeled ILO estimate) (SL.TLF.CACT.ZS), https://data.worldbank.org/indicator/SL.TLF.CACT.ZS. Underlying source: ILOSTAT, International Labour Organization, ILO Modelled Estimates (ILOEST), public annual estimates, https://ilostat.ilo.org/databases/iloest/. Licence reference checked against the November 2025 edition. CC BY 4.0. DATA ATLAS selects countries and years, maps ISO3 keys, sorts records and preserves source nulls.",
+    "conditions_satisfied": true,
+    "permissions": {
+      "commercial": "conditional",
+      "redistribution": "conditional",
+      "cache": "conditional",
+      "transformation": "conditional",
+      "derived_redistribution": "conditional",
+      "attribution": "conditional",
+      "inheritance": "conditional",
+      "third_party": "conditional"
+    }
+  },
+  {
+    "id": "wdi-sl-tlf-cact-fe-zs",
+    "terms_url": "https://data.worldbank.org/indicator/SL.TLF.CACT.FE.ZS",
+    "checked_at": "2026-12-01",
+    "evidence": "WDI identifies the public ILO Modelled Estimates (ILOEST) source accessed 2026-01-17 and CC BY 4.0. ILO datasets published from 2023-05-03 use CC BY 4.0. The November 2025 annual public estimates are covered. Restricted input microdata are outside this series. https://www.ilo.org/rights-and-permissions https://ilostat.ilo.org/databases/iloest/",
+    "attribution": "World Bank, World Development Indicators, Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate) (SL.TLF.CACT.FE.ZS), https://data.worldbank.org/indicator/SL.TLF.CACT.FE.ZS. Underlying source: ILOSTAT, International Labour Organization, ILO Modelled Estimates (ILOEST), public annual estimates, https://ilostat.ilo.org/databases/iloest/. Licence reference checked against the November 2025 edition. CC BY 4.0. DATA ATLAS selects countries and years, maps ISO3 keys, sorts records and preserves source nulls.",
+    "conditions_satisfied": true,
+    "permissions": {
+      "commercial": "conditional",
+      "redistribution": "conditional",
+      "cache": "conditional",
+      "transformation": "conditional",
+      "derived_redistribution": "conditional",
+      "attribution": "conditional",
+      "inheritance": "conditional",
+      "third_party": "conditional"
+    }
+  },
+  {
+    "id": "wdi-sl-uem-1524-zs",
+    "terms_url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS",
+    "checked_at": "2026-12-01",
+    "evidence": "WDI identifies the public ILO Modelled Estimates (ILOEST) source accessed 2026-01-17 and CC BY 4.0. ILO datasets published from 2023-05-03 use CC BY 4.0. The November 2025 annual public estimates are covered. Restricted input microdata are outside this series. https://www.ilo.org/rights-and-permissions https://ilostat.ilo.org/databases/iloest/",
+    "attribution": "World Bank, World Development Indicators, Unemployment, youth total (% of total labor force ages 15-24) (modeled ILO estimate) (SL.UEM.1524.ZS), https://data.worldbank.org/indicator/SL.UEM.1524.ZS. Underlying source: ILOSTAT, International Labour Organization, ILO Modelled Estimates (ILOEST), public annual estimates, https://ilostat.ilo.org/databases/iloest/. Licence reference checked against the November 2025 edition. CC BY 4.0. DATA ATLAS selects countries and years, maps ISO3 keys, sorts records and preserves source nulls.",
+    "conditions_satisfied": true,
+    "permissions": {
+      "commercial": "conditional",
+      "redistribution": "conditional",
+      "cache": "conditional",
+      "transformation": "conditional",
+      "derived_redistribution": "conditional",
+      "attribution": "conditional",
+      "inheritance": "conditional",
       "third_party": "conditional"
     }
   }

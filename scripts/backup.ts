@@ -149,7 +149,7 @@ export async function exportBackup(target: string, delivery: LocalStore, archive
   if (!validLedger(lastRun) || eurostatLastRun !== undefined && !validLedger(eurostatLastRun)) throw new Error("Invalid collection ledger");
   const { current, files } = await deliveryFiles(delivery, allowed);
   const archives = await archiveFiles(archive, allowed, current.revoked);
-  if ((archives.datasets.has("eurostat-renewable-share") || current.release.series["eurostat-renewable-share"]) && !eurostatLastRun) {
+  if (([...archives.datasets, ...Object.keys(current.release.series)].some(id => catalog.datasets.some(dataset => dataset.id === id && dataset.source_id === "eurostat"))) && !eurostatLastRun) {
     throw new Error("Eurostat collection ledger is required for this backup");
   }
   return newDirectory(target, async () => {
@@ -262,7 +262,7 @@ export async function restoreBackup(source: string, target: string, expected: st
     if (objects.has(eurostatControl)) {
       if (!validLedger(await readBounded(await output.read(eurostatControl), 32))) throw new Error("Invalid restored Eurostat ledger");
       expectedKeys.add(eurostatControl);
-    } else if (archive.datasets.has("eurostat-renewable-share") || delivery.current.release.series["eurostat-renewable-share"]) {
+    } else if ([...archive.datasets, ...Object.keys(delivery.current.release.series)].some(id => catalog.datasets.some(dataset => dataset.id === id && dataset.source_id === "eurostat"))) {
       throw new Error("Backup lacks the Eurostat ledger");
     }
     if (expectedKeys.size !== objects.size || [...expectedKeys].some(key => !objects.has(key))

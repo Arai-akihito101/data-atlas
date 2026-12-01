@@ -21,5 +21,51 @@
       "health": "verified",
       "normalized": false
     }
+  },
+  {
+    "id": "eurostat-population-jan1",
+    "source_id": "eurostat",
+    "connector_id": "eurostat-statistics",
+    "license_id": "eurostat-population-jan1",
+    "kind": "time_series",
+    "intent": "population",
+    "code": "DEMO_PJAN",
+    "title": "Population on 1 January",
+    "title_ja": "1月1日時点人口（Eurostat）",
+    "keywords": "Population on 1 January 1月1日時点人口（Eurostat）",
+    "definition": "Persons on 1 January, all ages and both sexes, Eurostat demographic statistics.",
+    "upstream_provider": "Eurostat, reporting EU Member States",
+    "unit": "persons",
+    "reference_url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table",
+    "level": 2,
+    "capabilities": {
+      "retrievable": true,
+      "licensed": true,
+      "health": "unverified",
+      "normalized": false
+    }
+  },
+  {
+    "id": "eurostat-gdp-current-eur",
+    "source_id": "eurostat",
+    "connector_id": "eurostat-statistics",
+    "license_id": "eurostat-gdp-current-eur",
+    "kind": "time_series",
+    "intent": "economy",
+    "code": "NAMA_10_GDP",
+    "title": "Gross domestic product at market prices, current prices",
+    "title_ja": "名目GDP（Eurostat、百万ユーロ）",
+    "keywords": "Gross domestic product at market prices, current prices 名目GDP（Eurostat、百万ユーロ）",
+    "definition": "Gross domestic product at market prices (ESA 2010 B1GQ), in millions of euros at current prices.",
+    "upstream_provider": "Eurostat, reporting EU Member States",
+    "unit": "million_eur_current_prices",
+    "reference_url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table",
+    "level": 2,
+    "capabilities": {
+      "retrievable": true,
+      "licensed": true,
+      "health": "unverified",
+      "normalized": false
+    }
   }
 ]

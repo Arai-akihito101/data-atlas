@@ -4,7 +4,7 @@
     "terms_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
     "checked_at": "2026-11-30",
     "evidence": "Eurostat authorises commercial and non-commercial statistical reuse with attribution. Third-party restrictions must be checked per scope.",
-    "attribution": "Source: Eurostat, nrg_ind_ren (DOI 10.2908/NRG_IND_REN). DATA ATLAS selected DE, FR and IT and mapped them to ISO3. The original percentages are unchanged.",
+    "attribution": "Source: Eurostat. Dataset-specific citation, scope and transformations appear in each series licence.",
     "conditions_satisfied": true,
     "permissions": {
       "commercial": "conditional",
@@ -20,9 +20,45 @@
   {
     "id": "eurostat-renewable-share",
     "terms_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
-    "checked_at": "2026-11-30",
-    "evidence": "Restricted to DE, FR and IT, 2021–2023, A/PC/REN. Eurostat SHARES national submissions and official harmonised series, with no specific third-party notice identified for this subset. Metadata: https://ec.europa.eu/eurostat/cache/metadata/en/nrg_ren_esmsip2.htm",
+    "checked_at": "2026-12-01",
+    "evidence": "Restricted to DE, FR and IT, 2021–2024, A/PC/REN. Eurostat SHARES national submissions and official harmonised series, with no specific third-party notice identified for this subset. Metadata: https://ec.europa.eu/eurostat/cache/metadata/en/nrg_ren_esmsip2.htm",
     "attribution": "Source: Eurostat, nrg_ind_ren (DOI 10.2908/NRG_IND_REN). DATA ATLAS selected DE, FR and IT and mapped them to ISO3. The original percentages are unchanged.",
+    "conditions_satisfied": true,
+    "permissions": {
+      "commercial": "conditional",
+      "redistribution": "conditional",
+      "cache": "conditional",
+      "transformation": "conditional",
+      "derived_redistribution": "conditional",
+      "attribution": "conditional",
+      "inheritance": "conditional",
+      "third_party": "conditional"
+    }
+  },
+  {
+    "id": "eurostat-population-jan1",
+    "terms_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+    "checked_at": "2026-12-01",
+    "evidence": "Eurostat harmonised official statistics for DE, FR and IT, 2021–2024. Eurostat statistical reuse applies with attribution. No third-party notice identified in the reviewed metadata: https://ec.europa.eu/eurostat/cache/metadata/en/demo_pop_esms.htm",
+    "attribution": "Source: Eurostat, demo_pjan (DOI 10.2908/DEMO_PJAN). DATA ATLAS selects DE, FR, IT and 2021–2024, maps to ISO3 and sorts observations. Values and units are unchanged. Eurostat is not responsible for this presentation.",
+    "conditions_satisfied": true,
+    "permissions": {
+      "commercial": "conditional",
+      "redistribution": "conditional",
+      "cache": "conditional",
+      "transformation": "conditional",
+      "derived_redistribution": "conditional",
+      "attribution": "conditional",
+      "inheritance": "conditional",
+      "third_party": "conditional"
+    }
+  },
+  {
+    "id": "eurostat-gdp-current-eur",
+    "terms_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+    "checked_at": "2026-12-01",
+    "evidence": "Eurostat harmonised official statistics for DE, FR and IT, 2021–2024. Eurostat statistical reuse applies with attribution. No third-party notice identified in the reviewed metadata: https://ec.europa.eu/eurostat/cache/metadata/en/nama10_esms.htm",
+    "attribution": "Source: Eurostat, nama_10_gdp (DOI 10.2908/NAMA_10_GDP). DATA ATLAS selects DE, FR, IT and 2021–2024, maps to ISO3 and sorts observations. Values and units are unchanged. Eurostat is not responsible for this presentation.",
     "conditions_satisfied": true,
     "permissions": {
       "commercial": "conditional",

@@ -11,3 +11,13 @@ npm run test:web:eurostat
 ```
 
 新規環境のGitチェックアウトはEurostatのメタデータを検索できる。観測値を提供するには認証不要の公式APIから承認済みパイロットを取得するか、元の台帳付きバックアップを復元する。Eurostatの収集は24時間間隔、1実行最大4照会、最低1.2秒間隔、リダイレクト拒否、2 MiBの応答制限を使う。WDIの台帳や頻度を変更しない。レポート上の実測範囲を超える国・指標・年は、追加の権利確認とコード変更が必要。
+
+拡張版は同じ3か国で2021〜2024年を扱う。旧実行ID `eurostat-ren-2021-23` は元の範囲を維持する。再生可能エネルギー比率の拡張と、新規人口・GDPは別の実行IDを使う。共有台帳の24時間制限と4照会の上限を適用する。
+
+```sh
+npm run collect:eurostat -- eurostat-ren-2021-24 eurostat-renewable-share
+npm run collect:eurostat -- eurostat-pop-2021-24 eurostat-population-jan1
+npm run collect:eurostat -- eurostat-gdp-2021-24 eurostat-gdp-current-eur
+```
+
+それぞれ別の収集枠で実行する。人口は1月1日の全年齢・全性別の人数、GDPは市場価格・名目百万ユーロ。現行モデルで保持できない品質フラグを検出した場合は停止する。本番原典の取得・照合は未実施。
