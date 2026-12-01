@@ -15,6 +15,7 @@ const sha = /^[a-f0-9]{64}$/;
 const ledger = new URL("../.atlas-collection-last-run", import.meta.url);
 const eurostatLedger = new URL("../.atlas-eurostat-last-run", import.meta.url);
 const eurostatControl = "control/eurostat-last-run";
+const bulkState = "control/wdi-bulk-state.json";
 const validLedger = (value: string) => /^\d{1,16}$/.test(value) && Number.isSafeInteger(Number(value));
 const base = new URL("../", import.meta.url);
 const metadataKeys = [
@@ -25,7 +26,7 @@ const metadataKeys = [
 const archiveKey = /^runs\/[a-z0-9-]{1,64}\/(?:state\.json|changes\/[a-z0-9-]+\.json|[a-z0-9-]+\/(?:checkpoint\.json|normalized\.csv\.gz|raw\/[a-f0-9]{64}\.json))$/;
 const safePath = (key: string) => metadataKeys.includes(key) || key === "control/collection-last-run" || key === eurostatControl ||
   key === "delivery/current.json" || /^delivery\/(?:manifests|chunks)\/[a-f0-9]{2}\/[a-f0-9]{64}\.json$/.test(key) ||
-  key.startsWith("archive/") && (archiveKey.test(key.slice(8)) || /^archive\/verification\/wdi-expansion-stage-[12]\.json$/.test(key));
+  key.startsWith("archive/") && (archiveKey.test(key.slice(8)) || key === "archive/" + bulkState || /^archive\/verification\/wdi-expansion-stage-[12]\.json$/.test(key));
 interface Entry { key: string; bytes: number; sha256: string }
 interface Manifest { version: 1; release_id: string; committed_runs: string[]; skipped_runs: number; objects: Entry[] }
 const maxManifest = 8 * 1024 * 1024;
@@ -134,6 +135,14 @@ async function archiveFiles(store: LocalStore, allowed: Set<string>, revoked: st
       if (report.mode !== "all_rows" || !Array.isArray(report.scopes) || report.scopes.length !== 20) throw new Error("Invalid WDI verification report");
       files.add(key);
     }
+  }
+  if (await store.stat(bulkState)) {
+    const state = await json<{ attempt_ms: number; status: string }>(store, bulkState, 8192);
+    if (!Number.isSafeInteger(state.attempt_ms) || state.attempt_ms <= 0 ||
+        !["in_progress", "failed", "upstream_rejected", "staged", "unchanged"].includes(state.status)) {
+      throw new Error("Invalid WDI bulk ledger");
+    }
+    files.add(bulkState);
   }
   return { files, committed, skipped, datasets };
 }
