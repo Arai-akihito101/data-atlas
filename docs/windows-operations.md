@@ -40,3 +40,5 @@ Eurostatは別の24時間台帳を持つ。復元時に元のWDIとEurostatの�
 ```powershell
 .\scripts\windows\Run-WdiStage.ps1 -Stage 1 -Repository 'C:\Repos\data-atlas' -DataRoot 'D:\AtlasData' -BackupTarget 'E:\AtlasBackup\wdi-stage-1'
 ```
+
+元のホストまたは台帳を回収できないときは、[収集台帳と原典アーカイブの復旧](collection-recovery.md) に従う。
