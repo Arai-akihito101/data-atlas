@@ -24,6 +24,23 @@ test("rejects Eurostat requests outside the documented country, year and dimensi
   url.searchParams.append("unit", "PC");
   expect(() => assertEurostatTarget(url)).toThrow("reviewed scope");
 });
+test("validates population and GDP dimensions and permits renewable share through 2024", () => {
+  const population = "eurostat-population-jan1";
+  const url = eurostatUrl(["DE"], ["2024"], population);
+  expect(url.pathname).toMatch(/demo_pjan$/);
+  expect(url.searchParams.get("age")).toBe("TOTAL");
+  expect(url.searchParams.get("sex")).toBe("T");
+  expect(eurostatUrl(["DE"], ["2024"], "eurostat-gdp-current-eur").searchParams.get("unit")).toBe("CP_MEUR");
+  expect(eurostatUrl(["DE"], ["2024"]).searchParams.get("nrg_bal")).toBe("REN");
+  expect(() => eurostatUrl(["DE"], ["2025"])).toThrow("reviewed scope");
+  const fixed = { freq: "A", unit: "NR", age: "TOTAL", sex: "T", geo: "DE", time: "2024" };
+  const payload = { class: "dataset", version: "2.0", id: Object.keys(fixed), size: Object.keys(fixed).map(() => 1),
+    updated: "2026-12-01T00:00:00Z", value: { 0: 123 },
+    dimension: Object.fromEntries(Object.entries(fixed).map(([id, key]) => [id, { category: { index: { [key]: 0 } } }])) };
+  expect(normalizeEurostat(payload, ["DE"], ["2024"], population).rows).toEqual([["DEU", 2024, 123]]);
+  expect(() => normalizeEurostat(payload, ["DE"], ["2024"], "eurostat-gdp-current-eur")).toThrow("JSON-stat");
+});
+
 test("generates a validated long-history plan over all 217 candidate economies", () => {
   const id = "wdi-eg-elc-accs-zs";
   const units = validatePlan(buildWdiPlan(id, candidates.codes, 1960, 2024), item => item === id);

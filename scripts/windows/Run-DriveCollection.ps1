@@ -2,6 +2,7 @@
 param(
   [Parameter(Mandatory=$true, ParameterSetName="Wdi")][ValidateSet("1", "2")][string]$Stage,
   [Parameter(Mandatory=$true, ParameterSetName="Eurostat")][ValidatePattern("^[a-z0-9-]{1,64}$")][string]$EurostatRun,
+  [Parameter(ParameterSetName="Eurostat")][ValidateSet("eurostat-renewable-share", "eurostat-population-jan1", "eurostat-gdp-current-eur")][string]$EurostatProfile = "eurostat-renewable-share",
   [Parameter(Mandatory=$true)][string]$Repository,
   [Parameter(Mandatory=$true)][string]$DataRoot,
   [Parameter(Mandatory=$true)][string]$DriveFolder
@@ -35,7 +36,7 @@ try {
     }
     [IO.File]::WriteAllText($pending, [DateTimeOffset]::UtcNow.ToString("o"))
     if ($EurostatRun) {
-      & npm.cmd run collect:eurostat -- $EurostatRun
+      & npm.cmd run collect:eurostat -- $EurostatRun $EurostatProfile
     } else {
       & npm.cmd run collect:wdi:stage -- $Stage
     }

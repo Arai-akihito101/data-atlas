@@ -238,16 +238,16 @@
     "intent": "labor",
     "code": "SL.UEM.TOTL.ZS",
     "title": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
-    "title_ja": "失業率",
+    "title_ja": "失業率（ILO推計）",
     "unit": "percent_of_labor_force",
-    "keywords": "unemployment",
+    "keywords": "ILOEST labor force participation unemployment 労働 失業",
     "definition": "Unemployment refers to the share of the labor force that is without work but available for and seeking employment.",
     "upstream_provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
     "reference_url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
     "level": 2,
     "capabilities": {
       "retrievable": true,
-      "licensed": false,
+      "licensed": true,
       "health": "verified",
       "normalized": false
     }
@@ -479,6 +479,75 @@
       "retrievable": true,
       "licensed": true,
       "health": "verified",
+      "normalized": false
+    }
+  },
+  {
+    "id": "wdi-sl-tlf-cact-zs",
+    "source_id": "world-bank",
+    "connector_id": "world-bank-wdi",
+    "license_id": "wdi-sl-tlf-cact-zs",
+    "kind": "time_series",
+    "intent": "labor",
+    "code": "SL.TLF.CACT.ZS",
+    "title": "Labor force participation rate, total (% of total population ages 15+) (modeled ILO estimate)",
+    "title_ja": "労働力率・全体（15歳以上、ILO推計）",
+    "unit": "percent_of_population_ages_15_plus",
+    "keywords": "ILOEST labor force participation unemployment 労働 失業",
+    "definition": "Share of the population ages 15 and older that is economically active, including employed and unemployed persons.",
+    "upstream_provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+    "reference_url": "https://data.worldbank.org/indicator/SL.TLF.CACT.ZS",
+    "level": 2,
+    "capabilities": {
+      "retrievable": true,
+      "licensed": true,
+      "health": "unverified",
+      "normalized": false
+    }
+  },
+  {
+    "id": "wdi-sl-tlf-cact-fe-zs",
+    "source_id": "world-bank",
+    "connector_id": "world-bank-wdi",
+    "license_id": "wdi-sl-tlf-cact-fe-zs",
+    "kind": "time_series",
+    "intent": "labor",
+    "code": "SL.TLF.CACT.FE.ZS",
+    "title": "Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate)",
+    "title_ja": "労働力率・女性（15歳以上、ILO推計）",
+    "unit": "percent_of_female_population_ages_15_plus",
+    "keywords": "ILOEST labor force participation unemployment 労働 失業",
+    "definition": "Share of the female population ages 15 and older that is economically active, including employed and unemployed persons.",
+    "upstream_provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+    "reference_url": "https://data.worldbank.org/indicator/SL.TLF.CACT.FE.ZS",
+    "level": 2,
+    "capabilities": {
+      "retrievable": true,
+      "licensed": true,
+      "health": "unverified",
+      "normalized": false
+    }
+  },
+  {
+    "id": "wdi-sl-uem-1524-zs",
+    "source_id": "world-bank",
+    "connector_id": "world-bank-wdi",
+    "license_id": "wdi-sl-uem-1524-zs",
+    "kind": "time_series",
+    "intent": "labor",
+    "code": "SL.UEM.1524.ZS",
+    "title": "Unemployment, youth total (% of total labor force ages 15-24) (modeled ILO estimate)",
+    "title_ja": "若年失業率（15〜24歳、ILO推計）",
+    "unit": "percent_of_labor_force_ages_15_24",
+    "keywords": "ILOEST labor force participation unemployment 労働 失業",
+    "definition": "Share of the labor force ages 15 through 24 that is without work but available for and seeking employment.",
+    "upstream_provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+    "reference_url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS",
+    "level": 2,
+    "capabilities": {
+      "retrievable": true,
+      "licensed": true,
+      "health": "unverified",
       "normalized": false
     }
   }
