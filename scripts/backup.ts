@@ -4,7 +4,7 @@ import { isAbsolute, relative, resolve, sep } from "node:path";
 import { LocalStore } from "../packages/storage/local.ts";
 import { deliveryRoot, localDelivery } from "../packages/delivery/local.ts";
 import { chunkKey, manifestKey } from "../packages/delivery/model.ts";
-import { readBounded } from "../packages/core/errors.ts";
+import { codes, readBounded } from "../packages/core/errors.ts";
 import { catalog } from "../packages/core/catalog.ts";
 import { withCollectionLock } from "./live-lock.ts";
 import type { Completed } from "./update.ts";
@@ -92,8 +92,15 @@ async function archiveFiles(store: LocalStore, allowed: Set<string>, revoked: st
   const datasets = new Set<string>();
   let skipped = 0;
   for (const state of states) {
-    const { status } = await json<{ status: string }>(store, state, 8192);
-    if (status !== "committed") { skipped++; continue; }
+    const runState = await json<{ status: string; plan?: string; reason?: string; updated_at?: string }>(store, state, 8192);
+    if (runState.status !== "committed") {
+      skipped++;
+      // Retain resumable run metadata, without copying incomplete responses or arbitrary error text.
+      if (runState.status === "review" && Object.keys(runState).length === 4 &&
+          sha.test(runState.plan ?? "") && (runState.reason === "UNKNOWN" || Object.hasOwn(codes, runState.reason ?? "")) &&
+          /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(runState.updated_at ?? "")) files.add(state);
+      continue;
+    }
     const root = state.slice(0, -"/state.json".length);
     const member = all.filter(path => path.startsWith(root + "/"));
     const checkpoints = member.filter(path => path.endsWith("/checkpoint.json") && archiveKey.test(path));
@@ -201,6 +208,21 @@ export async function exportDriveBackup(root: string, delivery: LocalStore, arch
   return { backup: name, ...await exportBackup(resolve(folder, name), delivery, archive, lastRun, eurostatLastRun, remaining) };
 }
 
+export async function findDriveBackup(root: string, expected: string) {
+  if (!sha.test(expected)) throw new Error("A trusted backup manifest SHA-256 is required");
+  const store = new LocalStore(root);
+  const candidates: string[] = [];
+  for (const entry of await readdir(store.root, { withFileTypes: true })) {
+    if (!entry.isDirectory() || !/^backup-[a-z0-9-]+$/.test(entry.name)) continue;
+    const manifest = entry.name + "/manifest.json";
+    const info = await store.stat(manifest);
+    if (!info || info.bytes > maxManifest) continue;
+    if (await store.verify(manifest, expected)) candidates.push(entry.name);
+  }
+  if (candidates.length !== 1) throw new Error("Expected exactly one Drive generation matching the trusted manifest");
+  return resolve(store.root, candidates[0]);
+}
+
 export async function restoreBackup(source: string, target: string, expected: string, knownRevoked: string[] = []) {
   if (!sha.test(expected)) throw new Error("A trusted backup manifest SHA-256 is required");
   const input = new LocalStore(source);
@@ -264,7 +286,7 @@ if (import.meta.main) await withCollectionLock(async () => {
     const exportTo = command === "export-drive" ? exportDriveBackup : exportBackup;
     console.log(JSON.stringify(await exportTo(resolve(source), delivery,
       new LocalStore(process.env.ATLAS_ARCHIVE_DIR ?? ".atlas-archive"), last.trim(), eurostatLast?.trim())));
-  } else if (command === "restore" && source && target && expected) {
+  } else if ((command === "restore" || command === "restore-drive") && source && target && expected) {
     const currentWithdrawals = process.env.ATLAS_RESTORE_REVOCATIONS;
     const localRevoked = await delivery.stat("current.json") ? (await localDelivery(delivery).delivery.current()).revoked : undefined;
     if (localRevoked === undefined && !currentWithdrawals) throw new Error("Supply the current trusted withdrawal list when restoring to a new environment");
@@ -273,7 +295,8 @@ if (import.meta.main) await withCollectionLock(async () => {
       throw new Error("Invalid current withdrawal list");
     }
     const revoked = [...new Set([...(localRevoked ?? []), ...supplied])];
-    console.log(JSON.stringify(await restoreBackup(resolve(source), resolve(target), expected, revoked)));
+    const generation = command === "restore-drive" ? await findDriveBackup(source, expected) : resolve(source);
+    console.log(JSON.stringify(await restoreBackup(generation, resolve(target), expected, revoked)));
   } else if (command === "adopt-ledger" && source && expected === undefined && !target) {
     const restored = new LocalStore(resolve(source));
     await json(restored, "restored.json", 8192);
@@ -287,5 +310,5 @@ if (import.meta.main) await withCollectionLock(async () => {
       await writeFile(next, String(Math.max(Number(last), Number(old))), { mode: 0o600, flag: "wx" });
       await rename(next, destination);
     }
-  } else throw new Error("Use export TARGET, export-drive DRIVE_FOLDER, restore SOURCE TARGET MANIFEST_SHA256, or adopt-ledger RESTORED_DIR");
+  } else throw new Error("Use export TARGET, export-drive DRIVE_FOLDER, restore SOURCE TARGET MANIFEST_SHA256, restore-drive DRIVE_FOLDER TARGET MANIFEST_SHA256, or adopt-ledger RESTORED_DIR");
 });
