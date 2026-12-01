@@ -36,7 +36,14 @@ export function createWorldBankCollector(config: Connector, transport: Transport
         response = await transport(url, config);
       } catch (error) {
         if (error instanceof AtlasError) throw error;
-        if (attempt >= config.retry.max_retries) throw new AtlasError("UPSTREAM_UNAVAILABLE", "World Bank transport failed");
+        if (attempt >= config.retry.max_retries) {
+          const code = (error as NodeJS.ErrnoException | null)?.code;
+          const known = ["ENOTFOUND", "EAI_AGAIN", "ECONNREFUSED", "ECONNRESET", "ETIMEDOUT", "ENETUNREACH",
+            "EHOSTUNREACH", "UND_ERR_CONNECT_TIMEOUT", "CERT_HAS_EXPIRED", "SELF_SIGNED_CERT_IN_CHAIN",
+            "UNABLE_TO_VERIFY_LEAF_SIGNATURE", "ERR_TLS_CERT_ALTNAME_INVALID"];
+          const detail = code && known.includes(code) ? ` (${code})` : "";
+          throw new AtlasError("UPSTREAM_UNAVAILABLE", "World Bank transport failed" + detail);
+        }
         continue;
       }
       if (response.status === 200) {

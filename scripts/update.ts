@@ -103,7 +103,7 @@ export async function update(
     return release;
   } catch (error) {
     job.status = "review";
-    job.reason = error instanceof AtlasError ? error.code : error instanceof Error ? error.message.slice(0, 200) : "UNKNOWN";
+    job.reason = error instanceof AtlasError ? error.code : "UNKNOWN";
     await saveState();
     throw error;
   }

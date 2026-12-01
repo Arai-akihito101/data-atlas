@@ -7,7 +7,7 @@ import { LocalStore } from "../../packages/storage/local.ts";
 import { localDelivery } from "../../packages/delivery/local.ts";
 import { releasedService } from "../../packages/delivery/service.ts";
 import { validateRegistry } from "../../scripts/validate.ts";
-import { exportBackup, exportDriveBackup, restoreBackup } from "../../scripts/backup.ts";
+import { exportBackup, exportDriveBackup, findDriveBackup, restoreBackup } from "../../scripts/backup.ts";
 import { update } from "../../scripts/update.ts";
 
 const roots: string[] = [];
@@ -74,10 +74,16 @@ test("exports nonoverwriting Drive generations and restores both collection ledg
   await expect(exportDriveBackup(root, deliver, archive, "1")).rejects.toThrow("outside the active stores");
   await expect(exportDriveBackup(synced, deliver, archive, "0")).rejects.toThrow("original collection ledgers");
   const first = await exportDriveBackup(synced, deliver, archive, "946684800000", "946684800001");
+  const failedState = { status: "review", plan: "1".repeat(64), reason: "UPSTREAM_UNAVAILABLE", updated_at: "2026-12-01T02:11:20.189Z" };
+  await archive.write("runs/failed/state.json", new TextEncoder().encode(JSON.stringify(failedState)));
   const second = await exportDriveBackup(synced, deliver, archive, "946684800002", "946684800003");
   expect(first.backup).not.toEqual(second.backup);
   const target = join(root, "restored-from-sync");
-  await expect(restoreBackup(join(synced, second.backup), target, second.sha256)).resolves.toMatchObject({ archive_runs: 1 });
+  const selected = await findDriveBackup(synced, second.sha256);
+  expect(selected).toEqual(join(synced, second.backup));
+  await expect(findDriveBackup(synced, "0".repeat(64))).rejects.toThrow("matching the trusted manifest");
+  await expect(restoreBackup(selected, target, second.sha256)).resolves.toMatchObject({ archive_runs: 1 });
+  expect(JSON.parse(await readFile(join(target, "archive/runs/failed/state.json"), "utf8"))).toEqual(failedState);
   expect(await readFile(join(target, "control/collection-last-run"), "utf8")).toEqual("946684800002");
   expect(await readFile(join(target, "control/eurostat-last-run"), "utf8")).toEqual("946684800003");
   await expect(access(join(synced, first.backup, "manifest.json"))).resolves.toBeUndefined();
