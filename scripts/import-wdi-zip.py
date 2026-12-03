@@ -92,10 +92,11 @@ def stage(path, expected, codes, countries, start, end, revoked):
         if (code, country) in series_country:
             samples.add((code, country, year))
             del series_country[(code, country)]
-    encoded = json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    source_digest = hashlib.sha256(json.dumps(result["source_cells"], separators=(",", ":")).encode("utf-8")).hexdigest()
+    encoded = json.dumps({key: value for key, value in result.items() if key != "source_cells"}, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
     return {"collection_status": "requires_independent_comparison", "source_zip_sha256": expected,
             "full_archive_retained": False, "selected_scope": {"codes": codes, "countries": countries, "start": start, "end": end},
-            "normalized_sha256": hashlib.sha256(encoded).hexdigest(), "sample_keys": sorted(samples), **result}
+            "normalized_sha256": hashlib.sha256(encoded).hexdigest(), "extracted_sha256": source_digest, "sample_keys": sorted(samples), **result}
 
 
 def extract(reader, codes, countries, start, end):
@@ -108,7 +109,7 @@ def extract(reader, codes, countries, start, end):
     code_col = headers.index("Indicator Code")
     year_cols = [(int(year), headers.index(year)) for year in years]
     selected = {(code, country) for code in codes for country in countries}
-    found, numeric, blanks = set(), [], []
+    found, numeric, blanks, original = set(), [], [], []
     for row in reader:
         if len(row) != len(headers):
             raise ValueError("Unexpected WDI row width")
@@ -119,6 +120,7 @@ def extract(reader, codes, countries, start, end):
             raise ValueError("Duplicate country and indicator scope")
         found.add(key)
         for year, index in year_cols:
+            original.append([*key, year, row[index]])
             if row[index] == "":
                 blanks.append([*key, year])
                 continue
@@ -127,7 +129,7 @@ def extract(reader, codes, countries, start, end):
                 raise ValueError("Nonfinite WDI observation")
             numeric.append([*key, year, value])
     return {"numeric_rows": sorted(numeric), "csv_blank_keys": sorted(blanks),
-            "missing_series_country_keys": sorted(selected - found)}
+            "missing_series_country_keys": sorted(selected - found), "source_cells": sorted(original)}
 
 
 def main():

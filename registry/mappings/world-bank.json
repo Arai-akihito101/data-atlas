@@ -166,5 +166,12 @@
     "upstream_field": "countryiso3code",
     "target_field": "entity_id",
     "period": "calendar_year"
+  },
+  {
+    "dataset_id": "wdi-sl-agr-empl-zs",
+    "scheme": "iso-3166-1-alpha-3",
+    "upstream_field": "countryiso3code",
+    "target_field": "entity_id",
+    "period": "calendar_year"
   }
 ]

@@ -14,7 +14,7 @@
     "max_expanded_bytes": 1073741824,
     "timeout_ms": 600000,
     "max_retries": 0,
-    "fallback_backoff_ms": 604800000,
+    "fallback_backoff_ms": 86400000,
     "retain_full_archive": false
   }
 }

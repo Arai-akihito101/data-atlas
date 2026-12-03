@@ -7,6 +7,7 @@ import { chunkKey, manifestKey } from "../packages/delivery/model.ts";
 import { codes, readBounded } from "../packages/core/errors.ts";
 import { catalog } from "../packages/core/catalog.ts";
 import { withCollectionLock } from "./live-lock.ts";
+import { validateBulkCandidate } from "./wdi-bulk-candidate.ts";
 import type { Completed } from "./update.ts";
 
 const encoder = new TextEncoder();
@@ -26,7 +27,7 @@ const metadataKeys = [
 const archiveKey = /^runs\/[a-z0-9-]{1,64}\/(?:state\.json|changes\/[a-z0-9-]+\.json|[a-z0-9-]+\/(?:checkpoint\.json|normalized\.csv\.gz|raw\/[a-f0-9]{64}\.json))$/;
 const safePath = (key: string) => metadataKeys.includes(key) || key === "control/collection-last-run" || key === eurostatControl ||
   key === "delivery/current.json" || /^delivery\/(?:manifests|chunks)\/[a-f0-9]{2}\/[a-f0-9]{64}\.json$/.test(key) ||
-  key.startsWith("archive/") && (archiveKey.test(key.slice(8)) || key === "archive/" + bulkState || /^archive\/verification\/wdi-expansion-stage-[12]\.json$/.test(key));
+  key.startsWith("archive/") && (archiveKey.test(key.slice(8)) || key === "archive/" + bulkState || /^archive\/bulk\/wdi\/[a-f0-9]{64}\.json$/.test(key) || /^archive\/verification\/wdi-expansion-stage-[12]\.json$/.test(key));
 interface Entry { key: string; bytes: number; sha256: string }
 interface Manifest { version: 1; release_id: string; committed_runs: string[]; skipped_runs: number; objects: Entry[] }
 const maxManifest = 8 * 1024 * 1024;
@@ -137,12 +138,19 @@ async function archiveFiles(store: LocalStore, allowed: Set<string>, revoked: st
     }
   }
   if (await store.stat(bulkState)) {
-    const state = await json<{ attempt_ms: number; status: string }>(store, bulkState, 8192);
+    const state = await json<{ attempt_ms: number; status: string; candidate_sha256?: string }>(store, bulkState, 8192);
     if (!Number.isSafeInteger(state.attempt_ms) || state.attempt_ms <= 0 ||
         !["in_progress", "failed", "upstream_rejected", "staged", "unchanged"].includes(state.status)) {
       throw new Error("Invalid WDI bulk ledger");
     }
     files.add(bulkState);
+    if (state.candidate_sha256 !== undefined) {
+      if (!sha.test(state.candidate_sha256)) throw new Error("Invalid bulk candidate hash");
+      const key = `bulk/wdi/${state.candidate_sha256}.json`;
+      if (!await store.verify(key, state.candidate_sha256)) throw new Error("Bulk candidate missing or inconsistent");
+      validateBulkCandidate(await json(store, key, 32 * 1024 * 1024), allowed, revoked);
+      files.add(key);
+    }
   }
   return { files, committed, skipped, datasets };
 }

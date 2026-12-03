@@ -448,5 +448,23 @@
       "inheritance": "conditional",
       "third_party": "conditional"
     }
+  },
+  {
+    "id": "wdi-sl-agr-empl-zs",
+    "terms_url": "https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS",
+    "checked_at": "2026-12-03",
+    "evidence": "WDI identifies the public ILO Modelled Estimates (ILOEST) source accessed 2026-01-17 and CC BY 4.0. ILO datasets published from 2023-05-03 use CC BY 4.0. The November 2025 annual public estimates are covered. Restricted input microdata are outside this series. https://www.ilo.org/rights-and-permissions https://ilostat.ilo.org/databases/iloest/",
+    "attribution": "World Bank, World Development Indicators, Employment in agriculture (% of total employment) (modeled ILO estimate) (SL.AGR.EMPL.ZS), https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS. Underlying source: ILOSTAT, International Labour Organization, public ILOEST annual estimates, https://ilostat.ilo.org/databases/iloest/. CC BY 4.0. DATA ATLAS selects countries and years, maps ISO3 keys and preserves source values.",
+    "conditions_satisfied": true,
+    "permissions": {
+      "commercial": "conditional",
+      "redistribution": "conditional",
+      "cache": "conditional",
+      "transformation": "conditional",
+      "derived_redistribution": "conditional",
+      "attribution": "conditional",
+      "inheritance": "conditional",
+      "third_party": "conditional"
+    }
   }
 ]

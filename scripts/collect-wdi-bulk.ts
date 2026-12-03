@@ -8,12 +8,15 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { isPublicAddress } from "../packages/connector-runtime/transport.ts";
 import { withCollectionLock } from "./live-lock.ts";
+import { LocalStore } from "../packages/storage/local.ts";
 import { localDelivery } from "../packages/delivery/local.ts";
+import { validateBulkCandidate } from "./wdi-bulk-candidate.ts";
+import { catalog } from "../packages/core/catalog.ts";
 import policy from "../registry/policy/collection-v05.json" with { type: "json" };
 
 const config = policy.wdi_csv;
 type Validators = { etag?: string; last_modified?: string; scope?: string };
-type RecordState = Validators & { attempt_ms: number; retry_not_before_ms?: number; status: string; sha256?: string; bytes?: number; retrieved_at?: string; origin?: string; candidate_sha256?: string };
+type RecordState = Validators & { attempt_ms: number; retry_not_before_ms?: number; status: string; sha256?: string; bytes?: number; retrieved_at?: string; origin?: string; candidate_sha256?: string; api_retry_not_before_ms?: number; failure_code?: string };
 const validTime = (value: unknown) => typeof value === "number" && Number.isSafeInteger(value) && value > 0;
 const ledger = new URL("../.atlas-collection-last-run", import.meta.url);
 
@@ -84,7 +87,8 @@ await withCollectionLock(async () => {
   if (!validTime(apiLast) || (old && (!validTime(old.attempt_ms) ||
       (old.retry_not_before_ms !== undefined && !validTime(old.retry_not_before_ms))))) throw new Error("Invalid inherited collection ledger");
   const now = Date.now();
-  if (now < Math.max(apiLast + config.inherited_min_interval_ms, old ? old.attempt_ms + config.min_interval_ms : 0,
+  const lastInterval = old?.status === "staged" || old?.status === "unchanged" ? config.min_interval_ms : config.fallback_backoff_ms;
+  if (now < Math.max(apiLast + config.inherited_min_interval_ms, old ? old.attempt_ms + lastInterval : 0,
     old?.retry_not_before_ms ?? 0)) throw new Error("WDI collection interval has not elapsed");
   const deadline = now + config.timeout_ms;
   const remaining = () => {
@@ -100,12 +104,16 @@ await withCollectionLock(async () => {
     scopeHash.update(await readFile(new URL("../registry/" + name, import.meta.url)));
   }
   const scopeId = scopeHash.digest("hex");
+  const allowed = new Set(catalog.datasets.filter(item => item.capabilities.licensed).map(item => item.id));
   const save = async (state: RecordState) => {
     const tempState = statePath + ".tmp";
-    await writeFile(tempState, JSON.stringify(state) + "\n", { flag: "wx", mode: 0o600 });
+    await writeFile(tempState, JSON.stringify({ api_retry_not_before_ms: old?.api_retry_not_before_ms, ...state }) + "\n", { flag: "wx", mode: 0o600 });
     await rename(tempState, statePath);
   };
-  const prior = old?.scope === scopeId && (old.status === "staged" || old.status === "unchanged") ? old : undefined;
+  const archive = new LocalStore(process.env.ATLAS_ARCHIVE_DIR);
+  const available = old?.candidate_sha256 && /^[a-f0-9]{64}$/.test(old.candidate_sha256) &&
+    await archive.verify(`bulk/wdi/${old.candidate_sha256}.json`, old.candidate_sha256);
+  const prior = available && old?.scope === scopeId ? old : undefined;
   const existingOutput = await lstat(out).catch(error => {
     if (error.code === "ENOENT") return undefined;
     throw error;
@@ -129,7 +137,10 @@ await withCollectionLock(async () => {
     try {
       const result = await fetchZip(zip, prior ?? {}, remaining());
       if (result.status === 304) {
-        if (!prior?.sha256) throw new Error("Unexpected unconditional 304 response");
+        if (!prior?.sha256 || !prior.candidate_sha256 ||
+            !await archive.verify(`bulk/wdi/${prior.candidate_sha256}.json`, prior.candidate_sha256)) {
+          throw new Error("304 has no recoverable matching candidate");
+        }
         await save({ ...prior, attempt_ms: now, status: "unchanged" });
         console.log("WDI ZIP unchanged; no new candidate written");
         return;
@@ -144,14 +155,21 @@ await withCollectionLock(async () => {
       }
       const parsed = execute(zip, result.sha256, out);
       if (parsed.status !== 0) throw new Error("WDI ZIP parsing failed");
+      const candidate = await readFile(out);
+      if (candidate.byteLength > 32 * 1024 * 1024) throw new Error("Bulk candidate exceeds archive limit");
+      validateBulkCandidate(JSON.parse(candidate.toString("utf8")), allowed, revoked);
+      const candidateHash = createHash("sha256").update(candidate).digest("hex");
+      await archive.write(`bulk/wdi/${candidateHash}.json`, candidate);
       const received = { attempt_ms: now, status: "staged", scope: scopeId, sha256: result.sha256,
         bytes: result.bytes, etag: result.etag, last_modified: result.last_modified,
         origin: config.url, retrieved_at: new Date().toISOString(),
-        candidate_sha256: createHash("sha256").update(await readFile(out)).digest("hex") };
+        candidate_sha256: candidateHash };
       await save(received);
       console.log(JSON.stringify({ ...received, full_archive_retained: false }));
     } catch (error) {
-      await save({ attempt_ms: now, status: "failed" });
+      const code = (error as NodeJS.ErrnoException | null)?.code;
+      const failure_code = code && ["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN", "ETIMEDOUT", "ECONNRESET"].includes(code) ? code : "UNCLASSIFIED";
+      await save({ ...prior, attempt_ms: now, status: "failed", failure_code });
       throw error;
     }
   } finally {
