@@ -31,7 +31,10 @@ jobs:
         run: |
           $tokens = $null
           $errors = $null
-          [System.Management.Automation.Language.Parser]::ParseFile(
-            (Join-Path $PWD 'scripts/windows/Run-DriveCollection.ps1'), [ref]$tokens, [ref]$errors
-          ) | Out-Null
-          if ($errors.Count) { throw ($errors | Out-String) }
+          foreach ($name in @('Run-DriveCollection.ps1', 'Connect-AtlasDrive.ps1')) {
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Join-Path $PWD "scripts/windows/$name"), [ref]$tokens, [ref]$errors
+            ) | Out-Null
+            if ($errors.Count) { throw ($errors | Out-String) }
+          }
+          node --check scripts/windows/connect-atlas-drive.mjs
