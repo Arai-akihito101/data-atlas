@@ -48,9 +48,10 @@ async function browserCode(clientId, verifier) {
     const code = url.searchParams.get("code");
     const ok = !url.searchParams.has("error") && !!code;
     res.writeHead(ok ? 200 : 400, { "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8" })
-      .end(ok ? "Google authorization received. You can close this tab." : "Authorization was cancelled.");
-    if (ok) finish(code);
-    else fail(new Error("Google authorization was cancelled."));
+      .end(ok ? "Google authorization received. You can close this tab." : "Authorization was cancelled.", () => {
+        if (ok) finish(code);
+        else fail(new Error("Google authorization was cancelled."));
+      });
   });
   server.requestTimeout = 10000;
   server.headersTimeout = 5000;
