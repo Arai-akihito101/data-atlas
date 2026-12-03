@@ -113,7 +113,8 @@ await withCollectionLock(async () => {
   const archive = new LocalStore(process.env.ATLAS_ARCHIVE_DIR);
   const available = old?.candidate_sha256 && /^[a-f0-9]{64}$/.test(old.candidate_sha256) &&
     await archive.verify(`bulk/wdi/${old.candidate_sha256}.json`, old.candidate_sha256);
-  const prior = available && old?.scope === scopeId ? old : undefined;
+  const retained = available ? old : undefined;
+  const prior = retained?.scope === scopeId ? retained : undefined;
   const existingOutput = await lstat(out).catch(error => {
     if (error.code === "ENOENT") return undefined;
     throw error;
@@ -133,7 +134,7 @@ await withCollectionLock(async () => {
     const preflight = execute(zip, "0".repeat(64), out, ["--scope-only"]);
     if (preflight.status !== 0) throw new Error("Invalid WDI bulk scope");
     await mkdir(dirname(statePath), { recursive: true, mode: 0o700 });
-    await save({ attempt_ms: now, status: "in_progress" });
+    await save({ ...retained, attempt_ms: now, status: "in_progress" });
     try {
       const result = await fetchZip(zip, prior ?? {}, remaining());
       if (result.status === 304) {
@@ -148,7 +149,7 @@ await withCollectionLock(async () => {
       if (result.status !== 200 || !result.sha256) {
         const header = result.retryAfter;
         const delay = header && /^\d{1,9}$/.test(header) ? now + Number(header) * 1000 : Date.parse(header ?? "");
-        await save({ attempt_ms: now, status: "upstream_rejected", retry_not_before_ms: Math.max(now + config.fallback_backoff_ms, Number.isFinite(delay) ? delay : 0) });
+        await save({ ...retained, attempt_ms: now, status: "upstream_rejected", retry_not_before_ms: Math.max(now + config.fallback_backoff_ms, Number.isFinite(delay) ? delay : 0) });
         process.exitCode = 1;
         console.error("Bulk source stopped with HTTP status", result.status);
         return;
@@ -169,7 +170,7 @@ await withCollectionLock(async () => {
     } catch (error) {
       const code = (error as NodeJS.ErrnoException | null)?.code;
       const failure_code = code && ["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN", "ETIMEDOUT", "ECONNRESET"].includes(code) ? code : "UNCLASSIFIED";
-      await save({ ...prior, attempt_ms: now, status: "failed", failure_code });
+      await save({ ...retained, attempt_ms: now, status: "failed", failure_code });
       throw error;
     }
   } finally {
