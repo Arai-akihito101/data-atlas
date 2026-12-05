@@ -10,7 +10,7 @@ import { AtlasError } from "../packages/core/errors.ts";
 
 export interface Scope {
   id: string; code: string; entities: string[]; start: number; end: number;
-  revision: string; rows: Observation[];
+  revision: string; rows: Observation[]; compareBlank?: true;
 }
 
 export async function compareScopes(scopes: Scope[], connector: Connector, transport: Transport) {
@@ -53,7 +53,13 @@ export async function compareScopes(scopes: Scope[], connector: Connector, trans
     }
     assert.equal(live.length, total, "Source page sequence is incomplete");
     const actual = normalizeWorldBank(live, code, entities, start, end);
-    assert.deepEqual(actual.rows, scope.rows, `${id}: observation keys, values or explicit nulls differ`);
+    if (scope.compareBlank) {
+      assert.equal(entities.length, 1);
+      assert.equal(start, end);
+      assert.ok(actual.rows.every(([, , value]) => value === null), `${id}: CSV blank disagrees with numeric API value`);
+    } else {
+      assert.deepEqual(actual.rows, scope.rows, `${id}: observation keys, values or explicit nulls differ`);
+    }
     report.push({ scope: id, revision: scope.revision, rows: actual.rows.length, explicit_nulls: actual.rows.filter(row => row[2] === null).length,
       absent_keys: entities.length * (end - start + 1) - actual.rows.length, pages });
   }

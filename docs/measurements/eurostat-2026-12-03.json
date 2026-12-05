@@ -1,0 +1,19 @@
+{
+  "dataset_id": "eurostat-renewable-share",
+  "release_id": "3f87541f2a0f6f1f915f3e4cef003e46b53ee146d3f077b9a1f6c1a2fa2b3a60",
+  "countries": ["DEU", "FRA", "ITA"],
+  "start_year": 2021,
+  "end_year": 2024,
+  "source_updated_at": "2026-12-02T11:00:00+0100",
+  "retrieved_at": "2026-12-03T09:09:38.297Z",
+  "source_sha256": "843a2a2784478197e2ab677d06b94af0c4c36cc17ed7d98ab7fedb9e05bd943e",
+  "independent_response_sha256": {
+    "DEU": "2cebc3e0b5fa10d9a004f35a0219facc95d7e74401af3cd71a0e0d2e49643759",
+    "FRA": "c03a06f350660e80e537e0f6473b5d1adc75031aba87d4cae9df0dbd8b6c599c",
+    "ITA": "beb616a4937c1e1d8b6eaf5f18e2e6c16463d5baf9e0f7bdf289229bc42d99ea"
+  },
+  "source_requests": 4,
+  "verified_rows": 12,
+  "new_rows": 3,
+  "explicit_nulls": 0
+}

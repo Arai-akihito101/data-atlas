@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "transition_reviewed_at": "2026-12-01",
+  "transition": "The first WDI ZIP request inherits the existing WDI API ledger and cooldown. API and Eurostat collectors retain their current live policy until their replacement is separately verified.",
+  "wdi_csv": {
+    "url": "https://databank.worldbank.org/data/download/WDI_CSV.zip",
+    "terms": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+    "cadence": "WDI CSV changes with WDI releases. Check at most weekly.",
+    "min_interval_ms": 604800000,
+    "inherited_min_interval_ms": 86400000,
+    "max_requests": 1,
+    "max_parallel": 1,
+    "max_zip_bytes": 335544320,
+    "max_expanded_bytes": 1073741824,
+    "timeout_ms": 600000,
+    "max_retries": 0,
+    "fallback_backoff_ms": 86400000,
+    "retain_full_archive": false
+  }
+}

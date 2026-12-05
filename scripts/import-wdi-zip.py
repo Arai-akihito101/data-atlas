@@ -6,13 +6,15 @@ import hashlib
 import io
 import json
 import math
+import os
 from pathlib import Path
 import re
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
-MAX_ZIP = 256 * 1024**2
-MAX_EXPANDED = 1024**3
+POLICY = json.loads((ROOT / "registry/policy/collection-v05.json").read_text(encoding="utf-8"))["wdi_csv"]
+MAX_ZIP = POLICY["max_zip_bytes"]
+MAX_EXPANDED = POLICY["max_expanded_bytes"]
 
 
 def read_json(name):
@@ -23,7 +25,18 @@ def allowed_scope(codes, countries, start, end, revoked):
     datasets = read_json("registry/datasets/world-bank.json")
     if not isinstance(revoked, list) or any(not isinstance(id, str) or not re.fullmatch(r"[a-z][a-z0-9_-]{1,79}", id) for id in revoked):
         raise ValueError("Invalid trusted withdrawal list")
-    approved = {item["code"] for item in datasets if item["capabilities"]["licensed"] and item["id"] not in revoked}
+    licenses = {item["id"]: item for item in read_json("registry/licenses/world-bank.json")}
+    source = read_json("registry/sources/world-bank.json")
+    operations = {"commercial", "redistribution", "cache", "transformation",
+                  "derived_redistribution", "attribution", "inheritance", "third_party"}
+    def granted(license_id):
+        record = licenses[license_id]
+        permissions = record["permissions"]
+        return all(permissions.get(op) == "allowed" or
+                   (permissions.get(op) == "conditional" and record["conditions_satisfied"] and record["attribution"])
+                   for op in operations)
+    approved = {item["code"] for item in datasets if item["capabilities"]["licensed"]
+                and item["id"] not in revoked and granted(source["license_id"]) and granted(item["license_id"])}
     regions = set(read_json("docs/collection-plans/wdi-region-candidates.json")["codes"])
     if not codes or len(codes) != len(set(codes)) or not set(codes) <= approved:
         raise ValueError("Select unique, licensed WDI indicators")
@@ -67,7 +80,23 @@ def stage(path, expected, codes, countries, start, end, revoked):
                         raise ValueError("Selected keys are missing from WDI metadata")
             with rows_for(bundle, "WDIData.csv") as source:
                 result = extract(csv.reader(source, strict=True), codes, countries, start, end)
-    return {"collection_status": "requires_independent_comparison", "source_zip_sha256": expected, **result}
+    # Sample within each series and country, including extremes and missing cells.
+    series_country = {}
+    for code, country, year, value in result["numeric_rows"]:
+        series_country.setdefault((code, country), []).append((year, value))
+    samples = set()
+    for (code, country), rows in series_country.items():
+        for year, _ in (rows[0], rows[-1], min(rows, key=lambda item: item[1]), max(rows, key=lambda item: item[1])):
+            samples.add((code, country, year))
+    for code, country, year in result["csv_blank_keys"]:
+        if (code, country) in series_country:
+            samples.add((code, country, year))
+            del series_country[(code, country)]
+    source_digest = hashlib.sha256(json.dumps(result["source_cells"], separators=(",", ":")).encode("utf-8")).hexdigest()
+    encoded = json.dumps({key: value for key, value in result.items() if key != "source_cells"}, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return {"collection_status": "requires_independent_comparison", "source_zip_sha256": expected,
+            "full_archive_retained": False, "selected_scope": {"codes": codes, "countries": countries, "start": start, "end": end},
+            "normalized_sha256": hashlib.sha256(encoded).hexdigest(), "extracted_sha256": source_digest, "sample_keys": sorted(samples), **result}
 
 
 def extract(reader, codes, countries, start, end):
@@ -80,7 +109,7 @@ def extract(reader, codes, countries, start, end):
     code_col = headers.index("Indicator Code")
     year_cols = [(int(year), headers.index(year)) for year in years]
     selected = {(code, country) for code in codes for country in countries}
-    found, numeric, blanks = set(), [], []
+    found, numeric, blanks, original = set(), [], [], []
     for row in reader:
         if len(row) != len(headers):
             raise ValueError("Unexpected WDI row width")
@@ -91,6 +120,7 @@ def extract(reader, codes, countries, start, end):
             raise ValueError("Duplicate country and indicator scope")
         found.add(key)
         for year, index in year_cols:
+            original.append([*key, year, row[index]])
             if row[index] == "":
                 blanks.append([*key, year])
                 continue
@@ -99,7 +129,7 @@ def extract(reader, codes, countries, start, end):
                 raise ValueError("Nonfinite WDI observation")
             numeric.append([*key, year, value])
     return {"numeric_rows": sorted(numeric), "csv_blank_keys": sorted(blanks),
-            "missing_series_country_keys": sorted(selected - found)}
+            "missing_series_country_keys": sorted(selected - found), "source_cells": sorted(original)}
 
 
 def main():
@@ -111,10 +141,20 @@ def main():
     parser.add_argument("--start", type=int, required=True)
     parser.add_argument("--end", type=int, required=True)
     parser.add_argument("--withdrawals", type=Path, required=True, help="Current trusted withdrawal JSON list")
+    parser.add_argument("--output", type=Path, help="Write the selected candidate only to a new file")
+    parser.add_argument("--scope-only", action="store_true")
     args = parser.parse_args()
     with args.withdrawals.open(encoding="utf-8") as source:
         revoked = json.load(source)
-    print(json.dumps(stage(args.zip, args.sha256, args.code, args.country, args.start, args.end, revoked), allow_nan=False))
+    if args.scope_only:
+        allowed_scope(args.code, args.country, args.start, args.end, revoked)
+        return
+    result = stage(args.zip, args.sha256, args.code, args.country, args.start, args.end, revoked)
+    if args.output:
+        with os.fdopen(os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as target:
+            json.dump(result, target, allow_nan=False)
+    else:
+        print(json.dumps(result, allow_nan=False))
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ afterAll(async () => {
 const http = (path: string, init?: RequestInit) => fetch(new URL(path, base), init);
 test("Worker serves static assets, status and OpenAPI", async () => {
   for (const path of ["/", "/style.css", "/app.js", "/openapi.json", "/v1/status"]) expect((await http(path)).status).toBe(200);
-  expect(await (await http("/v1/status")).json()).toEqual({ status: "ok", mode: "snapshot", datasets: 27, queryable: expect.any(Number) });
+  expect(await (await http("/v1/status")).json()).toEqual({ status: "ok", mode: "snapshot", datasets: 28, queryable: expect.any(Number) });
   expect(await (await http("/")).text()).toContain("公開データを探索する");
 });
 test("Worker API and MCP query return identical results", async () => {

@@ -550,5 +550,28 @@
       "health": "unverified",
       "normalized": false
     }
+  },
+  {
+    "id": "wdi-sl-agr-empl-zs",
+    "source_id": "world-bank",
+    "connector_id": "world-bank-wdi",
+    "license_id": "wdi-sl-agr-empl-zs",
+    "kind": "time_series",
+    "intent": "labor",
+    "code": "SL.AGR.EMPL.ZS",
+    "title": "Employment in agriculture (% of total employment) (modeled ILO estimate)",
+    "title_ja": "農業就業者比率（ILO推計）",
+    "unit": "percent_of_total_employment",
+    "keywords": "agriculture employment agriculture labor 農業 就業",
+    "definition": "Annual share of total employment working in agriculture, including forestry and fishing, based on published ILO modelled estimates.",
+    "upstream_provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+    "reference_url": "https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS",
+    "level": 2,
+    "capabilities": {
+      "retrievable": true,
+      "licensed": true,
+      "health": "unverified",
+      "normalized": false
+    }
   }
 ]

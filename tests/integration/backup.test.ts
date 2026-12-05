@@ -76,6 +76,8 @@ test("exports nonoverwriting Drive generations and restores both collection ledg
   const first = await exportDriveBackup(synced, deliver, archive, "946684800000", "946684800001");
   const failedState = { status: "review", plan: "1".repeat(64), reason: "UPSTREAM_UNAVAILABLE", updated_at: "2026-12-01T02:11:20.189Z" };
   await archive.write("runs/failed/state.json", new TextEncoder().encode(JSON.stringify(failedState)));
+  const bulk = { attempt_ms: 946684800002, status: "failed" };
+  await archive.write("control/wdi-bulk-state.json", new TextEncoder().encode(JSON.stringify(bulk)));
   const second = await exportDriveBackup(synced, deliver, archive, "946684800002", "946684800003");
   expect(first.backup).not.toEqual(second.backup);
   const target = join(root, "restored-from-sync");
@@ -84,6 +86,7 @@ test("exports nonoverwriting Drive generations and restores both collection ledg
   await expect(findDriveBackup(synced, "0".repeat(64))).rejects.toThrow("matching the trusted manifest");
   await expect(restoreBackup(selected, target, second.sha256)).resolves.toMatchObject({ archive_runs: 1 });
   expect(JSON.parse(await readFile(join(target, "archive/runs/failed/state.json"), "utf8"))).toEqual(failedState);
+  expect(JSON.parse(await readFile(join(target, "archive/control/wdi-bulk-state.json"), "utf8"))).toEqual(bulk);
   expect(await readFile(join(target, "control/collection-last-run"), "utf8")).toEqual("946684800002");
   expect(await readFile(join(target, "control/eurostat-last-run"), "utf8")).toEqual("946684800003");
   await expect(access(join(synced, first.backup, "manifest.json"))).resolves.toBeUndefined();

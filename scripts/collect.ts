@@ -47,6 +47,14 @@ async function main() {
   if (!/^\d+$/.test(last) || Date.now() - Number(last) < connector.rate_limit.min_run_interval_ms) {
     throw new AtlasError("BUDGET_EXHAUSTED", "Collection interval has not elapsed");
   }
+  const bulkControl = await archive.read("control/wdi-bulk-state.json");
+  if (bulkControl) {
+    const { api_retry_not_before_ms } = JSON.parse(await readBounded(bulkControl, 8192));
+    if (api_retry_not_before_ms !== undefined &&
+        (!Number.isSafeInteger(api_retry_not_before_ms) || Date.now() < api_retry_not_before_ms)) {
+      throw new AtlasError("BUDGET_EXHAUSTED", "World Bank API Retry-After is active");
+    }
+  }
   await writeFile(ledger, String(Date.now()));
   const transport = configuredTransport();
   let archivePage: Parameters<typeof createWorldBankCollector>[2];
